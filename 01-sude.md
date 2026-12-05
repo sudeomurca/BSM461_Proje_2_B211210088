@@ -1,7 +1,64 @@
 # 01 — Sude · Depolama + toplu hat
 
-> Devam eden kişi için: önce `PROJE.md`, sonra bu dosya. "Devir notu" bölümünden başla.
+> Devam eden kişi için: önce `PROJE.md`, sonra bu dosya. İlk bölümü (ekibin dikkatine) mutlaka oku, sonra
+> "Devir notu"ndan devam et.
 > Son güncelleme: 2026-12-05
+
+## ⚠️ Ekibin dikkatine: açık konular, riskler, zayıf noktalar
+
+Toplu hat (Z2, Z4, Z5, Z7, Z3 ve Z10'un toplu tarafı) yönergedeki her maddeyle karşılaştırıldı. Bildiğimiz bir eksik
+yok. Ama aşağıdakiler ya grubun ortak kararı ya da puanı grup düzeyinde etkileyebilecek konular.
+
+### A. Grupça karar verilmesi gerekenler
+
+1. **Rapordaki toplu sayılar hangi üretimden gelecek? (en önemlisi)** Üretici veriyi "bugünden geriye" yazar.
+   Başka bir gün üretilen veride desenler aynı kalır (arızalı grup, susan sensörler), ama tam sayılar değişir (ör.
+   6.036 tekrar, 2.992.794 satır), çünkü üreticinin rastgele adımları tarihe bağlıdır. `PROJE.md` "toplu sayılar tek
+   üretimden" diyor. İki yol var:
+   - (a) Bu üretim kullanılır (2026-12-05, veri 2026-11-21 … 12-04, `kanit/uretim-toplu.txt`). Rapor parçaları hazır.
+   - (b) Gün 5'te entegrasyon makinesinde README → "4. Toplu hat" sırayla yeniden çalıştırılır (yaklaşık 7 dk) ve
+     `rapor/05`, `06`, `07`, `10`'daki bütün sayılar yeni `kanit/olcumler-sude.csv` ile tek tek güncellenir.
+     Güncellenmezse rapor ile kanıt uyuşmaz. Bu da "ölçülmemiş sayı" sayılabilir (o bileşen sıfır).
+   Öneri: (a). Akış hattının sayıları zaten canlı ölçümden geliyor, toplu sayılarla tarih bağı yok.
+2. **Anomali tanımı, şablon ve 4 soru** `PROJE.md`'de hâlâ "taslak/öneri" olarak duruyor. Anomali tanımı veriden
+   çıkarıldı (aşağıda "Ortak tanımlar"). Değiştirilirse `toplu_is.py --titresim-esik … --sicaklik-sapma …` yeniden
+   çalışır ve 7. bölümdeki sayılar güncellenir. Akış hattı aynı tanımı kullanmalı, yoksa iki hat farklı şeyi
+   "anomali" sayar.
+3. **`kanit/ortam.png` yok.** Yönerge `dogrula.sh --tam` çıktısının ekran görüntüsünü istiyor (Adım 2, rapor eki).
+   Repoda yalnız çekirdek denetiminin metni var (`kanit/ortam-cekirdek.txt`), Spark tarafı yok. Biri README → 2.
+   bölümdeki iki doğrulama komutunu çalıştırıp ekranın görüntüsünü `kanit/ortam.png` olarak eklemeli.
+4. **`kanit/olcumler.csv`** yönergedeki dosya adı. Herkesin `olcumler-<isim>.csv` dosyası bunda birleşmeli (03).
+5. **Z3'ün çoğaltma kısmı** (her bileşen kaç kopya, üretimde kaç olmalı) S3 ve Delta'yı da kapsar. Z0 garanti
+   tablosuyla birlikte yazılmalı. Kitte S3 tek düğüm, çoğaltma yok (KIT_README §8). Z3'ün Kafka ve CAP/PACELC kısmı 02'de.
+6. **Grafikler:** `PROJE.md` Toplu 2 grafiğini 03'e vermişti. Toplu sorulara üç grafik zaten çizildi
+   (`kanit/grafik-*.png`). Aynı işi iki kez yapmayalım. Son veriyle yeniden çizmek tek komut (README → 4. bölüm, 7. adım).
+
+### B. Grup düzeyinde puanı etkileyebilecek riskler
+
+- **README sıfırdan çalışmazsa Z5 ve Z8 yarıya iner.** Toplu kısım bu makinede README sırasıyla iki kez baştan
+  çalıştırıldı ve iki seferde aynı sonuçlar çıktı. Ama yönergeye göre son denemeyi kodu en az yazan üye, boş bir
+  klasörde yapmalı (Gün 5).
+- **Yapay zekâ kullanım beyanı zorunlu** (yönerge Bölüm 10): hangi araç, hangi adımda, ne kadarı. Herkes kendi
+  kısmı için bunu 03'e bildirmeli. Yönerge "beyan etmemek, kullanmaktan daha ağır" diyor.
+- **Sunumda soru kişiye sorulur.** Toplu hatla ilgili sorular ve cevapları bu dosyanın sonunda. Herkes çalışmalı.
+- **Kaynakça:** rapor parçalarında atıf yapılan her ders notu kaynakçada olmalı. Liste aşağıda.
+- **Teslim etiketi** (`git tag teslim`) 11 Aralık gündüz atılmalı. Etiketten sonra yapılan değişiklik değerlendirilmez.
+
+### C. Toplu hattın zayıf noktaları (sunumda sorulursa dürüst cevap)
+
+- **zstd ↔ gzip:** fark ölçülemeyecek kadar küçük çıktı (boyut %1,9, sorgu süresi aynı). zstd'yi seçmemizin ölçülmüş
+  dayanağı snappy'ye karşı %25,5 küçüklük. gzip'e karşı ölçülmüş bir üstünlüğü yok. Raporda böyle yazıyor.
+- **Performans kazancı küçük:** broadcast kararı shuffle'ı %86,6 azalttı, ama süre yalnız %7,6 (ortancada %10) kısaldı.
+  Neden: kitte Spark tek makinede, shuffle ağdan geçmiyor. Kazanç kümede büyür. Bu iki ayrı çalıştırmada da tekrarlandı.
+- **Süreler saniyenin altında ve gürültülü:** arada sapan tek tur var (ör. 1,05 s). Kararları süreden çok bayt ve dosya
+  sayısına dayandırdık. Bütün tekil süreler `kanit/olcumler-sude.csv` → `not` sütununda.
+- **Kesme deneyi:** Ctrl+C tuşu basılmadı. Ctrl+C'nin gönderdiği sinyalin aynısı (SIGINT) başka bir terminalden
+  gönderildi. Etkisi aynı, raporda da böyle yazıyor.
+- **Kanıt dosyaları ve kod sürümü:** kanıtlar 2026-12-05 ölçümleri. Temizleme sonradan `toplu_is.py`'ye taşındı.
+  Taşımadan sonra yeniden çalıştırıldı ve sonuçlar bayt bayt aynı çıktı. Spark UI görüntüleri de taşımadan önceki
+  çalıştırmadan, görüntülenen aşamalar aynı kod parçası.
+- **Rapor parçaları taslak:** tablo numaraları bölüme göre (Tablo 5.1 …). Sayfa sınırı (25), yazı tipi ve şekil
+  numaraları birleştirmede ayarlanmalı.
 
 ## Sorumluluk ve durum
 
@@ -78,25 +135,7 @@ Temiz tablonun sütunları: `olay_zamani` (timestamp, UTC), `sensor_id`, `bolge`
 4. **Birleştirme:** Rapor parçalarındaki tablo numaraları bölüm numarasına göre (Tablo 5.1, 7.3 …). Şekiller grafik
    dosyalarında "Şekil 1–3" yazıyor; son raporda numara değişirse `analiz/toplu_grafik.py` içindeki başlıklar da
    değişmeli.
-5. **Gün 5 (tek makinede uçtan uca):** toplu veri üretildiği güne göre tarih alır. Rapordaki toplu sayılar 2026-12-05'te
-   bu makinede üretilen veriden geldi (veri 2026-11-21 … 12-04). Başka gün üretilirse dağılım aynı kalır ama tarihler
-   kayar. O durumda README → "4. Toplu hat" komutları sırayla yeniden çalıştırılır ve rapordaki sayılar
-   `kanit/olcumler-sude.csv` ile yeniden karşılaştırılır.
-
-**Grupça karar verilmesi gereken açık konular:**
-1. **Rapordaki toplu sayılar hangi üretimden?** Üretici veriyi "bugünden geriye" yazar. Başka bir gün üretilen veride
-   desenler aynı kalır (arızalı grup, susan sensörler), ama tam sayılar değişir (ör. 6.036 tekrar, 2.992.794 satır),
-   çünkü üreticinin rastgele adımları tarihe bağlı. `PROJE.md` "toplu sayılar tek üretimden" diyor. Ya bu üretim
-   (2026-12-05, `kanit/uretim-toplu.txt`) kullanılır ya da Gün 5'te README → 4. bölüm yeniden çalıştırılır ve
-   `rapor/05`, `06`, `07`, `10`'daki sayılar yeni `kanit/olcumler-sude.csv` ile güncellenir.
-2. **Anomali tanımı, şablon ve 4 soru** `PROJE.md`'de hâlâ "taslak/öneri". Değişirse `toplu_is.py` eşiklerle yeniden
-   çalışır ve 7. bölümdeki sayılar güncellenir.
-3. **`kanit/ortam.png` yok.** Yönerge `dogrula.sh --tam` çıktısının ekran görüntüsünü istiyor (Adım 2, Ek). Repoda
-   yalnız çekirdek denetiminin metni var (`kanit/ortam-cekirdek.txt`). Biri iki doğrulama komutunu
-   (README → 2. bölüm) çalıştırıp ekranın görüntüsünü `kanit/ortam.png` olarak eklemeli.
-4. **`kanit/olcumler.csv`** yönergedeki dosya adı. `olcumler-sude.csv` (ve ötekiler) bu dosyada birleşmeli (03).
-5. **Z3'ün çoğaltma kısmı** (her bileşen kaç kopya, üretimde kaç olmalı) S3 ve Delta'yı da kapsar. Z0 garanti
-   tablosuyla birlikte yazılmalı. Toplu tarafta kitte S3 tek düğüm, çoğaltma yok (KIT_README §8).
+5. **Gün 5 (tek makinede uçtan uca):** rapordaki toplu sayıların hangi üretimden geleceği en üstteki A.1 maddesinde.
 
 **Kaynakça girdileri** (benim parçalarımda atıf yapılanlar; kaynakçaya bu biçimde girmeli):
 - BSM461 Hafta 2 Ders Notu — Tek Makinenin Sınırı: Bellek, Biçim ve Sütunlu Depolama (§7 Parquet Anatomisi, §8 Pushdown, §9 Sıkıştırma Kodekleri ve Bölünebilirlik)
