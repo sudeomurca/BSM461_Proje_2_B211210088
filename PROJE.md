@@ -126,3 +126,5 @@ Aynı anda tek Spark işi çalıştır (her biri ~1–1,3 GB).
 Karar değiştiğinde buraya bir satır: `tarih · kim · karar · neden`.
 
 - 2026-12-03 · grup · grup kodu B211210088 · grup kararı
+- 2026-12-05 · Sude · anomali tanımı ÖNERİSİ toplu işte kullanıldı: `titresim > 1,0` ya da `sicaklik > bölge×saat ortancası + 10 °C` (Fatih onaylar ya da değiştirir) · titreşim 0–0,5 ve 1,5–4,0 olarak iki kümeye ayrılıyor, arası boş (`kanit/anomali-dagilim.txt`)
+- 2026-12-05 · Sude · temiz tablo Parquet zstd, `tarih=…/` + her gün tek dosya · ölçümler `rapor/05-depolama.md` Tablo 5.1–5.2

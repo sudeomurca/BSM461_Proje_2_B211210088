@@ -1,0 +1,23 @@
+ham satır: 3.000.000
+
+alan           eksik (alan yok)   boş (null)    toplam      oran
+olay_zamani                   0            0         0    %0,000
+sensor_id                   570          602     1.172    %0,039
+bolge                       618          642     1.260    %0,042
+sicaklik                    614          640     1.254    %0,042
+nem                         575          621     1.196    %0,040
+titresim                    614          580     1.194    %0,040
+
+en az bir kusurlu alanı olan satır: 6.076 (%0,203)
+bire bir aynı satırın fazladan kopyası: 6.036 (%0,201)
+
+olaydaki bölge ↔ sensorler.csv bölgesi uyuşmayan satır: 0 · sensorler.csv'de olmayan sensör: 0
+
+kusur                                 satır   karar
+bire bir aynı satır (fazla kopya)     6.036   at
+sensor_id eksik/boş                   1.170   karantina
+bolge eksik/boş                       1.260   düzelt (sensorler.csv)
+ölçüm alanı boş (temizde kalan)       3.638   tut, değer boş
+
+temiz tablo : 2.992.794 satır · 14 dosya · 30,1 MB → s3a://islenmis/iot/temiz/
+karantina   : 1.170 satır → s3a://islenmis/iot/karantina/

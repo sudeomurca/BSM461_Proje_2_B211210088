@@ -1,0 +1,9 @@
+Toplu 2 (olaylar ⋈ bölge×saat ortancası ⋈ sensorler.csv) · ısınma turu + 7 tur, denemeler dönüşümlü
+süre = collect() dahil · shuffle = turun aşamalarının shuffle write toplamı (Spark REST API)
+
+   A · ipucu yok · otomatik broadcast KAPALI            ort. 1,90 s · ortanca 1,91 s  (1,94 / 1,93 / 1,85 / 1,87 / 2,04 / 1,75 / 1,91)
+                                                        join: SortMergeJoin Inner, SortMergeJoin LeftOuter · Exchange(hash): 4 · shuffle 57,5 MB/tur · görev 39/tur
+   B · ipucu yok · otomatik broadcast AÇIK (varsayılan) ort. 1,86 s · ortanca 1,83 s  (1,93 / 1,98 / 1,83 / 1,83 / 1,81 / 1,89 / 1,78)
+                                                        join: BroadcastHashJoin Inner, SortMergeJoin LeftOuter · Exchange(hash): 3 · shuffle 57,5 MB/tur · görev 39/tur
+   C · broadcast(ortanca) ipucu · otomatik AÇIK         ort. 1,72 s · ortanca 1,65 s  (1,72 / 1,77 / 1,63 / 1,65 / 1,63 / 1,62 / 2,03)
+                                                        join: BroadcastHashJoin Inner, BroadcastHashJoin LeftOuter · Exchange(hash): 2 · shuffle 7,7 MB/tur · görev 37/tur

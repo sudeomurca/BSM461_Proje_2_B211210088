@@ -1,0 +1,147 @@
+tarih,kisi,bilesen,ne,deger,birim,tekrar,komut,not
+2026-12-05,Sude,Z2,sema_cikarimi_suresi,4.8356,s,1,spark-submit is/t1_bicim.py,spark.read.json(HAM).schema — bütün JSON bir kez okunur
+2026-12-05,Sude,Z2,sema_elle_suresi,0.1173,s,1,spark-submit is/t1_bicim.py,spark.read.schema(SEMA).json(HAM).schema
+2026-12-05,Sude,Z2,ham_json_satir,3000000,satır,1,spark-submit is/t1_bicim.py,tekrarlar ve kirli kayıtlar dahil
+2026-12-05,Sude,Z2,ham_json_dosya,14,dosya,1,spark-submit is/t1_bicim.py,
+2026-12-05,Sude,Z2,ham_json_boyut,430629126,bayt,1,spark-submit is/t1_bicim.py,
+2026-12-05,Sude,Z1,olay_basina_bayt_json,143.543,bayt/olay,1,spark-submit is/t1_bicim.py,ham JSON toplam bayt ÷ satır (satır sonu dahil)
+2026-12-05,Sude,Z2,parquet_snappy_boyut,46304665,bayt,1,spark-submit is/t1_bicim.py,"21 dosya · ham veri, temizlenmemiş"
+2026-12-05,Sude,Z2,parquet_snappy_yazma_suresi,4.3361,s,1,spark-submit is/t1_bicim.py,
+2026-12-05,Sude,Z2,parquet_snappy_sorgu_suresi,0.3106,s,5,spark-submit is/t1_bicim.py,bölgeye göre ortalama sıcaklık · ortalama · 0.30 / 0.30 / 0.32 / 0.33 / 0.31
+2026-12-05,Sude,Z2,parquet_zstd_boyut,34515640,bayt,1,spark-submit is/t1_bicim.py,"21 dosya · ham veri, temizlenmemiş"
+2026-12-05,Sude,Z2,parquet_zstd_yazma_suresi,5.037,s,1,spark-submit is/t1_bicim.py,
+2026-12-05,Sude,Z2,parquet_zstd_sorgu_suresi,0.2621,s,5,spark-submit is/t1_bicim.py,bölgeye göre ortalama sıcaklık · ortalama · 0.25 / 0.26 / 0.30 / 0.26 / 0.24
+2026-12-05,Sude,Z2,parquet_gzip_boyut,33861452,bayt,1,spark-submit is/t1_bicim.py,"21 dosya · ham veri, temizlenmemiş"
+2026-12-05,Sude,Z2,parquet_gzip_yazma_suresi,4.4443,s,1,spark-submit is/t1_bicim.py,
+2026-12-05,Sude,Z2,parquet_gzip_sorgu_suresi,0.2577,s,5,spark-submit is/t1_bicim.py,bölgeye göre ortalama sıcaklık · ortalama · 0.24 / 0.25 / 0.27 / 0.25 / 0.28
+2026-12-05,Sude,Z2,json_sorgu_suresi,0.9585,s,5,spark-submit is/t1_bicim.py,bölgeye göre ortalama sıcaklık · şema elle · ortalama · 1.03 / 0.92 / 0.95 / 0.94 / 0.95
+2026-12-05,Sude,Z4,duzen_a_dosya,21,dosya,1,spark-submit is/t2_duzen.py,(a) bölümsüz
+2026-12-05,Sude,Z4,duzen_a_ort_dosya,1644368,bayt,1,spark-submit is/t2_duzen.py,(a) bölümsüz
+2026-12-05,Sude,Z4,duzen_a_yazma_suresi,4.9588,s,1,spark-submit is/t2_duzen.py,(a) bölümsüz
+2026-12-05,Sude,Z4,duzen_a_listeleme_suresi,0.0155,s,5,spark-submit is/t2_duzen.py,(a) bölümsüz · listFiles(recursive) · ortalama
+2026-12-05,Sude,Z4,duzen_a_tekgun_okunan_dosya,21,dosya,1,spark-submit is/t2_duzen.py,(a) bölümsüz · tarih=2026-11-28
+2026-12-05,Sude,Z4,duzen_a_tekgun_okunan_bayt,34498150.4,bayt,1,spark-submit is/t2_duzen.py,(a) bölümsüz · tarih=2026-11-28
+2026-12-05,Sude,Z4,duzen_a_tekgun_sorgu_suresi,0.3511,s,5,spark-submit is/t2_duzen.py,(a) bölümsüz · ortalama · 0.49 / 0.36 / 0.27 / 0.28 / 0.35
+2026-12-05,Sude,Z4,duzen_b_dosya,28,dosya,1,spark-submit is/t2_duzen.py,(b) tarih=…/
+2026-12-05,Sude,Z4,duzen_b_ort_dosya,1235399.0357,bayt,1,spark-submit is/t2_duzen.py,(b) tarih=…/
+2026-12-05,Sude,Z4,duzen_b_yazma_suresi,8.2102,s,1,spark-submit is/t2_duzen.py,(b) tarih=…/
+2026-12-05,Sude,Z4,duzen_b_listeleme_suresi,0.0264,s,5,spark-submit is/t2_duzen.py,(b) tarih=…/ · listFiles(recursive) · ortalama
+2026-12-05,Sude,Z4,duzen_b_tekgun_okunan_dosya,2,dosya,1,spark-submit is/t2_duzen.py,(b) tarih=…/ · tarih=2026-11-28
+2026-12-05,Sude,Z4,duzen_b_tekgun_okunan_bayt,2516582.4,bayt,1,spark-submit is/t2_duzen.py,(b) tarih=…/ · tarih=2026-11-28
+2026-12-05,Sude,Z4,duzen_b_tekgun_sorgu_suresi,0.247,s,5,spark-submit is/t2_duzen.py,(b) tarih=…/ · ortalama · 0.38 / 0.21 / 0.23 / 0.20 / 0.21
+2026-12-05,Sude,Z4,duzen_c_dosya,14,dosya,1,spark-submit is/t2_duzen.py,(c) tarih=…/ + repartition
+2026-12-05,Sude,Z4,duzen_c_ort_dosya,2459696.1429,bayt,1,spark-submit is/t2_duzen.py,(c) tarih=…/ + repartition
+2026-12-05,Sude,Z4,duzen_c_yazma_suresi,2.9058,s,1,spark-submit is/t2_duzen.py,(c) tarih=…/ + repartition
+2026-12-05,Sude,Z4,duzen_c_listeleme_suresi,0.0198,s,5,spark-submit is/t2_duzen.py,(c) tarih=…/ + repartition · listFiles(recursive) · ortalama
+2026-12-05,Sude,Z4,duzen_c_tekgun_okunan_dosya,1,dosya,1,spark-submit is/t2_duzen.py,(c) tarih=…/ + repartition · tarih=2026-11-28
+2026-12-05,Sude,Z4,duzen_c_tekgun_okunan_bayt,2411724.8,bayt,1,spark-submit is/t2_duzen.py,(c) tarih=…/ + repartition · tarih=2026-11-28
+2026-12-05,Sude,Z4,duzen_c_tekgun_sorgu_suresi,0.198,s,5,spark-submit is/t2_duzen.py,(c) tarih=…/ + repartition · ortalama · 0.21 / 0.21 / 0.19 / 0.21 / 0.17
+2026-12-05,Sude,Z4,duzen_d_dosya,224,dosya,1,spark-submit is/t2_duzen.py,(d) tarih=…/bolge=…/
+2026-12-05,Sude,Z4,duzen_d_ort_dosya,143592.6161,bayt,1,spark-submit is/t2_duzen.py,(d) tarih=…/bolge=…/
+2026-12-05,Sude,Z4,duzen_d_yazma_suresi,12.235,s,1,spark-submit is/t2_duzen.py,(d) tarih=…/bolge=…/
+2026-12-05,Sude,Z4,duzen_d_listeleme_suresi,0.0941,s,5,spark-submit is/t2_duzen.py,(d) tarih=…/bolge=…/ · listFiles(recursive) · ortalama
+2026-12-05,Sude,Z4,duzen_d_tekgun_okunan_dosya,16,dosya,1,spark-submit is/t2_duzen.py,(d) tarih=…/bolge=…/ · tarih=2026-11-28
+2026-12-05,Sude,Z4,duzen_d_tekgun_okunan_bayt,2306867.2,bayt,1,spark-submit is/t2_duzen.py,(d) tarih=…/bolge=…/ · tarih=2026-11-28
+2026-12-05,Sude,Z4,duzen_d_tekgun_sorgu_suresi,0.372,s,5,spark-submit is/t2_duzen.py,(d) tarih=…/bolge=…/ · ortalama · 0.46 / 0.35 / 0.34 / 0.35 / 0.36
+2026-12-05,Sude,Z3,anahtar_sensor_id_farkli_deger,201,değer,1,spark-submit is/t3_sicak.py,
+2026-12-05,Sude,Z3,anahtar_sensor_id_en_buyuk_pay,0.5207,%,1,spark-submit is/t3_sicak.py,en büyük değer: sensor-079
+2026-12-05,Sude,Z3,anahtar_sensor_id_endolu_bolu_ort,1.3221,oran,1,spark-submit is/t3_sicak.py,hash mod 8
+2026-12-05,Sude,Z3,anahtar_bolge_farkli_deger,8,değer,1,spark-submit is/t3_sicak.py,
+2026-12-05,Sude,Z3,anahtar_bolge_en_buyuk_pay,14.5001,%,1,spark-submit is/t3_sicak.py,en büyük değer: Akdeniz
+2026-12-05,Sude,Z3,anahtar_bolge_endolu_bolu_ort,2.1444,oran,1,spark-submit is/t3_sicak.py,hash mod 8
+2026-12-05,Sude,Z3,anahtar_tarih_farkli_deger,14,değer,1,spark-submit is/t3_sicak.py,
+2026-12-05,Sude,Z3,anahtar_tarih_en_buyuk_pay,7.1432,%,1,spark-submit is/t3_sicak.py,en büyük değer: 2026-12-04
+2026-12-05,Sude,Z3,anahtar_tarih_endolu_bolu_ort,2,oran,1,spark-submit is/t3_sicak.py,hash mod 8
+2026-12-05,Sude,Z3,anahtar_saat_farkli_deger,24,değer,1,spark-submit is/t3_sicak.py,
+2026-12-05,Sude,Z3,anahtar_saat_en_buyuk_pay,4.1827,%,1,spark-submit is/t3_sicak.py,en büyük değer: 1
+2026-12-05,Sude,Z3,anahtar_saat_endolu_bolu_ort,1.4563,oran,1,spark-submit is/t3_sicak.py,hash mod 8
+2026-12-05,Sude,Z3,sensor_basina_satir_min,9630,satır,1,spark-submit is/t3_sicak.py,boş sensor_id hariç
+2026-12-05,Sude,Z3,sensor_basina_satir_ortanca,15202,satır,1,spark-submit is/t3_sicak.py,boş sensor_id hariç
+2026-12-05,Sude,Z3,sensor_basina_satir_max,15620,satır,1,spark-submit is/t3_sicak.py,boş sensor_id hariç
+2026-12-05,Sude,Z3,sensor_id_bos_satir,1172,satır,1,spark-submit is/t3_sicak.py,
+2026-12-05,Sude,Z3,tuzlama_once,2.1444,oran,1,spark-submit is/t3_sicak.py,anahtar bolge · hash mod 8
+2026-12-05,Sude,Z3,tuzlama_sonra,2.5733,oran,1,spark-submit is/t3_sicak.py,anahtar bolge · en büyük değer 8 parçaya
+2026-12-05,Sude,Z3,bilesik_bolge_tarih,1.3047,oran,1,spark-submit is/t3_sicak.py,112 farklı değer · hash mod 8
+2026-12-05,Sude,Z3,bilesik_bolge_sensor_id,1.3609,oran,1,spark-submit is/t3_sicak.py,407 farklı değer · hash mod 8
+2026-12-05,Sude,Z3,tekrar_eden_satir,6036,satır,1,spark-submit is/t3_sicak.py,bütün alanları aynı olan satırların fazladan kopyası
+2026-12-05,Sude,Z3,tekrar_etkilenen_sensor,200,sensör,1,spark-submit is/t3_sicak.py,sensör başına sayım tekilleştirmeyle değişen sensör sayısı
+2026-12-05,Sude,Z3,tekrar_en_buyuk_sayim_farki,46,satır,1,spark-submit is/t3_sicak.py,
+2026-12-05,Sude,Z10,kirli_olay_zamani_eksik,0,satır,1,spark-submit is/t4_kirli.py,JSON'da alan hiç yok
+2026-12-05,Sude,Z10,kirli_olay_zamani_bos,0,satır,1,spark-submit is/t4_kirli.py,"alan var, değeri null"
+2026-12-05,Sude,Z10,kirli_sensor_id_eksik,570,satır,1,spark-submit is/t4_kirli.py,JSON'da alan hiç yok
+2026-12-05,Sude,Z10,kirli_sensor_id_bos,602,satır,1,spark-submit is/t4_kirli.py,"alan var, değeri null"
+2026-12-05,Sude,Z10,kirli_bolge_eksik,618,satır,1,spark-submit is/t4_kirli.py,JSON'da alan hiç yok
+2026-12-05,Sude,Z10,kirli_bolge_bos,642,satır,1,spark-submit is/t4_kirli.py,"alan var, değeri null"
+2026-12-05,Sude,Z10,kirli_sicaklik_eksik,614,satır,1,spark-submit is/t4_kirli.py,JSON'da alan hiç yok
+2026-12-05,Sude,Z10,kirli_sicaklik_bos,640,satır,1,spark-submit is/t4_kirli.py,"alan var, değeri null"
+2026-12-05,Sude,Z10,kirli_nem_eksik,575,satır,1,spark-submit is/t4_kirli.py,JSON'da alan hiç yok
+2026-12-05,Sude,Z10,kirli_nem_bos,621,satır,1,spark-submit is/t4_kirli.py,"alan var, değeri null"
+2026-12-05,Sude,Z10,kirli_titresim_eksik,614,satır,1,spark-submit is/t4_kirli.py,JSON'da alan hiç yok
+2026-12-05,Sude,Z10,kirli_titresim_bos,580,satır,1,spark-submit is/t4_kirli.py,"alan var, değeri null"
+2026-12-05,Sude,Z10,kirli_satir_toplam,6076,satır,1,spark-submit is/t4_kirli.py,en az bir alanı eksik ya da null
+2026-12-05,Sude,Z10,tekrar_fazladan_kopya,6036,satır,1,spark-submit is/t4_kirli.py,ham metinde bire bir aynı satır (md5 özetiyle)
+2026-12-05,Sude,Z10,bolge_boyut_uyumsuz,0,satır,1,spark-submit is/t4_kirli.py,bölge dolu ama sensorler.csv'dekinden farklı
+2026-12-05,Sude,Z10,sensor_boyutta_yok,0,satır,1,spark-submit is/t4_kirli.py,
+2026-12-05,Sude,Z10,karar_atilan_kopya,6036,satır,1,spark-submit is/t4_kirli.py,dropDuplicates(bütün alanlar)
+2026-12-05,Sude,Z10,karar_karantina,1170,satır,1,spark-submit is/t4_kirli.py,sensor_id yok
+2026-12-05,Sude,Z10,karar_bolge_duzeltilen,1260,satır,1,spark-submit is/t4_kirli.py,bolge sensorler.csv'den
+2026-12-05,Sude,Z10,karar_olcum_bos_tutulan,3638,satır,1,spark-submit is/t4_kirli.py,sicaklik/nem/titresim'den en az biri boş
+2026-12-05,Sude,Z10,temiz_satir,2992794,satır,1,spark-submit is/t4_kirli.py,
+2026-12-05,Sude,Z4,temiz_dosya,14,dosya,1,spark-submit is/t4_kirli.py,tarih=…/ + repartition(tarih) · zstd
+2026-12-05,Sude,Z4,temiz_boyut,31537451,bayt,1,spark-submit is/t4_kirli.py,
+2026-12-05,Sude,Z7,delta_simdiki_satir,2992794,satır,1,spark-submit is/t5_delta.py,sürüm 1
+2026-12-05,Sude,Z7,delta_onceki_surum_satir,2779029,satır,1,spark-submit is/t5_delta.py,versionAsOf 0
+2026-12-05,Sude,Z7,delta_onceki_surumde_son_gun,0,satır,1,spark-submit is/t5_delta.py,tarih=2026-12-04
+2026-12-05,Sude,Z7,kesme_delta_tam_yazma_suresi,8.9682,s,1,spark-submit is/t5_delta.py --hazirla,kesme zamanını seçmek için: işi bu sürenin yaklaşık yarısında kesin
+2026-12-05,Sude,Z7,kesme_parquet_tam_yazma_suresi,3.9657,s,1,spark-submit is/t5_delta.py --hazirla,kesme zamanını seçmek için: işi bu sürenin yaklaşık yarısında kesin
+2026-12-05,Sude,Z7,kesme_delta_sonra_satir,2992794,satır,1,spark-submit is/t5_delta.py --kontrol,ilk hâl 2992794 · surum [1]
+2026-12-05,Sude,Z7,kesme_parquet_sonra_satir,0,satır,1,spark-submit is/t5_delta.py --kontrol,OKUNAMIYOR: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+2026-12-05,Sude,Z7,kesme_delta_kesme_ani,4.3,s,1,spark-submit is/t5_delta.py --yaz delta + SIGINT (Ctrl+C),yazma başladıktan sonra geçen süre · kanit/kesme-deneyi.txt
+2026-12-05,Sude,Z7,kesme_parquet_kesme_ani,2.3,s,1,spark-submit is/t5_delta.py --yaz parquet + SIGINT (Ctrl+C),yazma başladıktan sonra geçen süre · kanit/kesme-deneyi.txt
+2026-12-05,Sude,Z5,titresim_p50,0.2,titresim birimi,1,spark-submit is/toplu_is.py --sablon iot,percentile_approx · temiz tablo
+2026-12-05,Sude,Z5,titresim_p99,0.326,titresim birimi,1,spark-submit is/toplu_is.py --sablon iot,percentile_approx · temiz tablo
+2026-12-05,Sude,Z5,titresim_p999,3.364,titresim birimi,1,spark-submit is/toplu_is.py --sablon iot,percentile_approx · temiz tablo
+2026-12-05,Sude,Z5,titresim_p9999,4,titresim birimi,1,spark-submit is/toplu_is.py --sablon iot,percentile_approx · temiz tablo
+2026-12-05,Sude,Z5,anomali_titresim_kosulu,12112,satır,1,spark-submit is/toplu_is.py --sablon iot,titresim > 1.0
+2026-12-05,Sude,Z5,anomali_sapma_kosulu,12111,satır,1,spark-submit is/toplu_is.py --sablon iot,sicaklik > bölge×saat ortancası + 10.0 °C
+2026-12-05,Sude,Z5,anomali_iki_kosul_birden,12106,satır,1,spark-submit is/toplu_is.py --sablon iot,
+2026-12-05,Sude,Z5,toplu_is_suresi,16.936,s,1,spark-submit is/toplu_is.py --sablon iot,üç sonuç tablosunun Delta'ya yazılması (CSV dökümü dahil)
+2026-12-05,Sude,Z5,toplu1_Güneydoğu_genlik,8,°C,1,spark-submit is/toplu_is.py --sablon iot,saatlik ortalamanın en yüksek − en düşük değeri · en sıcak 15:00 · en serin 3:00
+2026-12-05,Sude,Z5,toplu1_Akdeniz_genlik,8.01,°C,1,spark-submit is/toplu_is.py --sablon iot,saatlik ortalamanın en yüksek − en düşük değeri · en sıcak 15:00 · en serin 3:00
+2026-12-05,Sude,Z5,toplu1_Ege_genlik,7.99,°C,1,spark-submit is/toplu_is.py --sablon iot,saatlik ortalamanın en yüksek − en düşük değeri · en sıcak 15:00 · en serin 3:00
+2026-12-05,Sude,Z5,toplu1_Marmara_genlik,8,°C,1,spark-submit is/toplu_is.py --sablon iot,saatlik ortalamanın en yüksek − en düşük değeri · en sıcak 15:00 · en serin 3:00
+2026-12-05,Sude,Z5,toplu1_İç Anadolu_genlik,8.01,°C,1,spark-submit is/toplu_is.py --sablon iot,saatlik ortalamanın en yüksek − en düşük değeri · en sıcak 15:00 · en serin 3:00
+2026-12-05,Sude,Z5,toplu1_Karadeniz_genlik,8,°C,1,spark-submit is/toplu_is.py --sablon iot,saatlik ortalamanın en yüksek − en düşük değeri · en sıcak 15:00 · en serin 3:00
+2026-12-05,Sude,Z5,toplu1_Doğu Anadolu_genlik,7.99,°C,1,spark-submit is/toplu_is.py --sablon iot,saatlik ortalamanın en yüksek − en düşük değeri · en sıcak 15:00 · en serin 3:00
+2026-12-05,Sude,Z5,toplu2_TX-200_anomali_binde,10.94,‰,1,spark-submit is/toplu_is.py --sablon iot,25 sensör · 4081 anomali
+2026-12-05,Sude,Z5,toplu2_TX-200_anomali_1den_fazla_sensor,10,sensör,1,spark-submit is/toplu_is.py --sablon iot,anomali oranı %1'den yüksek sensör sayısı
+2026-12-05,Sude,Z5,toplu2_TX-200_ort_kayip,1.92,%,1,spark-submit is/toplu_is.py --sablon iot,
+2026-12-05,Sude,Z5,toplu2_TX-100_anomali_binde,3.12,‰,1,spark-submit is/toplu_is.py --sablon iot,41 sensör · 1943 anomali
+2026-12-05,Sude,Z5,toplu2_TX-100_anomali_1den_fazla_sensor,0,sensör,1,spark-submit is/toplu_is.py --sablon iot,anomali oranı %1'den yüksek sensör sayısı
+2026-12-05,Sude,Z5,toplu2_TX-100_ort_kayip,0.31,%,1,spark-submit is/toplu_is.py --sablon iot,
+2026-12-05,Sude,Z5,toplu2_SN-10_anomali_binde,3.1,‰,1,spark-submit is/toplu_is.py --sablon iot,39 sensör · 1785 anomali
+2026-12-05,Sude,Z5,toplu2_SN-10_anomali_1den_fazla_sensor,0,sensör,1,spark-submit is/toplu_is.py --sablon iot,anomali oranı %1'den yüksek sensör sayısı
+2026-12-05,Sude,Z5,toplu2_SN-10_ort_kayip,2.94,%,1,spark-submit is/toplu_is.py --sablon iot,
+2026-12-05,Sude,Z5,toplu2_KM-5_anomali_binde,3.07,‰,1,spark-submit is/toplu_is.py --sablon iot,55 sensör · 2515 anomali
+2026-12-05,Sude,Z5,toplu2_KM-5_anomali_1den_fazla_sensor,0,sensör,1,spark-submit is/toplu_is.py --sablon iot,anomali oranı %1'den yüksek sensör sayısı
+2026-12-05,Sude,Z5,toplu2_KM-5_ort_kayip,2.13,%,1,spark-submit is/toplu_is.py --sablon iot,
+2026-12-05,Sude,Z5,toplu2_SN-12_anomali_binde,2.98,‰,1,spark-submit is/toplu_is.py --sablon iot,40 sensör · 1793 anomali
+2026-12-05,Sude,Z5,toplu2_SN-12_anomali_1den_fazla_sensor,0,sensör,1,spark-submit is/toplu_is.py --sablon iot,anomali oranı %1'den yüksek sensör sayısı
+2026-12-05,Sude,Z5,toplu2_SN-12_ort_kayip,1.26,%,1,spark-submit is/toplu_is.py --sablon iot,
+2026-12-05,Sude,Z5,toplu2_kayip_turu_yayilmis,6,sensör,1,spark-submit is/toplu_is.py --sablon iot,zamana yayılmış kayıp · kayıp > %5 olan sensörler · 5 dk dilim analizi
+2026-12-05,Sude,Z5,toplu2_kayip_turu_periyodik,10,sensör,1,spark-submit is/toplu_is.py --sablon iot,periyodik susma · kayıp > %5 olan sensörler · 5 dk dilim analizi
+2026-12-05,Sude,Z5,toplu2_beklenen_olcum,15170,ölçüm/sensör,1,spark-submit is/toplu_is.py --sablon iot,sensör başına ölçüm sayısının ortancası
+2026-12-05,Sude,Z5,toplu2_kayip_5ten_fazla_sensor,16,sensör,1,spark-submit is/toplu_is.py --sablon iot,
+2026-12-05,Sude,Z5,toplu2_kayip_15ten_fazla_sensor,6,sensör,1,spark-submit is/toplu_is.py --sablon iot,
+2026-12-05,Sude,Z5,perf_A_ort_sure,1.901,s,7,spark-submit is/toplu_is.py --sablon iot --olc,ipucu yok · otomatik broadcast KAPALI · 1.94 / 1.93 / 1.85 / 1.87 / 2.04 / 1.75 / 1.91
+2026-12-05,Sude,Z5,perf_A_ortanca_sure,1.9125,s,7,spark-submit is/toplu_is.py --sablon iot --olc,ipucu yok · otomatik broadcast KAPALI
+2026-12-05,Sude,Z5,perf_A_shuffle,60310966.4286,bayt/tur,7,spark-submit is/toplu_is.py --sablon iot --olc,"ipucu yok · otomatik broadcast KAPALI · join SortMergeJoin Inner, SortMergeJoin LeftOuter · Exchange(hash) 4"
+2026-12-05,Sude,Z5,perf_A_gorev,39,görev/tur,7,spark-submit is/toplu_is.py --sablon iot --olc,ipucu yok · otomatik broadcast KAPALI
+2026-12-05,Sude,Z5,perf_B_ort_sure,1.8639,s,7,spark-submit is/toplu_is.py --sablon iot --olc,ipucu yok · otomatik broadcast AÇIK (varsayılan) · 1.93 / 1.98 / 1.83 / 1.83 / 1.81 / 1.89 / 1.78
+2026-12-05,Sude,Z5,perf_B_ortanca_sure,1.8326,s,7,spark-submit is/toplu_is.py --sablon iot --olc,ipucu yok · otomatik broadcast AÇIK (varsayılan)
+2026-12-05,Sude,Z5,perf_B_shuffle,60305313.7143,bayt/tur,7,spark-submit is/toplu_is.py --sablon iot --olc,"ipucu yok · otomatik broadcast AÇIK (varsayılan) · join BroadcastHashJoin Inner, SortMergeJoin LeftOuter · Exchange(hash) 3"
+2026-12-05,Sude,Z5,perf_B_gorev,39,görev/tur,7,spark-submit is/toplu_is.py --sablon iot --olc,ipucu yok · otomatik broadcast AÇIK (varsayılan)
+2026-12-05,Sude,Z5,perf_C_ort_sure,1.7229,s,7,spark-submit is/toplu_is.py --sablon iot --olc,broadcast(ortanca) ipucu · otomatik AÇIK · 1.72 / 1.77 / 1.63 / 1.65 / 1.63 / 1.62 / 2.03
+2026-12-05,Sude,Z5,perf_C_ortanca_sure,1.6492,s,7,spark-submit is/toplu_is.py --sablon iot --olc,broadcast(ortanca) ipucu · otomatik AÇIK
+2026-12-05,Sude,Z5,perf_C_shuffle,8095937,bayt/tur,7,spark-submit is/toplu_is.py --sablon iot --olc,"broadcast(ortanca) ipucu · otomatik AÇIK · join BroadcastHashJoin Inner, BroadcastHashJoin LeftOuter · Exchange(hash) 2"
+2026-12-05,Sude,Z5,perf_C_gorev,37,görev/tur,7,spark-submit is/toplu_is.py --sablon iot --olc,broadcast(ortanca) ipucu · otomatik AÇIK

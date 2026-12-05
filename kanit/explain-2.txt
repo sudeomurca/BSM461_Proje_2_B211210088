@@ -1,0 +1,58 @@
+# Toplu 1 (bölge × saat ortalama sıcaklık) — explain(mode='formatted')
+
+== Physical Plan ==
+AdaptiveSparkPlan (9)
++- Sort (8)
+   +- Exchange (7)
+      +- HashAggregate (6)
+         +- Exchange (5)
+            +- HashAggregate (4)
+               +- Project (3)
+                  +- Filter (2)
+                     +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [6]: [bolge#7708, sicaklik#7709, nem#7710, titresim#7711, saat_tr#7712, tarih#7713]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/iot/temiz]
+PushedFilters: [IsNotNull(titresim), LessThanOrEqual(titresim,1.0), IsNotNull(sicaklik)]
+ReadSchema: struct<bolge:string,sicaklik:double,nem:double,titresim:double,saat_tr:int>
+
+(2) Filter
+Input [6]: [bolge#7708, sicaklik#7709, nem#7710, titresim#7711, saat_tr#7712, tarih#7713]
+Condition : ((isnotnull(titresim#7711) AND (titresim#7711 <= 1.0)) AND isnotnull(sicaklik#7709))
+
+(3) Project
+Output [4]: [bolge#7708, sicaklik#7709, nem#7710, saat_tr#7712]
+Input [6]: [bolge#7708, sicaklik#7709, nem#7710, titresim#7711, saat_tr#7712, tarih#7713]
+
+(4) HashAggregate
+Input [4]: [bolge#7708, sicaklik#7709, nem#7710, saat_tr#7712]
+Keys [2]: [bolge#7708, saat_tr#7712]
+Functions [3]: [partial_avg(sicaklik#7709), partial_avg(nem#7710), partial_count(1)]
+Aggregate Attributes [5]: [sum#7742, count#7743L, sum#7744, count#7745L, count#7746L]
+Results [7]: [bolge#7708, saat_tr#7712, sum#7747, count#7748L, sum#7749, count#7750L, count#7751L]
+
+(5) Exchange
+Input [7]: [bolge#7708, saat_tr#7712, sum#7747, count#7748L, sum#7749, count#7750L, count#7751L]
+Arguments: hashpartitioning(bolge#7708, saat_tr#7712, 8), ENSURE_REQUIREMENTS, [plan_id=3729]
+
+(6) HashAggregate
+Input [7]: [bolge#7708, saat_tr#7712, sum#7747, count#7748L, sum#7749, count#7750L, count#7751L]
+Keys [2]: [bolge#7708, saat_tr#7712]
+Functions [3]: [avg(sicaklik#7709), avg(nem#7710), count(1)]
+Aggregate Attributes [3]: [avg(sicaklik#7709)#7731, avg(nem#7710)#7733, count(1)#7735L]
+Results [5]: [bolge#7708, saat_tr#7712, round(avg(sicaklik#7709)#7731, 2) AS ort_sicaklik#7732, round(avg(nem#7710)#7733, 1) AS ort_nem#7734, count(1)#7735L AS olcum#7736L]
+
+(7) Exchange
+Input [5]: [bolge#7708, saat_tr#7712, ort_sicaklik#7732, ort_nem#7734, olcum#7736L]
+Arguments: rangepartitioning(bolge#7708 ASC NULLS FIRST, saat_tr#7712 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=3732]
+
+(8) Sort
+Input [5]: [bolge#7708, saat_tr#7712, ort_sicaklik#7732, ort_nem#7734, olcum#7736L]
+Arguments: [bolge#7708 ASC NULLS FIRST, saat_tr#7712 ASC NULLS FIRST], true, 0
+
+(9) AdaptiveSparkPlan
+Output [5]: [bolge#7708, saat_tr#7712, ort_sicaklik#7732, ort_nem#7734, olcum#7736L]
+Arguments: isFinalPlan=false

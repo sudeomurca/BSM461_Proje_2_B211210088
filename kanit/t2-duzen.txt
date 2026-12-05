@@ -1,0 +1,7 @@
+tek gün sorgusu: tarih = 2026-11-28 için sensör başına ölçüm sayısı · 5 kez ortalama
+
+düzen                           dosya  ort. dosya  listeleme   tek gün: okunan dosya · bayt · süre (ort.)
+(a) bölümsüz                       21      1,6 MB     0,02 s     21 dosya ·   32,9 MB · 0,35 s   PartitionFilters: [—]
+(b) tarih=…/                       28      1,2 MB     0,03 s      2 dosya ·    2,4 MB · 0,25 s   PartitionFilters: [isnotnull(tarih), (tarih = 2026-11-28)]
+(c) tarih=…/ + repartition         14      2,3 MB     0,02 s      1 dosya ·    2,3 MB · 0,20 s   PartitionFilters: [isnotnull(tarih), (tarih = 2026-11-28)]
+(d) tarih=…/bolge=…/              224      0,1 MB     0,09 s     16 dosya ·    2,2 MB · 0,37 s   PartitionFilters: [isnotnull(tarih), (tarih = 2026-11-28)]

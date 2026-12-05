@@ -1,0 +1,12 @@
+﻿# Performans kararının bağımsız tekrarı — README sırasıyla bütün hat baştan çalıştırıldıktan sonra (2026-12-05, ikinci çalıştırma)
+# Asıl ölçüm: kanit/performans-karari.txt · aynı komut: spark-submit is/toplu_is.py --sablon iot --olc
+
+Toplu 2 (olaylar ⋈ bölge×saat ortancası ⋈ sensorler.csv) · ısınma turu + 7 tur, denemeler dönüşümlü
+süre = collect() dahil · shuffle = turun aşamalarının shuffle write toplamı (Spark REST API)
+
+   A · ipucu yok · otomatik broadcast KAPALI            ort. 1,80 s · ortanca 1,83 s  (1,83 / 1,79 / 1,91 / 1,83 / 1,87 / 1,73 / 1,65)
+                                                        join: SortMergeJoin Inner, SortMergeJoin LeftOuter · Exchange(hash): 4 · shuffle 57,5 MB/tur · görev 39/tur
+   B · ipucu yok · otomatik broadcast AÇIK (varsayılan) ort. 1,78 s · ortanca 1,76 s  (1,78 / 1,71 / 1,71 / 1,85 / 1,88 / 1,76 / 1,74)
+                                                        join: BroadcastHashJoin Inner, SortMergeJoin LeftOuter · Exchange(hash): 3 · shuffle 57,5 MB/tur · görev 39/tur
+   C · broadcast(ortanca) ipucu · otomatik AÇIK         ort. 1,58 s · ortanca 1,56 s  (1,67 / 1,70 / 1,52 / 1,49 / 1,56 / 1,44 / 1,68)
+                                                        join: BroadcastHashJoin Inner, BroadcastHashJoin LeftOuter · Exchange(hash): 2 · shuffle 7,7 MB/tur · görev 37/tur

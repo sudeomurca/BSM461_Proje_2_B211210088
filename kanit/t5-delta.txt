@@ -1,0 +1,9 @@
+tablo: s3a://tablolar/iot/olaylar · son gün: 2026-12-04
+
+DESCRIBE HISTORY:
+   sürüm 0 · 2026-12-05 16:11:51 · WRITE  · eklenen dosya 13 · satır 2779029
+   sürüm 1 · 2026-12-05 16:11:52 · WRITE  · eklenen dosya 1 · satır 213765
+
+şimdiki sürüm (1): 2.992.794 satır
+versionAsOf 0: 2.779.029 satır · içinde son günün satırı: 0
+yazma süreleri: sürüm 0 (overwrite) 10,0 s · sürüm 1 (append) 0,8 s

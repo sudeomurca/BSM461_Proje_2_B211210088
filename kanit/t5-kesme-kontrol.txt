@@ -1,0 +1,8 @@
+hedef        ilk hâl  kesmeden sonra   surum değerleri · durum
+delta      2.992.794       2.992.794   [1] · sağlam (ilk hâliyle aynı)
+parquet    2.992.794               0   [] · OKUNAMIYOR: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+
+Parquet klasöründe şu an 0 veri dosyası (0,0 MB); _SUCCESS işareti YOK
+
+Delta geçmişi (kesme_delta):
+   sürüm 0 · 2026-12-05 16:12:15 · WRITE

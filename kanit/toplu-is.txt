@@ -1,0 +1,141 @@
+titresim dağılımı (temiz tablo):
+  yüzdelikler  p50=0,200 · p99=0,326 · p99,9=3,364 · p99,99=4,000
+  0,25'lik kovalar (alt sınır → satır):
+      0,00 →  2.500.396
+      0,25 →    479.094
+      1,50 →      1.211
+      1,75 →      1.233
+      2,00 →      1.225
+      2,25 →      1.217
+      2,50 →      1.215
+      2,75 →      1.154
+      3,00 →      1.170
+      3,25 →      1.291
+      3,50 →      1.181
+      3,75 →      1.214
+      4,00 →          1
+
+eşikler: titresim > 1,00 · sıcaklık sapması > 10,0 °C
+  titresim koşulu: 12.112 satır · sapma koşulu: 12.111 satır · ikisi birden: 12.106 satır
+  titresimi eşiğin altındaki satırlarda en büyük sıcaklık sapması: 5,17 °C
+
+Toplu 1 · bölge başına günlük sıcaklık döngüsü (anomali olmayan ölçümler, Türkiye saati):
+   bölge          en düşük  saat  en yüksek  saat  genlik
+   Güneydoğu         28,57     3      36,57    15    8,00
+   Akdeniz           26,11     3      34,12    15    8,01
+   Ege               20,99     3      28,98    15    7,99
+   Marmara           17,70     3      25,70    15    8,00
+   İç Anadolu        13,72     3      21,73    15    8,01
+   Karadeniz         12,11     3      20,11    15    8,00
+   Doğu Anadolu       7,29     3      15,28    15    7,99
+
+Toplu 2 · model bazında:
+   model    sensör      ölçüm  anomali   binde  ort. kayıp  kayıp>%5 sensör  anomali>%1 sensör
+   TX-200       25    373.190    4.081   10,94       %1,92                2                 10
+   TX-100       41    622.393    1.943    3,12       %0,31                0                  0
+   SN-10        39    576.391    1.785    3,10       %2,94                6                  0
+   KM-5         55    818.915    2.515    3,07       %2,13                6                  0
+   SN-12        40    601.905    1.793    2,98       %1,26                2                  0
+
+Toplu 2 · anomali oranı en yüksek 12 sensör:
+   sensor-187 TX-200  Doğu Anadolu  anomali   375 / 15.052 = %2,49
+   sensor-182 TX-200  Marmara       anomali   367 / 15.150 = %2,42
+   sensor-183 TX-200  Ege           anomali   367 / 15.267 = %2,40
+   sensor-190 TX-200  Ege           anomali   337 / 14.046 = %2,40
+   sensor-186 TX-200  Karadeniz     anomali   228 /  9.755 = %2,34
+   sensor-185 TX-200  İç Anadolu    anomali   357 / 15.295 = %2,33
+   sensor-189 TX-200  Marmara       anomali   352 / 15.179 = %2,32
+   sensor-188 TX-200  Güneydoğu     anomali   344 / 15.282 = %2,25
+   sensor-181 TX-200  Güneydoğu     anomali   335 / 15.332 = %2,19
+   sensor-184 TX-200  Akdeniz       anomali   321 / 15.010 = %2,14
+   sensor-003 SN-10   İç Anadolu    anomali    61 / 14.867 = %0,41
+   sensor-130 SN-10   Karadeniz     anomali    60 / 15.085 = %0,40
+
+Toplu 2 · veri kaybı oranı en yüksek 12 sensör (beklenen = ortanca ölçüm sayısı):
+   sensor-093 SN-10    9.607 / 15.170 → kayıp %36,7
+   sensor-031 KM-5     9.678 / 15.170 → kayıp %36,2
+   sensor-186 TX-200   9.755 / 15.170 → kayıp %35,7
+   sensor-062 SN-10    9.761 / 15.170 → kayıp %35,7
+   sensor-155 SN-12    9.793 / 15.170 → kayıp %35,4
+   sensor-124 KM-5     9.796 / 15.170 → kayıp %35,4
+   sensor-133 KM-5    13.770 / 15.170 → kayıp %9,2
+   sensor-171 SN-12   13.855 / 15.170 → kayıp %8,7
+   sensor-152 KM-5    13.869 / 15.170 → kayıp %8,6
+   sensor-057 SN-10   13.905 / 15.170 → kayıp %8,3
+   sensor-019 SN-10   13.915 / 15.170 → kayıp %8,3
+   sensor-038 SN-10   13.954 / 15.170 → kayıp %8,0
+   kaybı %5'ten fazla sensör: 16 · %15'ten fazla: 6 · beklenen: 15.170
+
+Toplu 2 · kaybın türü (kaybı %5'ten fazla sensörler; saatin 12 adet 5 dakikalık dilimi):
+   sensör     model     kayıp  dolu dilim  dolu dilimlerde en az ÷ en çok    boş dilim   tür
+   sensor-093 SN-10     %36,7          12                           0,901            —   zamana yayılmış kayıp
+   sensor-031 KM-5      %36,2          12                           0,919            —   zamana yayılmış kayıp
+   sensor-186 TX-200    %35,7          12                           0,809            —   zamana yayılmış kayıp
+   sensor-062 SN-10     %35,7          12                           0,916            —   zamana yayılmış kayıp
+   sensor-155 SN-12     %35,4          12                           0,913            —   zamana yayılmış kayıp
+   sensor-124 KM-5      %35,4          12                           0,888            —   zamana yayılmış kayıp
+   sensor-133 KM-5       %9,2          11                           0,897    55–59. dk   periyodik susma
+   sensor-171 SN-12      %8,7          11                           0,923    45–49. dk   periyodik susma
+   sensor-152 KM-5       %8,6          11                           0,927    20–24. dk   periyodik susma
+   sensor-057 SN-10      %8,3          11                           0,914    15–19. dk   periyodik susma
+   sensor-019 SN-10      %8,3          11                           0,928    25–29. dk   periyodik susma
+   sensor-038 SN-10      %8,0          11                           0,911    50–54. dk   periyodik susma
+   sensor-076 SN-10      %7,7          11                           0,914    40–44. dk   periyodik susma
+   sensor-095 KM-5       %7,6          11                           0,922      5–9. dk   periyodik susma
+   sensor-190 TX-200     %7,4          11                           0,886    10–14. dk   periyodik susma
+   sensor-114 KM-5       %7,1          11                           0,937    30–34. dk   periyodik susma
+
+Toplu 2 → kanit/explain-1.txt: plan ağacı (aşağıdan yukarı okunur)
+   AdaptiveSparkPlan (23)
+   +- Sort (22)
+      +- Exchange (21)
+         +- Project (20)
+            +- BroadcastHashJoin Inner BuildRight (19)
+               :- HashAggregate (15)
+               :  +- Exchange (14)
+               :     +- HashAggregate (13)
+               :        +- Project (12)
+               :           +- BroadcastHashJoin LeftOuter BuildRight (11)
+               :              :- Project (3)
+               :              :  +- Filter (2)
+               :              :     +- Scan parquet  (1)
+               :              +- BroadcastExchange (10)
+               :                 +- ObjectHashAggregate (9)
+               :                    +- Exchange (8)
+               :                       +- ObjectHashAggregate (7)
+               :                          +- Project (6)
+               :                             +- Filter (5)
+               :                                +- Scan parquet  (4)
+               +- BroadcastExchange (18)
+                  +- Filter (17)
+                     +- Scan csv  (16)
+   PushedFilters: [IsNotNull(sensor_id)]
+   ReadSchema: struct<sensor_id:string,bolge:string,sicaklik:double,titresim:double,saat_tr:int>
+   PushedFilters: [IsNotNull(titresim), LessThanOrEqual(titresim,1.0), IsNotNull(bolge), IsNotNull(saat_tr)]
+   ReadSchema: struct<bolge:string,sicaklik:double,titresim:double,saat_tr:int>
+   PushedFilters: [IsNotNull(sensor_id)]
+   ReadSchema: struct<sensor_id:string,bolge:string,model:string,kurulum_yili:int>
+
+Toplu 1 → kanit/explain-2.txt: plan ağacı (aşağıdan yukarı okunur)
+   AdaptiveSparkPlan (9)
+   +- Sort (8)
+      +- Exchange (7)
+         +- HashAggregate (6)
+            +- Exchange (5)
+               +- HashAggregate (4)
+                  +- Project (3)
+                     +- Filter (2)
+                        +- Scan parquet  (1)
+   PushedFilters: [IsNotNull(titresim), LessThanOrEqual(titresim,1.0), IsNotNull(sicaklik)]
+   ReadSchema: struct<bolge:string,sicaklik:double,nem:double,titresim:double,saat_tr:int>
+
+Performans kararı:
+Toplu 2 (olaylar ⋈ bölge×saat ortancası ⋈ sensorler.csv) · ısınma turu + 7 tur, denemeler dönüşümlü
+süre = collect() dahil · shuffle = turun aşamalarının shuffle write toplamı (Spark REST API)
+
+   A · ipucu yok · otomatik broadcast KAPALI            ort. 1,90 s · ortanca 1,91 s  (1,94 / 1,93 / 1,85 / 1,87 / 2,04 / 1,75 / 1,91)
+                                                        join: SortMergeJoin Inner, SortMergeJoin LeftOuter · Exchange(hash): 4 · shuffle 57,5 MB/tur · görev 39/tur
+   B · ipucu yok · otomatik broadcast AÇIK (varsayılan) ort. 1,86 s · ortanca 1,83 s  (1,93 / 1,98 / 1,83 / 1,83 / 1,81 / 1,89 / 1,78)
+                                                        join: BroadcastHashJoin Inner, SortMergeJoin LeftOuter · Exchange(hash): 3 · shuffle 57,5 MB/tur · görev 39/tur
+   C · broadcast(ortanca) ipucu · otomatik AÇIK         ort. 1,72 s · ortanca 1,65 s  (1,72 / 1,77 / 1,63 / 1,65 / 1,63 / 1,62 / 2,03)
+                                                        join: BroadcastHashJoin Inner, BroadcastHashJoin LeftOuter · Exchange(hash): 2 · shuffle 7,7 MB/tur · görev 37/tur

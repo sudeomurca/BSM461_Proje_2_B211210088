@@ -1,0 +1,6 @@
+model,sensor,olcum,anomali,anomali_binde,ort_kayip_yuzde,kayip_5ten_fazla_sensor,anomali_1den_fazla_sensor
+TX-200,25,373190,4081,10.94,1.92,2,10
+TX-100,41,622393,1943,3.12,0.31,0,0
+SN-10,39,576391,1785,3.1,2.94,6,0
+KM-5,55,818915,2515,3.07,2.13,6,0
+SN-12,40,601905,1793,2.98,1.26,2,0

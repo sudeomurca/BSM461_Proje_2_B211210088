@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 spark-warehouse/
+
+# Ders slaytları ve ödev yönergesi: repo public olduğu için GitHub'a konmaz.
+# Her üye kendi bilgisayarında kaynaklar/odev ve kaynaklar/ders klasörlerine koyar.
+kaynaklar/

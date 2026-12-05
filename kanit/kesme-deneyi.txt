@@ -1,0 +1,20 @@
+﻿# Z7 · yarıda kesme deneyi — kayıt özeti (2026-12-05)
+# Komutlar: is/t5_delta.py --hazirla → --yaz delta / --yaz parquet (yazma başladıktan sonra Ctrl+C ile aynı sinyal: SIGINT) → --kontrol
+# Kesme anı: delta yazma başladıktan 4,3 s sonra (tam yazma 9,0 s) · parquet 2,3 s sonra (tam yazma 4,0 s)
+
+== --yaz delta ==
+→ s3a://tablolar/iot/kesme_delta üzerine surum=2 yazılıyor (overwrite). Şimdi Ctrl+C ile kesin.
+
+== --yaz parquet ==
+→ s3a://islenmis/iot/kesme_parquet/ üzerine surum=2 yazılıyor (overwrite). Şimdi Ctrl+C ile kesin.
+16:13:02 ERROR FileFormatWriter: Aborting job a51496e8-2e7d-45a0-9cc8-21887b688c84.
+
+== --kontrol (kanit/t5-kesme-kontrol.txt) ==
+hedef        ilk hâl  kesmeden sonra   surum değerleri · durum
+delta      2.992.794       2.992.794   [1] · sağlam (ilk hâliyle aynı)
+parquet    2.992.794               0   [] · OKUNAMIYOR: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.
+
+Parquet klasöründe şu an 0 veri dosyası (0,0 MB); _SUCCESS işareti YOK
+
+Delta geçmişi (kesme_delta):
+   sürüm 0 · 2026-12-05 16:12:15 · WRITE

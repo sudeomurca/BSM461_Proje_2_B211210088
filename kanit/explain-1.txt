@@ -1,0 +1,144 @@
+# Toplu 2 (sensör başına anomali ve kayıp, sensorler.csv join) — explain(mode='formatted')
+
+== Physical Plan ==
+AdaptiveSparkPlan (23)
++- Sort (22)
+   +- Exchange (21)
+      +- Project (20)
+         +- BroadcastHashJoin Inner BuildRight (19)
+            :- HashAggregate (15)
+            :  +- Exchange (14)
+            :     +- HashAggregate (13)
+            :        +- Project (12)
+            :           +- BroadcastHashJoin LeftOuter BuildRight (11)
+            :              :- Project (3)
+            :              :  +- Filter (2)
+            :              :     +- Scan parquet  (1)
+            :              +- BroadcastExchange (10)
+            :                 +- ObjectHashAggregate (9)
+            :                    +- Exchange (8)
+            :                       +- ObjectHashAggregate (7)
+            :                          +- Project (6)
+            :                             +- Filter (5)
+            :                                +- Scan parquet  (4)
+            +- BroadcastExchange (18)
+               +- Filter (17)
+                  +- Scan csv  (16)
+
+
+(1) Scan parquet 
+Output [6]: [sensor_id#7572, bolge#7574, sicaklik#7575, titresim#7577, saat_tr#7578, tarih#7579]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/iot/temiz]
+PushedFilters: [IsNotNull(sensor_id)]
+ReadSchema: struct<sensor_id:string,bolge:string,sicaklik:double,titresim:double,saat_tr:int>
+
+(2) Filter
+Input [6]: [sensor_id#7572, bolge#7574, sicaklik#7575, titresim#7577, saat_tr#7578, tarih#7579]
+Condition : isnotnull(sensor_id#7572)
+
+(3) Project
+Output [5]: [sensor_id#7572, bolge#7574, sicaklik#7575, titresim#7577, saat_tr#7578]
+Input [6]: [sensor_id#7572, bolge#7574, sicaklik#7575, titresim#7577, saat_tr#7578, tarih#7579]
+
+(4) Scan parquet 
+Output [5]: [bolge#7604, sicaklik#7605, titresim#7607, saat_tr#7608, tarih#7609]
+Batched: true
+Location: InMemoryFileIndex [s3a://islenmis/iot/temiz]
+PushedFilters: [IsNotNull(titresim), LessThanOrEqual(titresim,1.0), IsNotNull(bolge), IsNotNull(saat_tr)]
+ReadSchema: struct<bolge:string,sicaklik:double,titresim:double,saat_tr:int>
+
+(5) Filter
+Input [5]: [bolge#7604, sicaklik#7605, titresim#7607, saat_tr#7608, tarih#7609]
+Condition : (((isnotnull(titresim#7607) AND (titresim#7607 <= 1.0)) AND isnotnull(bolge#7604)) AND isnotnull(saat_tr#7608))
+
+(6) Project
+Output [3]: [bolge#7604, sicaklik#7605, saat_tr#7608]
+Input [5]: [bolge#7604, sicaklik#7605, titresim#7607, saat_tr#7608, tarih#7609]
+
+(7) ObjectHashAggregate
+Input [3]: [bolge#7604, sicaklik#7605, saat_tr#7608]
+Keys [2]: [bolge#7604, saat_tr#7608]
+Functions [1]: [partial_percentile_approx(sicaklik#7605, 0.5, 10000, 0, 0)]
+Aggregate Attributes [1]: [buf#7704]
+Results [3]: [bolge#7604, saat_tr#7608, buf#7705]
+
+(8) Exchange
+Input [3]: [bolge#7604, saat_tr#7608, buf#7705]
+Arguments: hashpartitioning(bolge#7604, saat_tr#7608, 8), ENSURE_REQUIREMENTS, [plan_id=3693]
+
+(9) ObjectHashAggregate
+Input [3]: [bolge#7604, saat_tr#7608, buf#7705]
+Keys [2]: [bolge#7604, saat_tr#7608]
+Functions [1]: [percentile_approx(sicaklik#7605, 0.5, 10000, 0, 0)]
+Aggregate Attributes [1]: [percentile_approx(sicaklik#7605, 0.5, 10000, 0, 0)#7598]
+Results [3]: [bolge#7604, saat_tr#7608, percentile_approx(sicaklik#7605, 0.5, 10000, 0, 0)#7598 AS bolge_saat_ortanca#7597]
+
+(10) BroadcastExchange
+Input [3]: [bolge#7604, saat_tr#7608, bolge_saat_ortanca#7597]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true], input[1, int, true]),false), [plan_id=3696]
+
+(11) BroadcastHashJoin
+Left keys [2]: [bolge#7574, saat_tr#7578]
+Right keys [2]: [bolge#7604, saat_tr#7608]
+Join type: LeftOuter
+Join condition: None
+
+(12) Project
+Output [2]: [sensor_id#7572, ((titresim#7577 > 1.0) OR (sicaklik#7575 > (bolge_saat_ortanca#7597 + 10.0))) AS anomali#7620]
+Input [8]: [sensor_id#7572, bolge#7574, sicaklik#7575, titresim#7577, saat_tr#7578, bolge#7604, saat_tr#7608, bolge_saat_ortanca#7597]
+
+(13) HashAggregate
+Input [2]: [sensor_id#7572, anomali#7620]
+Keys [1]: [sensor_id#7572]
+Functions [2]: [partial_count(1), partial_sum(cast(anomali#7620 as int))]
+Aggregate Attributes [2]: [count#7656L, sum#7702L]
+Results [3]: [sensor_id#7572, count#7657L, sum#7703L]
+
+(14) Exchange
+Input [3]: [sensor_id#7572, count#7657L, sum#7703L]
+Arguments: hashpartitioning(sensor_id#7572, 8), ENSURE_REQUIREMENTS, [plan_id=3701]
+
+(15) HashAggregate
+Input [3]: [sensor_id#7572, count#7657L, sum#7703L]
+Keys [1]: [sensor_id#7572]
+Functions [2]: [count(1), sum(cast(anomali#7620 as int))]
+Aggregate Attributes [2]: [count(1)#7641L, sum(cast(anomali#7620 as int))#7643L]
+Results [3]: [sensor_id#7572, count(1)#7641L AS olcum#7642L, sum(cast(anomali#7620 as int))#7643L AS anomali#7644L]
+
+(16) Scan csv 
+Output [4]: [sensor_id#274, bolge#275, model#276, kurulum_yili#277]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/iot/sensorler.csv]
+PushedFilters: [IsNotNull(sensor_id)]
+ReadSchema: struct<sensor_id:string,bolge:string,model:string,kurulum_yili:int>
+
+(17) Filter
+Input [4]: [sensor_id#274, bolge#275, model#276, kurulum_yili#277]
+Condition : isnotnull(sensor_id#274)
+
+(18) BroadcastExchange
+Input [4]: [sensor_id#274, bolge#275, model#276, kurulum_yili#277]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3704]
+
+(19) BroadcastHashJoin
+Left keys [1]: [sensor_id#7572]
+Right keys [1]: [sensor_id#274]
+Join type: Inner
+Join condition: None
+
+(20) Project
+Output [9]: [sensor_id#7572, olcum#7642L, anomali#7644L, bolge#275, model#276, kurulum_yili#277, 15170 AS beklenen#7675, round(greatest(0.0, (1.0 - (cast(olcum#7642L as double) / 15170.0))), 4) AS kayip_orani#7683, round((cast(anomali#7644L as double) / cast(olcum#7642L as double)), 5) AS anomali_orani#7692]
+Input [7]: [sensor_id#7572, olcum#7642L, anomali#7644L, sensor_id#274, bolge#275, model#276, kurulum_yili#277]
+
+(21) Exchange
+Input [9]: [sensor_id#7572, olcum#7642L, anomali#7644L, bolge#275, model#276, kurulum_yili#277, beklenen#7675, kayip_orani#7683, anomali_orani#7692]
+Arguments: rangepartitioning(anomali_orani#7692 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=3708]
+
+(22) Sort
+Input [9]: [sensor_id#7572, olcum#7642L, anomali#7644L, bolge#275, model#276, kurulum_yili#277, beklenen#7675, kayip_orani#7683, anomali_orani#7692]
+Arguments: [anomali_orani#7692 DESC NULLS LAST], true, 0
+
+(23) AdaptiveSparkPlan
+Output [9]: [sensor_id#7572, olcum#7642L, anomali#7644L, bolge#275, model#276, kurulum_yili#277, beklenen#7675, kayip_orani#7683, anomali_orani#7692]
+Arguments: isFinalPlan=false

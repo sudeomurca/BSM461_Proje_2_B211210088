@@ -1,0 +1,20 @@
+titresim dağılımı (temiz tablo):
+  yüzdelikler  p50=0,200 · p99=0,326 · p99,9=3,364 · p99,99=4,000
+  0,25'lik kovalar (alt sınır → satır):
+      0,00 →  2.500.396
+      0,25 →    479.094
+      1,50 →      1.211
+      1,75 →      1.233
+      2,00 →      1.225
+      2,25 →      1.217
+      2,50 →      1.215
+      2,75 →      1.154
+      3,00 →      1.170
+      3,25 →      1.291
+      3,50 →      1.181
+      3,75 →      1.214
+      4,00 →          1
+
+eşikler: titresim > 1,00 · sıcaklık sapması > 10,0 °C
+  titresim koşulu: 12.112 satır · sapma koşulu: 12.111 satır · ikisi birden: 12.106 satır
+  titresimi eşiğin altındaki satırlarda en büyük sıcaklık sapması: 5,17 °C

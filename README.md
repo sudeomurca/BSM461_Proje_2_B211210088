@@ -38,11 +38,39 @@ docker compose exec araclar python araclar/senaryo.py --grup B211210088 --sablon
 
 ## 4. Toplu hat
 
+Sıra önemli: her betik bir öncekinin çıktısını okur. Ölçümler `kanit/olcumler-sude.csv`'ye, her betiğin
+çıktısı `kanit/t*.txt` dosyalarına kendiliğinden yazılır. Süreler: kitin önerdiği bellekle her biri birkaç dakika.
+
 ```bash
+# 0) toplu veri: 14 günlük 3 milyon olay + boyut tablosu (s3://ham/iot/tarih=…/, s3://ham/boyut/iot/sensorler.csv)
 docker compose exec araclar python araclar/uretici.py --grup B211210088 --sablon iot --toplu 3000000 --gun 14
-docker compose exec spark spark-submit is/toplu_is.py --sablon iot
+
+# 1) Z2 · JSON ↔ Parquet, üç kodek                      → kanit/t1-bicim.txt
+docker compose exec spark spark-submit is/t1_bicim.py
+# 2) Z4 · S3 dosya düzeni, küçük dosya                  → kanit/t2-duzen.txt
+docker compose exec spark spark-submit is/t2_duzen.py
+# 3) Z3 · bölüm anahtarı adayları, tuzlama, tekrarlar   → kanit/t3-sicak.txt
+docker compose exec spark spark-submit is/t3_sicak.py
+# 4) Z10 · kirli veri sayımı ve kararı → s3://islenmis/iot/temiz/ ve karantina/   → kanit/t4-kirli.txt
+docker compose exec spark spark-submit is/t4_kirli.py
+# 5) Z5 · iki toplu soru → Delta sonuç tabloları, explain, performans kararı
+#    → kanit/toplu-is.txt, explain-1.txt, explain-2.txt, anomali-dagilim.txt, performans-karari.txt
+docker compose exec spark spark-submit is/toplu_is.py --sablon iot --olc
+#    Spark UI ekran görüntüsü için iş bitince 5 dk açık kalır: http://localhost:4040
+docker compose exec spark spark-submit is/toplu_is.py --sablon iot --bekle 300
+# 6) Z7 · Delta: iki sürüm + zaman yolculuğu                                     → kanit/t5-delta.txt
+docker compose exec spark spark-submit is/t5_delta.py
+#    yarıda kesme deneyi: hazırla → iki yazmayı Ctrl+C ile kes → kontrol          → kanit/t5-kesme-kontrol.txt
+docker compose exec spark spark-submit is/t5_delta.py --hazirla
+docker compose exec spark spark-submit is/t5_delta.py --yaz delta      # birkaç saniye sonra Ctrl+C
+docker compose exec spark spark-submit is/t5_delta.py --yaz parquet    # birkaç saniye sonra Ctrl+C
+docker compose exec spark spark-submit is/t5_delta.py --kontrol
+# 7) Z10 · iki toplu sorunun grafikleri (matplotlib geçici olarak kurulur)        → kanit/grafik-*.png
+docker compose run --rm araclar sh -c "pip install -q matplotlib==3.9.2 && python analiz/toplu_grafik.py"
 ```
-<!-- Sude: kendi işlerinin komutlarını buraya ekle -->
+
+Toplu verinin tarihleri üretildiği güne göre değişir (üretici "bugünden geriye" yazar); betikler tarihi
+sabit yazmaz, veriden okur.
 
 ## 5. Akış hattı
 

@@ -1,0 +1,17 @@
+sensor_id,dolu_dilim,en_az,en_cok,model,kayip_orani,bos_dilim,en_az_bolu_en_cok,tur
+sensor-093,12,755,838,SN-10,0.3667,,0.901,zamana yayılmış kayıp
+sensor-031,12,768,836,KM-5,0.362,,0.919,zamana yayılmış kayıp
+sensor-186,12,717,886,TX-200,0.357,,0.809,zamana yayılmış kayıp
+sensor-062,12,775,846,SN-10,0.3566,,0.916,zamana yayılmış kayıp
+sensor-155,12,791,866,SN-12,0.3544,,0.913,zamana yayılmış kayıp
+sensor-124,12,774,872,KM-5,0.3543,,0.888,zamana yayılmış kayıp
+sensor-133,11,1193,1330,KM-5,0.0923,11,0.897,periyodik susma
+sensor-171,11,1215,1317,SN-12,0.0867,9,0.923,periyodik susma
+sensor-152,11,1215,1311,KM-5,0.0858,4,0.927,periyodik susma
+sensor-057,11,1208,1322,SN-10,0.0834,3,0.914,periyodik susma
+sensor-019,11,1224,1319,SN-10,0.0827,5,0.928,periyodik susma
+sensor-038,11,1202,1319,SN-10,0.0802,10,0.911,periyodik susma
+sensor-076,11,1230,1346,SN-10,0.0773,8,0.914,periyodik susma
+sensor-095,11,1217,1320,KM-5,0.0765,1,0.922,periyodik susma
+sensor-190,11,1192,1346,TX-200,0.0741,2,0.886,periyodik susma
+sensor-114,11,1227,1310,KM-5,0.0714,6,0.937,periyodik susma

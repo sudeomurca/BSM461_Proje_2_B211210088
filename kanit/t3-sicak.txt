@@ -1,0 +1,17 @@
+3.000.000 satır (temizlenmemiş) · 8 bölüm
+
+anahtar     farklı değer   en büyük değer      payı   en dolu ÷ ort.
+sensor_id            201   sensor-079         %0,52             1,32
+bolge                  8   Akdeniz           %14,50             2,14
+tarih                 14   2026-12-04         %7,14             2,00
+saat                  24   1                  %4,18             1,46
+
+sensör başına satır (200 sensör): en az 9.630 · ortanca 15.202 · en çok 15.620 · en çok ÷ ortanca 1,027 · sensor_id boş: 1.172 satır
+
+en dengesiz aday 'bolge' (2,14):
+   tuzlama  : en büyük değer Akdeniz → Akdeniz#0 … #7 · en dolu ÷ ortalama 2,57
+   bileşik  : (bolge, tarih) · 112 farklı değer · en dolu ÷ ortalama 1,30
+   bileşik  : (bolge, sensor_id) · 407 farklı değer · en dolu ÷ ortalama 1,36
+
+bire bir aynı satır: 6.036 fazladan kopya (%0,201)
+sensör başına ölçüm sayısı: tekilleştirmeden önce/sonra farklı çıkan sensör 200 · en büyük fark 46 satır

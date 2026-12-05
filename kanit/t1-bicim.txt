@@ -1,0 +1,12 @@
+şema çıkarımı: 4,84 s  ↔  şema elle: 0,12 s
+
+ham JSON: 3.000.000 satır · 14 dosya · 410,7 MB · olay başına 143,5 bayt
+
+biçim             dosya       boyut   JSON ÷     yazma  sorgu (ort.)
+Parquet snappy       21     44,2 MB      9,3     4,3 s        0,31 s   (0,30, 0,30, 0,32, 0,33, 0,31)
+Parquet zstd         21     32,9 MB     12,5     5,0 s        0,26 s   (0,25, 0,26, 0,30, 0,26, 0,24)
+Parquet gzip         21     32,3 MB     12,7     4,4 s        0,26 s   (0,24, 0,25, 0,27, 0,25, 0,28)
+
+JSON (ham)           14    410,7 MB      1,0         —        0,96 s   (1,03, 0,92, 0,95, 0,94, 0,95)
+
+aynı sorgu: JSON 0,96 s ↔ Parquet snappy 0,31 s → 3,1 kat
