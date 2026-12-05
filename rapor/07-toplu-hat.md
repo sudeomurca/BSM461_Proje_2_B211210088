@@ -1,7 +1,8 @@
 # 7. Toplu hat (Z5)
 
-İş: `is/toplu_is.py`. Girdi: temiz Parquet (`s3://islenmis/iot/temiz/`, 2.992.794 satır, `is/t4_kirli.py`) ve boyut
-tablosu `s3://ham/boyut/iot/sensorler.csv` (200 satır). Çıktı: üç Delta tablosu (`s3://tablolar/iot/toplu1_bolge_saat`,
+İş: `is/toplu_is.py`. Girdi: ham JSON (`s3://ham/iot/`) ve boyut tablosu `s3://ham/boyut/iot/sensorler.csv`
+(200 satır). İş önce temizleme adımını çalıştırıp temiz Parquet tablosunu yazar (`s3://islenmis/iot/temiz/`,
+2.992.794 satır; kararlar 10. bölümde, sayımları `is/t4_kirli.py`), sonra soruları bu tablodan cevaplar. Çıktı: üç Delta tablosu (`s3://tablolar/iot/toplu1_bolge_saat`,
 `toplu2_sensor`, `toplu2_model`) ve grafik için küçük CSV'ler (`analiz/veri/`). Bütün sayılar `kanit/toplu-is.txt`,
 `kanit/anomali-dagilim.txt`, `kanit/performans-karari.txt` ve `kanit/olcumler-sude.csv` dosyalarından.
 
@@ -84,9 +85,11 @@ Görev süresi dağılımı: ana tarama aşamasının **14 görevi** en az 0,8 s
 ## 7.4 Performans kararı: ortanca tablosunu açıkça broadcast etmek
 
 **Gözlem.** Spark, `sensorler.csv`'yi kendisi broadcast etti ama olaylar ⋈ bölge×saat ortancası join'ini sort-merge
-join olarak bıraktı. Bu tablo yalnızca 168 satır, ama Spark bunu ancak çalıştırınca öğreniyor. Join stratejisini
-toplulaştırma sonucunun tahmini boyutuna göre seçiyor (H05 §5.2) ve bu tahmin 2.992.794 satırlık girdiye dayanıyor.
-Sonuç: 3 milyon satırlık olay tablosu join anahtarına göre shuffle ediliyor.
+join olarak bıraktı. Spark join stratejisini, iş çalışmadan önceki boyut tahminine göre seçer (H05 §5.2). Bu tahmini
+ölçtük (`toplu_is.py --tahmin`, `kanit/broadcast-tahmini.txt`): 168 satırlık ortanca tablosu için tahmin
+**14.335.205 bayt (13,7 MB)**, otomatik broadcast eşiği 10.485.760 bayt (10 MB). Tahmin, toplulaştırmanın satırları
+168'e indireceğini bilemediği için girdiye (30,1 MB) yakın kalıyor ve eşiği aşıyor. Sonuç: 3 milyon satırlık olay
+tablosu join anahtarına göre shuffle ediliyor.
 
 **Karar.** `isaretle()` içinde ortanca tablosunu `F.broadcast(…)` ile işaretledik.
 

@@ -1,0 +1,5 @@
+Spark'ın bölge×saat ortanca tablosu için join öncesi boyut tahmini: 14.335.205 bayt (13,7 MB)
+temiz tablo girdisinin tahmini: 31.537.451 bayt (30,1 MB)
+otomatik broadcast eşiği (spark.sql.autoBroadcastJoinThreshold): 10.485.760 bayt (10,0 MB)
+tablonun gerçek satır sayısı: 168
+sonuç: tahmin eşiğin ÜSTÜNDE → Spark kendiliğinden broadcast etmez

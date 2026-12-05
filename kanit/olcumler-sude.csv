@@ -145,3 +145,4 @@ tarih,kisi,bilesen,ne,deger,birim,tekrar,komut,not
 2026-12-05,Sude,Z5,perf_C_ortanca_sure,1.6492,s,7,spark-submit is/toplu_is.py --sablon iot --olc,broadcast(ortanca) ipucu · otomatik AÇIK
 2026-12-05,Sude,Z5,perf_C_shuffle,8095937,bayt/tur,7,spark-submit is/toplu_is.py --sablon iot --olc,"broadcast(ortanca) ipucu · otomatik AÇIK · join BroadcastHashJoin Inner, BroadcastHashJoin LeftOuter · Exchange(hash) 2"
 2026-12-05,Sude,Z5,perf_C_gorev,37,görev/tur,7,spark-submit is/toplu_is.py --sablon iot --olc,broadcast(ortanca) ipucu · otomatik AÇIK
+2026-12-05,Sude,Z5,broadcast_ortanca_tahmini,14335205,bayt,1,spark-submit is/toplu_is.py --sablon iot --tahmin,optimizedPlan.stats.sizeInBytes · gerçek 168 satır · eşik 10485760 bayt

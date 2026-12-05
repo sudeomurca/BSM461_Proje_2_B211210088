@@ -13,7 +13,7 @@ Kararlar (gerekçe: rapor/05-depolama.md ve rapor/10-kirli-veri.md):
 Betik iki kez çalıştırılırsa aynı sonucu verir (overwrite + bütün alanlara göre tekilleştirme).
 """
 from pyspark.sql import functions as F
-from ortak_toplu import (ALANLAR, HAM, ISLENMIS, oturum, ham_oku, sensorler, s3_boyut, tr, mb, kanit_yaz, olcum)
+from ortak_toplu import (ALANLAR, HAM, TEMIZ, KARANTINA, oturum, temizle, s3_boyut, tr, mb, kanit_yaz, olcum)
 
 KOMUT = "spark-submit is/t4_kirli.py"
 spark = oturum("t4-kirli")
@@ -47,10 +47,7 @@ olcum("Z10", "kirli_satir_toplam", n_kusurlu, "satır", 1, KOMUT, "en az bir ala
 olcum("Z10", "tekrar_fazladan_kopya", tekrar, "satır", 1, KOMUT, "ham metinde bire bir aynı satır (md5 özetiyle)")
 
 # ── 2. karar: tekilleştir · bölgeyi düzelt · sensörsüzü karantinaya al ─────────
-ham = ham_oku(spark).drop("tarih")
-tekil = ham.dropDuplicates(ALANLAR)
-boyut = F.broadcast(sensorler(spark).select("sensor_id", F.col("bolge").alias("bolge_boyut")))
-birlesik = tekil.join(boyut, "sensor_id", "left")
+tekil, birlesik = temizle(spark)                 # aynı fonksiyonu toplu_is.py de kullanır (is/ortak_toplu.py)
 uyumsuz = birlesik.filter(F.col("bolge").isNotNull() & F.col("bolge_boyut").isNotNull()
                           & (F.col("bolge") != F.col("bolge_boyut"))).count()
 bilinmeyen = birlesik.filter(F.col("sensor_id").isNotNull() & F.col("bolge_boyut").isNull()).count()
@@ -58,19 +55,6 @@ duzeltilen = birlesik.filter(F.col("bolge").isNull() & F.col("bolge_boyut").isNo
 s.append(f"\nolaydaki bölge ↔ sensorler.csv bölgesi uyuşmayan satır: {tr(uyumsuz)} · sensorler.csv'de olmayan sensör: {tr(bilinmeyen)}")
 olcum("Z10", "bolge_boyut_uyumsuz", uyumsuz, "satır", 1, KOMUT, "bölge dolu ama sensorler.csv'dekinden farklı")
 olcum("Z10", "sensor_boyutta_yok", bilinmeyen, "satır", 1, KOMUT)
-
-z = F.to_timestamp("olay_zamani")
-hazir = (birlesik.withColumn("bolge", F.coalesce("bolge", "bolge_boyut")).drop("bolge_boyut")
-                 .withColumn("olay_zamani", z)
-                 .withColumn("tarih", F.to_date(z))
-                 .withColumn("saat_tr", F.hour(F.from_utc_timestamp(z, "Europe/Istanbul"))))
-karantina = hazir.filter(F.col("sensor_id").isNull() | F.col("olay_zamani").isNull())
-temiz = hazir.filter(F.col("sensor_id").isNotNull() & F.col("olay_zamani").isNotNull())
-
-TEMIZ, KARANTINA = f"{ISLENMIS}temiz/", f"{ISLENMIS}karantina/"
-(temiz.repartition("tarih").write.mode("overwrite").option("compression", "zstd")
-      .partitionBy("tarih").parquet(TEMIZ))
-karantina.write.mode("overwrite").option("compression", "zstd").parquet(KARANTINA)
 
 t = spark.read.parquet(TEMIZ)
 n_temiz, n_kar = t.count(), spark.read.parquet(KARANTINA).count()

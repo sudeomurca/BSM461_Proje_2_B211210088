@@ -60,6 +60,35 @@ def sensorler(spark):
     return spark.read.option("header", True).schema(SENSOR_SEMA).csv(BOYUT)
 
 
+TEMIZ = f"{ISLENMIS}temiz/"
+KARANTINA = f"{ISLENMIS}karantina/"
+
+
+def temizle(spark):
+    """Toplu hattın temizleme adımı (Z10 kararı; sayımı ve gerekçesi is/t4_kirli.py ve rapor/10-kirli-veri.md):
+      • bire bir aynı satır          → fazladan kopya atılır (bütün alanlara göre tekilleştirme)
+      • bolge eksik/boş               → sensorler.csv'deki bölge yazılır
+      • sensor_id eksik/boş           → karantina
+      • ölçüm alanı boş               → satır tutulur
+    Temiz tablo tarih=…/ klasörlerine, her gün tek dosya, zstd ile yazılır. overwrite + tekilleştirme sayesinde
+    aynı ham veriyle tekrar çalışınca aynı sonucu verir. Döndürür: (tekilleştirilmiş, boyutla birleşmiş) DataFrame'ler."""
+    from pyspark.sql import functions as F
+    tekil = ham_oku(spark).drop("tarih").dropDuplicates(ALANLAR)
+    boyut = F.broadcast(sensorler(spark).select("sensor_id", F.col("bolge").alias("bolge_boyut")))
+    birlesik = tekil.join(boyut, "sensor_id", "left")
+    z = F.to_timestamp("olay_zamani")
+    hazir = (birlesik.withColumn("bolge", F.coalesce("bolge", "bolge_boyut")).drop("bolge_boyut")
+                     .withColumn("olay_zamani", z)
+                     .withColumn("tarih", F.to_date(z))
+                     .withColumn("saat_tr", F.hour(F.from_utc_timestamp(z, "Europe/Istanbul"))))
+    karantina = hazir.filter(F.col("sensor_id").isNull() | F.col("olay_zamani").isNull())
+    temiz = hazir.filter(F.col("sensor_id").isNotNull() & F.col("olay_zamani").isNotNull())
+    (temiz.repartition("tarih").write.mode("overwrite").option("compression", "zstd")
+          .partitionBy("tarih").parquet(TEMIZ))
+    karantina.write.mode("overwrite").option("compression", "zstd").parquet(KARANTINA)
+    return tekil, birlesik
+
+
 # ── ölçüm yardımcıları ─────────────────────────────────────────────────────────
 def olc(f, tekrar=1):
     """f'yi `tekrar` kez çalıştırır: (son sonuç, ortalama süre, bütün süreler)."""

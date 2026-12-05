@@ -20,9 +20,13 @@ alınınca satırın yerine geçer). Komutlar ve çalıştırma sırası: `READM
 ## Ne nerede
 
 **Betikler** (`is/`, hepsi `docker compose exec spark spark-submit is/<ad>.py`):
-`t1_bicim.py` (Z2) → `t2_duzen.py` (Z4) → `t3_sicak.py` (Z3) → `t4_kirli.py` (Z10, temiz tabloyu yazar) →
-`toplu_is.py --sablon iot --olc` (Z5) → `t5_delta.py` (+ `--hazirla`, `--yaz delta|parquet` Ctrl+C ile, `--kontrol`) (Z7).
-Ortak yardımcılar `is/ortak_toplu.py`. Grafikler `analiz/toplu_grafik.py` (README'deki `docker compose run` komutuyla).
+`t1_bicim.py` (Z2) → `t2_duzen.py` (Z4) → `t3_sicak.py` (Z3) → `t4_kirli.py` (Z10 sayımı) →
+`toplu_is.py --sablon iot --olc` (Z5: temizleme + join + toplulaştırma + Delta; `--tahmin` boyut tahmini) →
+`t5_delta.py` (+ `--hazirla`, `--yaz delta|parquet` Ctrl+C ile, `--kontrol`) (Z7).
+Temizleme kararı tek yerde: `is/ortak_toplu.py` → `temizle()` (t4 ve toplu_is aynı fonksiyonu çağırır).
+Grafikler `analiz/toplu_grafik.py` (README'deki `docker compose run` komutuyla).
+Kanıt dosyaları 2026-12-05 ölçümleridir. Temizleme sonradan `toplu_is.py`'ye taşındı. Taşımadan sonra iki betik yeniden
+çalıştırıldı ve bütün sonuç tabloları ile `t4-kirli.txt` bayt bayt aynı çıktı.
 
 **S3'teki tablolar:**
 
@@ -78,6 +82,29 @@ Temiz tablonun sütunları: `olay_zamani` (timestamp, UTC), `sensor_id`, `bolge`
    bu makinede üretilen veriden geldi (veri 2026-11-21 … 12-04). Başka gün üretilirse dağılım aynı kalır ama tarihler
    kayar. O durumda README → "4. Toplu hat" komutları sırayla yeniden çalıştırılır ve rapordaki sayılar
    `kanit/olcumler-sude.csv` ile yeniden karşılaştırılır.
+
+**Grupça karar verilmesi gereken açık konular:**
+1. **Rapordaki toplu sayılar hangi üretimden?** Üretici veriyi "bugünden geriye" yazar. Başka bir gün üretilen veride
+   desenler aynı kalır (arızalı grup, susan sensörler), ama tam sayılar değişir (ör. 6.036 tekrar, 2.992.794 satır),
+   çünkü üreticinin rastgele adımları tarihe bağlı. `PROJE.md` "toplu sayılar tek üretimden" diyor. Ya bu üretim
+   (2026-12-05, `kanit/uretim-toplu.txt`) kullanılır ya da Gün 5'te README → 4. bölüm yeniden çalıştırılır ve
+   `rapor/05`, `06`, `07`, `10`'daki sayılar yeni `kanit/olcumler-sude.csv` ile güncellenir.
+2. **Anomali tanımı, şablon ve 4 soru** `PROJE.md`'de hâlâ "taslak/öneri". Değişirse `toplu_is.py` eşiklerle yeniden
+   çalışır ve 7. bölümdeki sayılar güncellenir.
+3. **`kanit/ortam.png` yok.** Yönerge `dogrula.sh --tam` çıktısının ekran görüntüsünü istiyor (Adım 2, Ek). Repoda
+   yalnız çekirdek denetiminin metni var (`kanit/ortam-cekirdek.txt`). Biri iki doğrulama komutunu
+   (README → 2. bölüm) çalıştırıp ekranın görüntüsünü `kanit/ortam.png` olarak eklemeli.
+4. **`kanit/olcumler.csv`** yönergedeki dosya adı. `olcumler-sude.csv` (ve ötekiler) bu dosyada birleşmeli (03).
+5. **Z3'ün çoğaltma kısmı** (her bileşen kaç kopya, üretimde kaç olmalı) S3 ve Delta'yı da kapsar. Z0 garanti
+   tablosuyla birlikte yazılmalı. Toplu tarafta kitte S3 tek düğüm, çoğaltma yok (KIT_README §8).
+
+**Kaynakça girdileri** (benim parçalarımda atıf yapılanlar; kaynakçaya bu biçimde girmeli):
+- BSM461 Hafta 2 Ders Notu — Tek Makinenin Sınırı: Bellek, Biçim ve Sütunlu Depolama (§7 Parquet Anatomisi, §8 Pushdown, §9 Sıkıştırma Kodekleri ve Bölünebilirlik)
+- BSM461 Hafta 3 Ders Notu (§2 idempotentlik, §3 Bölümleme)
+- BSM461 Hafta 4 Ders Notu (§5 Küçük Dosya Problemi, §6 Nesne Deposu, §7 Demo: Ölçülen İki Bedel)
+- BSM461 Hafta 5 Ders Notu (§3 Shuffle, §4 Combiner, §5 Join Desenleri, §5.2 broadcast join, §6 Veri Çarpıklığı)
+- BSM461 Hafta 6 Ders Notu (§4 İş, Aşama, Görev; §5 DataFrame, Catalyst ve explain())
+- BSM461 Dönem Projesi Başlangıç Kiti, README.md — https://github.com/sumeyyekaynak/bsm461-proje-kit (§8 bilinçli sadeleştirmeler)
 
 **Bilinen ayrıntılar:**
 - Kitte Spark sürücüsü 1 GB. `t4_kirli.py` bu yüzden ham metni belleğe almadan sayıyor ve tekrarları md5 özetiyle

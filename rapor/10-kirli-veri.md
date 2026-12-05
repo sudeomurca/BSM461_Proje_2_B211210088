@@ -3,7 +3,8 @@
 > Bu parça Z10'un "kirli veri" ve "iki grafik" kısımlarını içerir. KVKK notu ve bölümün birleştirilmesi rapor
 > parçasında (03) yapılır.
 
-Ölçüm ve karar: `is/t4_kirli.py`. Sayılar `kanit/t4-kirli.txt` ve `kanit/olcumler-sude.csv` dosyalarından.
+Sayım: `is/t4_kirli.py`. Karar `is/ortak_toplu.py` → `temizle()` içinde uygulanır. Toplu iş (`is/toplu_is.py`) her
+çalıştığında aynı fonksiyonla temizler. Sayılar `kanit/t4-kirli.txt` ve `kanit/olcumler-sude.csv` dosyalarından.
 
 ## 10.x Kirli veri: ne bulduk, ne yaptık
 

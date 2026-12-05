@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
-"""ADIM 8 · Z5 TOPLU HAT — temiz olaylar + sensorler.csv → iki toplu soru → Delta tabloları.
+"""ADIM 8 · Z5 TOPLU HAT — ham JSON → temizleme → sensorler.csv ile join → toplulaştırma → Delta tabloları.
 
-    docker compose exec spark spark-submit is/toplu_is.py --sablon iot                 # önce t4_kirli.py
+    docker compose exec spark spark-submit is/toplu_is.py --sablon iot                 # önce toplu veri üretilmeli
     docker compose exec spark spark-submit is/toplu_is.py --sablon iot --bekle 300     # + Spark UI 5 dk açık
     docker compose exec spark spark-submit is/toplu_is.py --sablon iot --olc           # + performans kararı ölçümü
+    docker compose exec spark spark-submit is/toplu_is.py --sablon iot --tahmin        # yalnız boyut tahmini
 
-Girdi : s3a://islenmis/iot/temiz/ (t4_kirli.py: tekilleştirilmiş, bölgesi düzeltilmiş, tarih=…/)
+Girdi : s3a://ham/iot/ (ham JSON). İş önce temizler (ortak_toplu.temizle: tekilleştirme, bölge düzeltme,
+        karantina) ve s3a://islenmis/iot/temiz/ tablosunu yazar; --temiz-hazir bu adımı atlar.
         s3a://ham/boyut/iot/sensorler.csv (200 satır: sensor_id, bolge, model, kurulum_yili)
 Sorular (PROJE.md → "Sorularımız"):
   Toplu 1  Bölgeye ve günün saatine (Türkiye saati) göre sıcaklık deseni nasıl?
@@ -23,8 +25,8 @@ Veri kaybı oranı (sensör başına): 1 − sensörün ölçüm sayısı ÷ bü
 """
 import argparse, json, re, time, urllib.request
 from pyspark.sql import functions as F
-from ortak_toplu import (BOYUT, ISLENMIS, TABLOLAR, oturum, sensorler, olc, plan_metni, tr, kanit_yaz,
-                         kucuk_csv, olcum)
+from ortak_toplu import (BOYUT, ISLENMIS, TABLOLAR, TEMIZ, KARANTINA, oturum, sensorler, temizle, olc, plan_metni,
+                         tr, mb, kanit_yaz, kucuk_csv, olcum)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--sablon", default="iot", choices=["iot"], help="bu proje yalnızca iot şablonunu kullanır")
@@ -33,6 +35,10 @@ ap.add_argument("--sicaklik-sapma", type=float, default=10.0, help="°C, bölge 
 ap.add_argument("--olc", action="store_true", help="performans kararını ölç (broadcast açık ↔ kapalı)")
 ap.add_argument("--tekrar", type=int, default=7)
 ap.add_argument("--bekle", type=int, default=0, help="sonda Spark UI için kaç saniye beklensin")
+ap.add_argument("--temiz-hazir", action="store_true",
+                help="temizleme adımını atla: temiz tablo bu veriden zaten yazıldıysa (ör. t4_kirli.py çalıştıysa)")
+ap.add_argument("--tahmin", action="store_true",
+                help="yalnızca Spark'ın ortanca tablosu için boyut tahminini ölç ve çık (performans kararının dayanağı)")
 a = ap.parse_args()
 KOMUT = "spark-submit is/toplu_is.py --sablon iot"
 T_ESIK, S_SAPMA = a.titresim_esik, a.sicaklik_sapma
@@ -40,6 +46,34 @@ T_ESIK, S_SAPMA = a.titresim_esik, a.sicaklik_sapma
 spark = oturum("toplu-iot")
 temiz = lambda: spark.read.parquet(f"{ISLENMIS}temiz/")
 s = []
+
+if a.tahmin:
+    # Spark join stratejisini, çalıştırmadan önce optimize edilmiş plandaki boyut tahminine göre seçer.
+    tt = temiz()
+    ort = (tt.filter(F.col("titresim") <= T_ESIK).groupBy("bolge", "saat_tr")
+             .agg(F.expr("percentile_approx(sicaklik, 0.5)").alias("bolge_saat_ortanca")))
+    tahmin = int(str(ort._jdf.queryExecution().optimizedPlan().stats().sizeInBytes()))
+    girdi = int(str(tt._jdf.queryExecution().optimizedPlan().stats().sizeInBytes()))
+    esik = int(spark.conf.get("spark.sql.autoBroadcastJoinThreshold").rstrip("b"))   # Spark "10485760b" biçiminde verir
+    gercek = ort.count()
+    metin = (f"Spark'ın bölge×saat ortanca tablosu için join öncesi boyut tahmini: {tr(tahmin)} bayt ({mb(tahmin)})\n"
+             f"temiz tablo girdisinin tahmini: {tr(girdi)} bayt ({mb(girdi)})\n"
+             f"otomatik broadcast eşiği (spark.sql.autoBroadcastJoinThreshold): {tr(esik)} bayt ({mb(esik)})\n"
+             f"tablonun gerçek satır sayısı: {gercek}\n"
+             f"sonuç: tahmin eşiğin {'ÜSTÜNDE → Spark kendiliğinden broadcast etmez' if tahmin > esik else 'altında'}")
+    olcum("Z5", "broadcast_ortanca_tahmini", tahmin, "bayt", 1, KOMUT + " --tahmin",
+          f"optimizedPlan.stats.sizeInBytes · gerçek {gercek} satır · eşik {esik} bayt")
+    print(metin)
+    print("\n→ " + kanit_yaz("broadcast-tahmini.txt", metin))
+    spark.stop()
+    raise SystemExit(0)
+
+# ── 0. Temizleme: ham JSON → temiz Parquet (+ karantina) ──────────────────────
+if not a.temiz_hazir:
+    t0 = time.perf_counter()
+    temizle(spark)
+    s.append(f"temizleme: s3a://ham/iot/ → {TEMIZ} ({tr(temiz().count())} satır) · karantina → {KARANTINA}"
+             f" · {tr(time.perf_counter() - t0, '.1f')} s\n")
 
 # ── 0. Anomali eşiğinin dayanağı: dağılım ölçümü ──────────────────────────────
 t = temiz()
