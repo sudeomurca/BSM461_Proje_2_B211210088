@@ -56,11 +56,12 @@ docker compose exec spark spark-submit is/t4_kirli.py
 # 5) Z5 · toplu hat: ham → temizleme (4'teki kararın aynısı) → join → toplulaştırma → Delta, explain, performans
 #    (temizleme her çalıştırmada yeniden yapılır; 4 zaten çalıştıysa --temiz-hazir ile atlanabilir)
 #    → kanit/toplu-is.txt, explain-1.txt, explain-2.txt, anomali-dagilim.txt, performans-karari.txt
-docker compose exec spark spark-submit is/toplu_is.py --sablon iot --olc
+#    Spark UI ekran görüntüsü için iş bitince 5 dk açık kalır: http://localhost:4040 (beklemeden çıkmak için Ctrl+C)
+#    (--olc ve --bekle tek komutta: ayrı çalıştırılırsa --olc'suz tur kanit/toplu-is.txt'i performans bölümü
+#     olmadan yeniden yazar)
+docker compose exec spark spark-submit is/toplu_is.py --sablon iot --olc --bekle 300
 #    performans kararının dayanağı: Spark'ın ortanca tablosu için boyut tahmini → kanit/broadcast-tahmini.txt
 docker compose exec spark spark-submit is/toplu_is.py --sablon iot --tahmin
-#    Spark UI ekran görüntüsü için iş bitince 5 dk açık kalır: http://localhost:4040
-docker compose exec spark spark-submit is/toplu_is.py --sablon iot --bekle 300
 # 6) Z7 · Delta: iki sürüm + zaman yolculuğu                                     → kanit/t5-delta.txt
 docker compose exec spark spark-submit is/t5_delta.py
 #    yarıda kesme deneyi: hazırla → iki yazmayı Ctrl+C ile kes → kontrol          → kanit/t5-kesme-kontrol.txt

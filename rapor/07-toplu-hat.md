@@ -88,7 +88,10 @@ Görev süresi dağılımı: ana tarama aşamasının **14 görevi** en az 0,8 s
 join olarak bıraktı. Spark join stratejisini, iş çalışmadan önceki boyut tahminine göre seçer (H05 §5.2). Bu tahmini
 ölçtük (`toplu_is.py --tahmin`, `kanit/broadcast-tahmini.txt`): 168 satırlık ortanca tablosu için tahmin
 **14.335.205 bayt (13,7 MB)**, otomatik broadcast eşiği 10.485.760 bayt (10 MB). Tahmin, toplulaştırmanın satırları
-168'e indireceğini bilemediği için girdiye (30,1 MB) yakın kalıyor ve eşiği aşıyor. Sonuç: 3 milyon satırlık olay
+168'e indireceğini bilemediği için girdiye (30,1 MB) yakın kalıyor ve eşiği aşıyor. Kitte uyarlamalı sorgu yürütme
+(AQE) açık (Spark 3.5 varsayılanı; planın kökü `AdaptiveSparkPlan`, `kanit/explain-1.txt`) ve AQE bir join'i çalışma
+anında broadcast'e çevirebilir. Tablo 7.1'deki join türleri bu yüzden iş bittikten sonraki **son** plandan okundu
+(`toplu_is.py` → `son_plan()`): AQE de bu join'i çevirmedi. Sonuç: 3 milyon satırlık olay
 tablosu join anahtarına göre shuffle ediliyor.
 
 **Karar.** `isaretle()` içinde ortanca tablosunu `F.broadcast(…)` ile işaretledik.

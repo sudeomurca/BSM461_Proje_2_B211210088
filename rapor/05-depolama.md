@@ -25,12 +25,13 @@ ve şemayı elle verdik (`is/ortak_toplu.py` → `SEMA`). Ölçüm betiği: `is/
 - Aynı sorgu Parquet zstd'de JSON'a göre **3,7 kat** (0,96 s ÷ 0,26 s), snappy'de 3,1 kat hızlı.
 - Şema çıkarımı **4,84 s**, elle verilen şema **0,12 s** sürdü: çıkarım için Spark bütün JSON'u bir kez fazladan okuyor.
 
-**Neden hızlandı (pushdown).** Toplu işin planında (`kanit/explain-2.txt`) Parquet okuyucusu yalnızca 5 sütunu
-okuyor (`ReadSchema: struct<bolge, sicaklik, nem, titresim, saat_tr>`, `olay_zamani` ve `sensor_id` hiç okunmuyor:
-*projection pushdown*) ve `titresim <= 1.0` koşulu okuyucuya itiliyor
-(`PushedFilters: [IsNotNull(titresim), LessThanOrEqual(titresim,1.0), IsNotNull(sicaklik)]`: *predicate pushdown*).
-Satır grubu istatistikleri koşulu sağlamayan blokları atlatır. JSON'da her satır baştan sona çözülmek zorundadır
-(BSM461 H02 ders notu, §7 ve §8).
+**Neden hızlandı.** Tablo 5.1'deki sorguda filtre yok, yalnız `bolge` ve `sicaklik` sütunları gerekiyor. Parquet'te
+her sütun ayrı ve sıkıştırılmış saklandığı için okuyucu yalnız bu iki sütunu çözer (*projection pushdown*); dosyanın
+tamamı da JSON'dan 12,5 kat küçüktür. JSON'da ise her satır baştan sona okunup çözülmek zorundadır (BSM461 H02 ders
+notu, §7). Filtreli sorgularda Parquet'in ikinci kazancı da devreye girer: toplu işin Toplu 1 planında
+(`kanit/explain-2.txt`) yalnız 5 sütun okunuyor (`ReadSchema: struct<bolge, sicaklik, nem, titresim, saat_tr>`) ve
+`titresim <= 1.0` koşulu okuyucuya itiliyor (`PushedFilters: [IsNotNull(titresim), LessThanOrEqual(titresim,1.0),
+IsNotNull(sicaklik)]`: *predicate pushdown*). Satır grubu istatistikleri koşulu sağlamayan blokları atlatır (H02 §8).
 
 **Kodek kararı: zstd.** zstd, snappy'den **%25,5 küçük** (34.515.640 ↔ 46.304.665 bayt). Sorgu süresi bu veri boyutunda
 snappy'den farklı değil (0,26 s ↔ 0,31 s, beş ölçümün aralıkları 0,24–0,30 s ve 0,30–0,33 s). Saklama süremiz
@@ -54,7 +55,7 @@ aynı veriyle yazıp tek bir günün sorgusunu (2026-11-28, sensör başına öl
 |---|---|---|---|---|---|---|
 | (a) bölümsüz | 21 | 1,6 MB | 5,0 s | 0,016 s | 21 · 32,9 MB | 0,35 s |
 | (b) `tarih=…/` | 28 | 1,2 MB | 8,2 s | 0,026 s | 2 · 2,4 MB | 0,25 s |
-| (c) `tarih=…/` + `repartition(tarih)` | **14** | **2,3 MB** | **2,9 s** | 0,020 s | **1 · 2,3 MB** | **0,20 s** |
+| (c) `tarih=…/` + `repartition(tarih)` | **14** | **2,3 MB** | 2,9 s | 0,020 s | **1 · 2,3 MB** | **0,20 s** |
 | (d) `tarih=…/bolge=…/` | 224 | 0,1 MB | 12,2 s | 0,094 s | 16 · 2,2 MB | 0,37 s |
 
 - **Bölümleme (a → c):** Tek gün sorgusu 21 dosya yerine 1 dosya, 32,9 MB yerine 2,3 MB okuyor (**14,3 kat az bayt**).
@@ -65,7 +66,9 @@ aynı veriyle yazıp tek bir günün sorgusunu (2026-11-28, sensör başına öl
   (0,37 s ↔ 0,20 s). Nesne deposunda her dosya ayrı bir HTTP isteği, listeleme sayfa sayfa yapılan bir istek dizisidir
   (H04 §5, §6 ve §7'deki demo).
 - **Ölçüm notu:** (b) düzeninin ilk sorgusu 0,38 s, diğer dördü 0,20–0,23 s sürdü. Ortalamayı bu tek ölçüm yükseltiyor.
-  Süre farkları 0,1–0,2 s düzeyinde; düzen kararını asıl taşıyan, okunan dosya ve bayt sayısıdır.
+  Süre farkları 0,1–0,2 s düzeyinde; düzen kararını asıl taşıyan, okunan dosya ve bayt sayısıdır. Yazma süreleri
+  birer kez ölçüldü ve öncesinde ısınma turu yok: ilk yazılan (a) JVM'in ilk çalışma maliyetini de taşıyor olabilir,
+  bu yüzden (a) ile (c) arasındaki yazma farkını bir kazanç olarak saymıyoruz. (d)'nin 12,2 s'si ise ilk yazma değil.
 
 **Neden `tarih`?** Toplu sorularımız gün ve saat üzerine (Toplu 1: günün saati; Toplu 2: 14 gün). Akış hattı da yeni
 günleri ekler. Gün başına 2,3 MB, Parquet için küçük ama kabul edilebilir bir dosya. Gerçek hızda (senaryo kartı:

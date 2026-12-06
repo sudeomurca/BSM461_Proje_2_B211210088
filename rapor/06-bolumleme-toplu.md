@@ -58,7 +58,7 @@ tekrar"). Yani olay kimliği olmasa da bütün alanlara göre karşılaştırma 
 
 **Sonucu bozuyor mu?** Evet. Tekilleştirmeden sayınca **200 sensörün hepsinin** ölçüm sayısı değişiyor, en büyük fark
 46 satır. Toplu 2'nin kayıp oranı ölçüm sayısına dayandığı için tekrarlar kaybı olduğundan az gösterirdi. Bu yüzden temiz
-tabloyu üretirken bütün alanlara göre tekilleştiriyoruz (`dropDuplicates`, `is/t4_kirli.py`). Betik `overwrite` ile
+tabloyu üretirken bütün alanlara göre tekilleştiriyoruz (`dropDuplicates`, `is/ortak_toplu.py` → `temizle()`; hem `t4_kirli.py` hem `toplu_is.py` bunu çağırır). Betik `overwrite` ile
 yazıyor: aynı ham veriyle ikinci kez çalışırsa aynı temiz tabloyu üretir, sonucu ikinci kez değiştirmez (idempotent;
 H03 ders notu §2).
 *Alternatif: tekrarları tutup sonuçta "yaklaşık" saymak — 200 sensörün hepsinin sayısını değiştirdiği için seçmedik.
