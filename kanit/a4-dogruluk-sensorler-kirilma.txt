@@ -1,0 +1,11 @@
+1) tam bir kez · oynatma kirilma: 3 tam pencere × 200 sensör = 600 (sensör, pencere) sayımı
+   akış 314.509 olay ↔ Kafka'dan toplu yeniden sayım 314.509 olay · farklı sayım: 0 (toplam fark 0 olay)
+2) tekilleştirme olmasaydı: 390 sayım değişirdi (%65,0), 662 fazladan olay
+
+3) sınıflama · oynatma kirilma: 3 tam pencere · satır: üreticinin kuralı, sütun: akışın kararı
+   beklenen     susan  kayipli   normal
+   susan            2        0        0
+   kayipli          0       18        0
+   normal           0        0      580
+   susan: kesinlik 1,000 (2/2) · duyarlılık 1,000 (2/2)
+   kayipli: kesinlik 1,000 (18/18) · duyarlılık 1,000 (18/18)

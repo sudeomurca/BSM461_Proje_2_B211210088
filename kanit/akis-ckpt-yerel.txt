@@ -1,0 +1,3 @@
+akış özeti · ad ckpt-yerel · watermark 2.0 dk · tetik 30 s · checkpoint yerel · başlangıç latest · hız sınırı — · süre 360 s
+  akis1_esik: yığın 13 · girdi 65490 satır · watermark'ın attığı {'stateStoreSave': 0, 'dedupeWithinWatermark': 2218} · durum satırı en çok 53106 · yığın süresi ortanca 13107 ms, en çok 15859 ms
+  akis2_susan: yığın 13 · girdi 65490 satır · watermark'ın attığı {'stateStoreSave': 0, 'dedupeWithinWatermark': 2218} · durum satırı en çok 52111 · yığın süresi ortanca 3786 ms, en çok 7582 ms

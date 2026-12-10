@@ -1,0 +1,26 @@
+konu sensorler · 3 bölüm · 355.311 mesaj (tekrarlar dahil) · bire bir aynı mesaj 719
+   bölüm 0:    123.573 mesaj · % 34,8 · 70 sensör
+   bölüm 1:    102.637 mesaj · % 28,9 · 58 sensör
+   bölüm 2:    129.101 mesaj · % 36,3 · 73 sensör
+   en dolu ÷ ortalama: 1,090 · birden çok bölüme düşen sensör: 0 · boş anahtarlı (sensor_id yok) mesaj: 75, 3 bölüme dağılmış
+   gecikme (varış − olay_zamani): ortanca 0,00 s · 30 s'den fazla: %5,05 · en çok 600 s
+      watermark  2 dk'dan fazla gecikmeli: %4,231
+      watermark  5 dk'dan fazla gecikmeli: %2,631
+      watermark  8 dk'dan fazla gecikmeli: %1,045
+      watermark  9 dk'dan fazla gecikmeli: %0,518
+      watermark 10 dk'dan fazla gecikmeli: %0,000
+
+konu sensorler-p6 · 6 bölüm · 59.133 mesaj (tekrarlar dahil) · bire bir aynı mesaj 118
+   bölüm 0:     10.145 mesaj · % 17,2 · 34 sensör
+   bölüm 1:      9.619 mesaj · % 16,3 · 33 sensör
+   bölüm 2:     11.974 mesaj · % 20,2 · 41 sensör
+   bölüm 3:     10.408 mesaj · % 17,6 · 36 sensör
+   bölüm 4:      7.352 mesaj · % 12,4 · 25 sensör
+   bölüm 5:      9.635 mesaj · % 16,3 · 32 sensör
+   en dolu ÷ ortalama: 1,215 · birden çok bölüme düşen sensör: 0 · boş anahtarlı (sensor_id yok) mesaj: 13, 5 bölüme dağılmış
+   gecikme (varış − olay_zamani): ortanca 0,00 s · 30 s'den fazla: %5,05 · en çok 600 s
+      watermark  2 dk'dan fazla gecikmeli: %4,223
+      watermark  5 dk'dan fazla gecikmeli: %2,645
+      watermark  8 dk'dan fazla gecikmeli: %1,054
+      watermark  9 dk'dan fazla gecikmeli: %0,512
+      watermark 10 dk'dan fazla gecikmeli: %0,000

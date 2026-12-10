@@ -1,0 +1,3 @@
+akış özeti · ad kirilma · watermark 10.0 dk · tetik 30 s · checkpoint yerel · başlangıç earliest · hız sınırı — · süre 761 s
+  akis1_esik: yığın 24 · girdi 142267 satır · watermark'ın attığı {'stateStoreSave': 0, 'dedupeWithinWatermark': 0} · durum satırı en çok 386277 · yığın süresi ortanca 30685 ms, en çok 45673 ms
+  akis2_susan: yığın 26 · girdi 142267 satır · watermark'ın attığı {'stateStoreSave': 0, 'dedupeWithinWatermark': 0} · durum satırı en çok 385806 · yığın süresi ortanca 4173 ms, en çok 11078 ms

@@ -1,0 +1,26 @@
+# Z11 · akış hattı kırılma deneyleri (2026-12-06) · konu sensorler-kirilma · tepe yük --hiz 400 (kartın 2 katı) · watermark 10 dk
+14:35:12 üretici başladı (14:33:30 civarı, 900 s) · akış işi başladı (--ad kirilma, checkpoint yerel, --mongo)
+14:37:11 K1 akış işi kill -9 ile öldürüldü (SIGKILL, kapanış kodu çalışmaz) · son tamamlanan yığın: akis1 5, akis2 6
+   ölüm anında başlatılmış ama teslim edilmemiş yığın: akis1 offsets/6 (commits/5), akis2 offsets/6 (commits/6) → yeniden başlayınca bu yığın aynı ofsetlerle tekrar işlenir
+14:37:41 akış işi aynı --ad (aynı checkpoint) ile yeniden başlatıldı
+14:40:40 K2 MongoDB durduruldu (docker compose stop mongo)
+14:42:12 K2 sonucu: akış işi Mongo'ya yazamayınca hata verip durdu (ikinci çalıştırma 180 s sürdü). O ana kadarki tepe yük ölçümü (400 olay/s, tetik 30 s): akis1 yığın süresi ortanca 18,5 s · en çok 29,8 s (tetik sınırına dayandı) · akis2 ortanca 4,3 s · en çok 11,2 s
+14:42:19 MongoDB yeniden açıldı, akış işi aynı checkpoint ile yeniden başlatıldı
+14:44:01 K3 Kafka durduruldu (docker compose stop kafka) · üretici ve akış işi çalışırken
+14:45:09 Kafka yeniden açıldı (≈ 60 s kesinti)
+14:50:48 watermark'ı ilerletmek için konuya 200 olay/s ile 12 dk daha veri basıldı; akış işi aynı checkpoint'ten sürdürüldü (4. çalıştırma)
+   4. çalıştırma (200 olay/s, 761 s): akis1 yığın süresi ortanca 30,7 s · en çok 45,7 s; akis2 ortanca 4,2 s · en çok 11,1 s
+   (akis1 yavaşlıyor: süre durumlu operatörde değil (3–5 s), foreachBatch içindeki her yığında Delta'ya ekleme + Mongo upsert'te;
+    uyarilar tablosu 429 nesneye çıktı, küçük dosya + büyüyen _delta_log)
+
+SONUÇLAR
+K1 kill -9      : iş checkpoint'ten devam etti; yarım kalan yığın (offsets/6, commits/5) aynı ofsetlerle yeniden işlendi.
+K2 Mongo durdu  : iş hatayla durdu (servis deposuna yazamayan yığın teslim edilmez); Mongo açılınca aynı checkpoint'ten devam.
+K3 Kafka durdu  : akış işi ve üretici ≈ 60 s kesintiden sağ çıktı (üretici bekletip yeniden gönderdi).
+                  kayıp: konuda 497.761 mesaj − 1.051 bire bir tekrar = 496.710 tekil = üreticinin gönderdiği 354.745 + 141.965 → 0 kayıp
+                  (kanit/a1-kafka-kirilma.txt)
+Tam bir kez     : üç kesintiden sonra akışın 5 dk sayımları Kafka'dan toplu yeniden sayımla birebir aynı: 314.509 ↔ 314.509 olay,
+                  600 (sensör, pencere) sayımında 0 fark (kanit/a4-dogruluk-sensorler-kirilma.txt)
+Tepe yük        : 400 olay/s'de akis1 yığın süresi tetiği (30 s) aştı (ortanca 23,9 s, en çok 75,5 s; 3. çalıştırma, kesintilerden
+                  sonra birikmiş veriyle) → sistem burada geri düşmeye başlıyor; birikme sürerse uyarı gecikmesi büyür.
+                  Öneri: akis1 tetiği 60 s, uyarılar yalnız Mongo'ya (Delta'ya toplu), Delta OPTIMIZE.

@@ -1,0 +1,11 @@
+konu sensorler-kirilma · 3 bölüm · 497.761 mesaj (tekrarlar dahil) · bire bir aynı mesaj 1.051
+   bölüm 0:    173.015 mesaj · % 34,8 · 70 sensör
+   bölüm 1:    144.088 mesaj · % 28,9 · 58 sensör
+   bölüm 2:    180.658 mesaj · % 36,3 · 73 sensör
+   en dolu ÷ ortalama: 1,089 · birden çok bölüme düşen sensör: 0 · boş anahtarlı (sensor_id yok) mesaj: 111, 3 bölüme dağılmış
+   gecikme (varış − olay_zamani): ortanca 0,00 s · 30 s'den fazla: %4,98 · en çok 600 s
+      watermark  2 dk'dan fazla gecikmeli: %4,173
+      watermark  5 dk'dan fazla gecikmeli: %2,599
+      watermark  8 dk'dan fazla gecikmeli: %1,026
+      watermark  9 dk'dan fazla gecikmeli: %0,505
+      watermark 10 dk'dan fazla gecikmeli: %0,000

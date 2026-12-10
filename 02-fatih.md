@@ -1,7 +1,7 @@
 # 02 — Fatih · Akış + servis
 
 > Devam eden kişi için: önce `PROJE.md`, sonra bu dosya. Sıradaki iş "İş planı" tablosunda ilk ⬜ satır.
-> Son güncelleme: 2026-12-06
+> Son güncelleme: 2026-12-10
 
 ## Sorumluluk
 
@@ -38,8 +38,8 @@
 
 Akış 2 (susan sensör) için çatışma gerçek: "0 olay" ancak pencere kapanınca kesinleşir → gecikme = 5 dk pencere + W.
 W = 5 dk ile 600 s'ye sığar ama hesapla ≈ %2,6 geç olay atılır (sınır %1); W = 8,1 dk ile kayıp sınırı tutar ama
-uyarı ≈ 790 s'ye çıkar. **Hangisinden ödün verdiğimizi ölçerek seçeceğiz** (aşağıda a3). Ön öneri: susan sensörde
-kayıp sınırını koru (W = 9 dk), uyarı süresinden ödün ver; gerekçe: "susma" sonucu yanlış alarm üretmemeli,
+uyarı ≈ 790 s'ye çıkar. **Hangisinden ödün verdiğimizi ölçerek seçeceğiz** (aşağıda a3). Karar (a3 ölçümü): susan sensörde
+kayıp sınırını koru (W = 8 dk, ölçülen kayıp %0,64), uyarı süresinden ödün ver (susan sonucu ≈ 780 s); gerekçe: "susma" sonucu yanlış alarm üretmemeli,
 geç gelen olayın sayılmaması bir sensörü haksız yere "susan" gösterir.
 
 ## Kararlar (öneri → ölçümle kesinleşir)
@@ -57,7 +57,8 @@ geç gelen olayın sayılmaması bir sensörü haksız yere "susan" gösterir.
    Çıktı: anomali sayısı > 0 olan (sensör, pencere) satırları → Mongo `uyarilar` + Delta.
 4. **Tekrarlar:** `dropDuplicatesWithinWatermark(bütün alanlar)` (Spark 3.5). Sayım tekrardan etkilenmez; ölçülecek.
 5. **Teslim garantisi:** Kafka kaynağı tekrar oynatılabilir + checkpoint + Delta sink (idempotent yığın teslimi)
-   → çıktı tablosunda **tam bir kez**. Mongo'ya `foreachBatch` ile `(sensor_id, pencere_bas)` anahtarlı **upsert**
+   → çıktı tablosunda **tam bir kez** (`foreachBatch` içinde Delta'ya `txnAppId` + `txnVersion = yığın no` ile ekleme:
+   yeniden oynatılan yığın Delta'ya ikinci kez yazılmaz). Mongo'ya `(sensor_id, pencere_bas)` anahtarlı **upsert**
    → yeniden oynatılan yığın aynı belgeyi yeniden yazar (etkisi bir kez). `startingOffsets = earliest` + checkpoint:
    ilk açılışta baştan, yeniden başlatmada kalınan yerden.
 6. **Kafka bölüm sayısı:** kart tepe yükü 400 olay/s × 143,5 bayt ≈ 57 KB/s; tek bölüm bile yeter. Karar
@@ -79,17 +80,17 @@ Hepsi `docker compose exec …` ile; her ölçüm `kanit/olcumler-fatih.csv`'ye 
 
 | # | Gün | İş | Çıktı | Durum |
 |---|---|---|---|---|
-| 0 | Cmt 6 | `docker compose up -d` + doğrulama, `kanit/ortam.png` (A.3 eksiği) | `kanit/ortam.png` | ⬜ |
-| 1 | Cmt 6 | Ortak tanımları `PROJE.md`'ye yaz (karar 1–2), Sude/Ayberk'e haber | `PROJE.md` | ⬜ |
-| 2 | Cmt 6 | `toplu_is.py`'ye ortanca tablosunu Delta'ya yazan 1 satır (Sude'ye sor) | `tablolar/iot/bolge_saat_ortanca` | ⬜ |
-| 3 | Cmt 6 | **a1** Kafka: konuyu 6 bölümle yeniden kur ↔ 3; bölüm başına mesaj sayısı (dengesizlik), anahtar kontrolü | `is/a1_kafka.py`, `kanit/a1-kafka.txt` | ⬜ |
-| 4 | Paz 7 | **a2** üretici: `--acks 0/1/all` gönderim hızı ve kayıp; idempotent açık/kapalı | `kanit/a2-acks.txt` | ⬜ |
-| 5 | Paz 7 | **akış işi** `is/akis_iot.py`: temizleme, tekilleştirme, anomali join, Akış 1 + Akış 2, Delta + Mongo çıktı | `is/akis_iot.py` | ⬜ |
-| 6 | Paz 7 | **a3** watermark deneyi: W = 2, 5, 8, 10 dk → atılan geç olay oranı (Spark `numRowsDroppedByWatermark`) ve uyarı gecikmesi | `kanit/a3-watermark.txt` | ⬜ |
-| 7 | Pzt 8 | **a4** doğruluk: akışın susan/kayıplı/arızalı sensör listesi toplu sonuçla (Tablo 7.4) aynı mı; tekrar etkisi | `kanit/a4-dogruluk.txt` | ⬜ |
-| 8 | Pzt 8 | **a5** servis: Mongo p99 (index ↔ yok) ve DuckDB p99 | `is/a5_servis.py`, `kanit/a5-servis.txt` | ⬜ |
-| 9 | Pzt 8 | **pano** betiği + ekran görüntüsü | `analiz/pano.py`, `kanit/pano-*.png` | ⬜ |
-| 10 | Pzt 8 | **kırılma** (Z11 girdisi): `--hiz 400` tepe yük (yığın süresi tetik aralığını aşıyor mu), akış işini öldür → checkpoint'ten devam (çift sayım var mı), Kafka'yı durdur/başlat, Mongo'yu durdur | `kanit/kirilma-akis.txt` | ⬜ |
+| 0 | Cmt 6 | `docker compose up -d` + doğrulama, `kanit/ortam.png` (A.3 eksiği) | `kanit/ortam.png` | ⬜ (doğrulama geçti, ekran görüntüsü yok) |
+| 1 | Cmt 6 | Ortak tanımları `PROJE.md`'ye yaz (karar 1–2), Sude/Ayberk'e haber | `PROJE.md` | ✅ |
+| 2 | Cmt 6 | ~~`toplu_is.py`'ye ortanca tablosu~~ → akış ortancayı temiz tablodan kendisi hesaplıyor (Sude'nin koduna dokunulmadı) | `is/akis_iot.py` | ✅ |
+| 3 | Cmt 6 | **a1** Kafka: konuyu 6 bölümle yeniden kur ↔ 3; bölüm başına mesaj sayısı (dengesizlik), anahtar kontrolü | `is/a1_kafka.py`, `kanit/a1-kafka.txt` | ✅ |
+| 4 | Paz 7 | **a2** üretici: `--acks 0/1/all` gönderim hızı ve kayıp; idempotent açık/kapalı | `kanit/a2-acks.txt` | ✅ |
+| 5 | Paz 7 | **akış işi** `is/akis_iot.py`: temizleme, tekilleştirme, anomali join, Akış 1 + Akış 2, Delta + Mongo çıktı | `is/akis_iot.py` | ✅ |
+| 6 | Paz 7 | **a3** watermark deneyi: W = 2, 5, 8, 10 dk → atılan geç olay oranı (Spark `numRowsDroppedByWatermark`) ve uyarı gecikmesi | `kanit/a3-watermark.txt` | ✅ |
+| 7 | Pzt 8 | **a4** doğruluk: akışın susan/kayıplı/arızalı sensör listesi toplu sonuçla (Tablo 7.4) aynı mı; tekrar etkisi | `kanit/a4-dogruluk.txt` | ✅ |
+| 8 | Pzt 8 | **a5** servis: Mongo p99 (index ↔ yok) ve DuckDB p99 | `is/a5_servis.py`, `kanit/a5-servis.txt` | ✅ |
+| 9 | Pzt 8 | **pano** betiği + ekran görüntüsü | `analiz/pano.py`, `kanit/pano-*.png` | ✅ |
+| 10 | Pzt 8 | **kırılma** (Z11 girdisi): `--hiz 400` tepe yük (yığın süresi tetik aralığını aşıyor mu), akış işini öldür → checkpoint'ten devam (çift sayım var mı), Kafka'yı durdur/başlat, Mongo'yu durdur | `kanit/kirilma-akis.txt` | ✅ |
 | 11 | Sal 8 | Rapor parçaları: `08-akis.md`, `06`'ya 6.3–6.5, `09-servis-pano.md`; README → 5. bölüm komutları | `rapor/`, `README.md` | ⬜ |
 | 12 | Çar 9 | Gün 5: tek makinede uçtan uca, sayıları güncelle | — | ⬜ |
 

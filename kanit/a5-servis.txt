@@ -1,0 +1,7 @@
+servis sorusu: sensörün son 5 dk penceresi + son 24 saatlik 5 dk serisi (288 pencere)
+bsm461.servis_gecmis: 806.400 belge (200 sensör, son pencere 2026-12-05 23:55:00)
+
+depo                                    sorgu       p50       p95       p99  (ms)
+MongoDB · index yok                       200   1176,93   2224,02   2916,16   ✗ p99 ≤ 200 ms
+MongoDB · (sensor_id, pencere_bas) index   1000      3,86      6,28      8,96   ✓ p99 ≤ 200 ms
+DuckDB · S3'teki Parquet (alternatif)      50    136,71    165,74    194,90   ✓ p99 ≤ 200 ms

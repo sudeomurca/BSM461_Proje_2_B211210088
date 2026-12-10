@@ -50,9 +50,13 @@ Kural: desenler **bizim verimizde sorguyla** gösterilir. Kodda gördüğümüz�
 
 ## Ortak tanımlar (Gün 0'da Fatih yazar, sonra değişmez)
 
-- **Anomali:** `[Gün 0'da yazılacak — ör. sıcaklık, sensörün bölge ortalamasının X °C üstünde ya da titresim > Y]`.
-  Sude'nin toplu işi, Fatih'in akış işi ve Ayberk'in Toplu 2 grafiği **aynı** tanımı kullanır.
-- **Susan sensör:** `[5 dk pencerede mesaj sayısı beklenenin %Z'sinin altında]`.
+- **Anomali:** `titresim > 1,0` YA DA `sicaklik > bölge×saat (Türkiye saati) ortancası + 10 °C`. Ortanca, titreşimi
+  normal (≤ 1,0) ölçümlerden. Dayanak `kanit/anomali-dagilim.txt`: titreşim 0–0,5 ve 1,5–4,0 olarak ikiye ayrılıyor.
+  Sude'nin toplu işi, Fatih'in akış işi ve Ayberk'in Toplu 2 grafiği **aynı** tanımı kullanır. Akış, ortanca
+  tablosunu açılışta toplu işin temiz tablosundan (`s3a://islenmis/iot/temiz/`) aynı ifadeyle bir kez hesaplar.
+- **Susan sensör:** 5 dk sabit pencerede **0 mesaj**. **Kayıplı sensör:** 0'dan fazla ama o penceredeki sensör başına
+  ortanca mesaj sayısının **%80'inden az**. %80 sınırı `--hiz 200` (sensör başına 5 dk'da ≈ 300 mesaj) için: normal
+  sensörün rastgele sapması ≈ %6 (hesap: √300 ÷ 300), kaybeden sensörlerin seviyesi ≈ %64.
 - **Toplu veri üretim tarihi:** üretici toplu veriyi *bugünden geriye* N gün olarak yazar; başka gün üretilen veri
   aynı dağılımda ama farklı tarihli olur ve anomali saatleri kayar. Bu yüzden **rapordaki toplu sayılar tek bir
   üretimden** (entegrasyon makinesi) gelir; üretim tarihi `kanit/olcumler.csv`'de not olarak durur.
@@ -129,3 +133,4 @@ Karar değiştiğinde buraya bir satır: `tarih · kim · karar · neden`.
 - 2026-12-05 · Sude · anomali tanımı ÖNERİSİ toplu işte kullanıldı: `titresim > 1,0` ya da `sicaklik > bölge×saat ortancası + 10 °C` (Fatih onaylar ya da değiştirir) · titreşim 0–0,5 ve 1,5–4,0 olarak iki kümeye ayrılıyor, arası boş (`kanit/anomali-dagilim.txt`)
 - 2026-12-05 · Sude · temiz tablo Parquet zstd, `tarih=…/` + her gün tek dosya · ölçümler `rapor/05-depolama.md` Tablo 5.1–5.2
 - 2026-12-05 · Sude · grupça karar bekleyen açık konular ve riskler (toplu sayıların hangi üretimden geleceği, eksik `kanit/ortam.png` vb.) → `01-sude.md` en üstteki "Ekibin dikkatine" bölümü
+- 2026-12-06 · Fatih · anomali tanımı Sude'nin önerisiyle kesinleşti; susan = 5 dk'da 0 mesaj, kayıplı = ortancanın %80'inden az

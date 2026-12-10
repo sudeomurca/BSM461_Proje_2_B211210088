@@ -1,0 +1,59 @@
+tarih,kisi,bilesen,ne,deger,birim,tekrar,komut,not
+2026-12-06,Fatih,Z3,kafka_sensorler_bolum,3,bölüm,1,python is/a1_kafka.py --konu sensorler sensorler-p6,
+2026-12-06,Fatih,Z3,kafka_sensorler_mesaj,355311,mesaj,1,python is/a1_kafka.py --konu sensorler sensorler-p6,tekrarlar dahil
+2026-12-06,Fatih,Z3,kafka_sensorler_endolu_bolu_ort,1.09,oran,1,python is/a1_kafka.py --konu sensorler sensorler-p6,bölüm başına mesaj
+2026-12-06,Fatih,Z3,kafka_sensorler_coklu_bolum_anahtar,0,anahtar,1,python is/a1_kafka.py --konu sensorler sensorler-p6,aynı sensor_id birden çok bölümde
+2026-12-06,Fatih,Z8,kafka_sensorler_tekrar,719,mesaj,1,python is/a1_kafka.py --konu sensorler sensorler-p6,değeri bire bir aynı fazladan mesaj
+2026-12-06,Fatih,Z8,kafka_sensorler_gec_orani,5.0485,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış − olay_zamani > 30 s
+2026-12-06,Fatih,Z8,kafka_sensorler_gec_en_cok,599.984,s,1,python is/a1_kafka.py --konu sensorler sensorler-p6,
+2026-12-06,Fatih,Z8,kafka_sensorler_gecikme_2dk_ustu,4.2312,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış gecikmesi W'den büyük olayların payı (watermark'ın atacağının üst sınırı değil yaklaşığı)
+2026-12-06,Fatih,Z8,kafka_sensorler_gecikme_5dk_ustu,2.6312,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış gecikmesi W'den büyük olayların payı (watermark'ın atacağının üst sınırı değil yaklaşığı)
+2026-12-06,Fatih,Z8,kafka_sensorler_gecikme_8dk_ustu,1.0447,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış gecikmesi W'den büyük olayların payı (watermark'ın atacağının üst sınırı değil yaklaşığı)
+2026-12-06,Fatih,Z8,kafka_sensorler_gecikme_9dk_ustu,0.5176,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış gecikmesi W'den büyük olayların payı (watermark'ın atacağının üst sınırı değil yaklaşığı)
+2026-12-06,Fatih,Z8,kafka_sensorler_gecikme_10dk_ustu,0,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış gecikmesi W'den büyük olayların payı (watermark'ın atacağının üst sınırı değil yaklaşığı)
+2026-12-06,Fatih,Z3,kafka_sensorler-p6_bolum,6,bölüm,1,python is/a1_kafka.py --konu sensorler sensorler-p6,
+2026-12-06,Fatih,Z3,kafka_sensorler-p6_mesaj,59133,mesaj,1,python is/a1_kafka.py --konu sensorler sensorler-p6,tekrarlar dahil
+2026-12-06,Fatih,Z3,kafka_sensorler-p6_endolu_bolu_ort,1.215,oran,1,python is/a1_kafka.py --konu sensorler sensorler-p6,bölüm başına mesaj
+2026-12-06,Fatih,Z3,kafka_sensorler-p6_coklu_bolum_anahtar,0,anahtar,1,python is/a1_kafka.py --konu sensorler sensorler-p6,aynı sensor_id birden çok bölümde
+2026-12-06,Fatih,Z8,kafka_sensorler-p6_tekrar,118,mesaj,1,python is/a1_kafka.py --konu sensorler sensorler-p6,değeri bire bir aynı fazladan mesaj
+2026-12-06,Fatih,Z8,kafka_sensorler-p6_gec_orani,5.0547,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış − olay_zamani > 30 s
+2026-12-06,Fatih,Z8,kafka_sensorler-p6_gec_en_cok,599.596,s,1,python is/a1_kafka.py --konu sensorler sensorler-p6,
+2026-12-06,Fatih,Z8,kafka_sensorler-p6_gecikme_2dk_ustu,4.2227,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış gecikmesi W'den büyük olayların payı (watermark'ın atacağının üst sınırı değil yaklaşığı)
+2026-12-06,Fatih,Z8,kafka_sensorler-p6_gecikme_5dk_ustu,2.6449,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış gecikmesi W'den büyük olayların payı (watermark'ın atacağının üst sınırı değil yaklaşığı)
+2026-12-06,Fatih,Z8,kafka_sensorler-p6_gecikme_8dk_ustu,1.0536,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış gecikmesi W'den büyük olayların payı (watermark'ın atacağının üst sınırı değil yaklaşığı)
+2026-12-06,Fatih,Z8,kafka_sensorler-p6_gecikme_9dk_ustu,0.5124,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış gecikmesi W'den büyük olayların payı (watermark'ın atacağının üst sınırı değil yaklaşığı)
+2026-12-06,Fatih,Z8,kafka_sensorler-p6_gecikme_10dk_ustu,0,%,1,python is/a1_kafka.py --konu sensorler sensorler-p6,varış gecikmesi W'den büyük olayların payı (watermark'ın atacağının üst sınırı değil yaklaşığı)
+2026-12-06,Fatih,Z8,uretici_acks0_hiz,59485.8459,mesaj/s,3,python is/a2_acks.py,acks=0 · 200000 mesaj · 58223 / 59957 / 60278
+2026-12-06,Fatih,Z8,uretici_acks0_yazilan_orani,1,oran,3,python is/a2_acks.py,acks=0 · teslim hatası 0
+2026-12-06,Fatih,Z8,uretici_acks1_hiz,44459.6001,mesaj/s,3,python is/a2_acks.py,acks=1 · 200000 mesaj · 38341 / 42546 / 52491
+2026-12-06,Fatih,Z8,uretici_acks1_yazilan_orani,1,oran,3,python is/a2_acks.py,acks=1 · teslim hatası 0
+2026-12-06,Fatih,Z8,uretici_acksall_hiz,36549.9467,mesaj/s,3,python is/a2_acks.py,acks=all · 200000 mesaj · 35342 / 34249 / 40059
+2026-12-06,Fatih,Z8,uretici_acksall_yazilan_orani,1,oran,3,python is/a2_acks.py,acks=all · teslim hatası 0
+2026-12-06,Fatih,Z8,uretici_acksall_idem_hiz,40872.1834,mesaj/s,3,python is/a2_acks.py,acks=all + idempotent (uretici.py varsayılanı) · 200000 mesaj · 41344 / 41309 / 39964
+2026-12-06,Fatih,Z8,uretici_acksall_idem_yazilan_orani,1,oran,3,python is/a2_acks.py,acks=all + idempotent (uretici.py varsayılanı) · teslim hatası 0
+2026-12-06,Fatih,Z8,watermark_2dk_atilan_yuzde,3.7103,%,1,python is/a3_watermark.py,13183/355311 satır · numRowsDroppedByWatermark
+2026-12-06,Fatih,Z8,watermark_2dk_durum_satiri,52094,satır,1,python is/a3_watermark.py,bütün durumlu operatörlerin en çok satırı
+2026-12-06,Fatih,Z8,watermark_5dk_atilan_yuzde,2.1649,%,1,python is/a3_watermark.py,7692/355311 satır · numRowsDroppedByWatermark
+2026-12-06,Fatih,Z8,watermark_5dk_durum_satiri,121370,satır,1,python is/a3_watermark.py,bütün durumlu operatörlerin en çok satırı
+2026-12-06,Fatih,Z8,watermark_8dk_atilan_yuzde,0.6383,%,1,python is/a3_watermark.py,2268/355311 satır · numRowsDroppedByWatermark
+2026-12-06,Fatih,Z8,watermark_8dk_durum_satiri,191417,satır,1,python is/a3_watermark.py,bütün durumlu operatörlerin en çok satırı
+2026-12-06,Fatih,Z8,watermark_9dk_atilan_yuzde,0.1362,%,1,python is/a3_watermark.py,484/355311 satır · numRowsDroppedByWatermark
+2026-12-06,Fatih,Z8,watermark_9dk_durum_satiri,214988,satır,1,python is/a3_watermark.py,bütün durumlu operatörlerin en çok satırı
+2026-12-06,Fatih,Z8,watermark_10dk_atilan_yuzde,0,%,1,python is/a3_watermark.py,0/355311 satır · numRowsDroppedByWatermark
+2026-12-06,Fatih,Z8,watermark_10dk_durum_satiri,237850,satır,1,python is/a3_watermark.py,bütün durumlu operatörlerin en çok satırı
+2026-12-06,Fatih,Z6,servis_mongo_indexsiz_p50,1176.9321,ms,200,python is/a5_servis.py,MongoDB · index yok · 200 sorgu · 806.400 belge
+2026-12-06,Fatih,Z6,servis_mongo_indexsiz_p95,2224.0241,ms,200,python is/a5_servis.py,MongoDB · index yok · 200 sorgu · 806.400 belge
+2026-12-06,Fatih,Z6,servis_mongo_indexsiz_p99,2916.156,ms,200,python is/a5_servis.py,MongoDB · index yok · 200 sorgu · 806.400 belge
+2026-12-06,Fatih,Z6,servis_mongo_index_p50,3.8609,ms,1000,python is/a5_servis.py,"MongoDB · (sensor_id, pencere_bas) index · 1000 sorgu · 806.400 belge"
+2026-12-06,Fatih,Z6,servis_mongo_index_p95,6.2821,ms,1000,python is/a5_servis.py,"MongoDB · (sensor_id, pencere_bas) index · 1000 sorgu · 806.400 belge"
+2026-12-06,Fatih,Z6,servis_mongo_index_p99,8.9584,ms,1000,python is/a5_servis.py,"MongoDB · (sensor_id, pencere_bas) index · 1000 sorgu · 806.400 belge"
+2026-12-06,Fatih,Z6,servis_duckdb_s3_p50,136.7121,ms,50,python is/a5_servis.py,DuckDB · S3'teki Parquet (alternatif) · 50 sorgu · 806.400 belge
+2026-12-06,Fatih,Z6,servis_duckdb_s3_p95,165.7358,ms,50,python is/a5_servis.py,DuckDB · S3'teki Parquet (alternatif) · 50 sorgu · 806.400 belge
+2026-12-06,Fatih,Z6,servis_duckdb_s3_p99,194.9017,ms,50,python is/a5_servis.py,DuckDB · S3'teki Parquet (alternatif) · 50 sorgu · 806.400 belge
+2026-12-06,Fatih,Z8,akis_toplu_farkli_sayim,0,"(sensör,pencere)",1,spark-submit is/a4_dogruluk.py --konu sensorler-kirilma --ad kirilma --tam kirilma,600 sayım · kirilma
+2026-12-06,Fatih,Z8,akis_olay,314509,olay,1,spark-submit is/a4_dogruluk.py --konu sensorler-kirilma --ad kirilma --tam kirilma,tam pencerelerde · kirilma
+2026-12-06,Fatih,Z8,akis_tekrar_degisen_sayim,390,"(sensör,pencere)",1,spark-submit is/a4_dogruluk.py --konu sensorler-kirilma --ad kirilma --tam kirilma,600 sayımdan · tekilleştirmesiz
+2026-12-06,Fatih,Z8,siniflama_susan_kesinlik,1,oran,1,spark-submit is/a4_dogruluk.py --konu sensorler-kirilma --ad kirilma --tam kirilma,2/2 · kirilma
+2026-12-06,Fatih,Z8,siniflama_susan_duyarlilik,1,oran,1,spark-submit is/a4_dogruluk.py --konu sensorler-kirilma --ad kirilma --tam kirilma,2/2 · kirilma
+2026-12-06,Fatih,Z8,siniflama_kayipli_kesinlik,1,oran,1,spark-submit is/a4_dogruluk.py --konu sensorler-kirilma --ad kirilma --tam kirilma,18/18 · kirilma
+2026-12-06,Fatih,Z8,siniflama_kayipli_duyarlilik,1,oran,1,spark-submit is/a4_dogruluk.py --konu sensorler-kirilma --ad kirilma --tam kirilma,18/18 · kirilma

@@ -1,0 +1,3 @@
+akış özeti · ad ckpt-s3 · watermark 2.0 dk · tetik 30 s · başlangıç latest · hız sınırı — · süre 480 s
+  akis1_esik: yığın 17 · girdi 87513 satır · watermark'ın attığı {'stateStoreSave': 0, 'dedupeWithinWatermark': 2892} · durum satırı en çok 52973 · yığın süresi ortanca 21308 ms, en çok 40668 ms
+  akis2_susan: yığın 16 · girdi 87513 satır · watermark'ın attığı {'stateStoreSave': 0, 'dedupeWithinWatermark': 3063} · durum satırı en çok 51594 · yığın süresi ortanca 11627 ms, en çok 39070 ms
