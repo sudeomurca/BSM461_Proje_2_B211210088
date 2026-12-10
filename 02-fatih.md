@@ -80,7 +80,7 @@ Hepsi `docker compose exec …` ile; her ölçüm `kanit/olcumler-fatih.csv`'ye 
 
 | # | Gün | İş | Çıktı | Durum |
 |---|---|---|---|---|
-| 0 | Cmt 6 | `docker compose up -d` + doğrulama, `kanit/ortam.png` (A.3 eksiği) | `kanit/ortam.png` | ⬜ (doğrulama geçti, ekran görüntüsü yok) |
+| 0 | Cmt 6 | `docker compose up -d` + doğrulama, `kanit/ortam.png` (A.3 eksiği) | `kanit/ortam.png`, `kanit/ortam.txt` | ✅ |
 | 1 | Cmt 6 | Ortak tanımları `PROJE.md`'ye yaz (karar 1–2), Sude/Ayberk'e haber | `PROJE.md` | ✅ |
 | 2 | Cmt 6 | ~~`toplu_is.py`'ye ortanca tablosu~~ → akış ortancayı temiz tablodan kendisi hesaplıyor (Sude'nin koduna dokunulmadı) | `is/akis_iot.py` | ✅ |
 | 3 | Cmt 6 | **a1** Kafka: konuyu 6 bölümle yeniden kur ↔ 3; bölüm başına mesaj sayısı (dengesizlik), anahtar kontrolü | `is/a1_kafka.py`, `kanit/a1-kafka.txt` | ✅ |
@@ -92,7 +92,7 @@ Hepsi `docker compose exec …` ile; her ölçüm `kanit/olcumler-fatih.csv`'ye 
 | 9 | Pzt 8 | **pano** betiği + ekran görüntüsü | `analiz/pano.py`, `kanit/pano-*.png` | ✅ |
 | 10 | Pzt 8 | **kırılma** (Z11 girdisi): `--hiz 400` tepe yük (yığın süresi tetik aralığını aşıyor mu), akış işini öldür → checkpoint'ten devam (çift sayım var mı), Kafka'yı durdur/başlat, Mongo'yu durdur | `kanit/kirilma-akis.txt` | ✅ |
 | 11 | Sal 8 | Rapor parçaları: `08-akis.md`, `06`'ya 6.3–6.5, `09-servis-pano.md`; README → 5. bölüm komutları | `rapor/`, `README.md` | ✅ |
-| 12 | Çar 9 | Gün 5: tek makinede uçtan uca, sayıları güncelle | — | ⬜ |
+| 12 | Çar 9 | Gün 5: tek makinede uçtan uca, sayıları güncelle (a1, a3, a4 ≈ 37 dk veriyle yeniden alındı) | — | ✅ |
 
 Commit planı: az ve sade — (1) tanımlar + Sude review düzeltmeleri, (2) akış işi + deneyler, (3) servis + pano + rapor.
 
