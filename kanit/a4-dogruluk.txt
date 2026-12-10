@@ -1,11 +1,11 @@
-1) tam bir kez · oynatma a3-w10: 3 tam pencere × 200 sensör = 600 (sensör, pencere) sayımı
-   akış 173.013 olay ↔ Kafka'dan toplu yeniden sayım 173.013 olay · farklı sayım: 0 (toplam fark 0 olay)
-2) tekilleştirme olmasaydı: 281 sayım değişirdi (%46,8), 373 fazladan olay
+1) tam bir kez · oynatma a3-w10: 4 tam pencere × 200 sensör = 800 (sensör, pencere) sayımı
+   akış 231.005 olay ↔ Kafka'dan toplu yeniden sayım 231.005 olay · farklı sayım: 0 (toplam fark 0 olay)
+2) tekilleştirme olmasaydı: 367 sayım değişirdi (%45,9), 491 fazladan olay
 
-3) sınıflama · oynatma a3-w8: 3 tam pencere · satır: üreticinin kuralı, sütun: akışın kararı
+3) sınıflama · oynatma a3-w8: 5 tam pencere · satır: üreticinin kuralı, sütun: akışın kararı
    beklenen     susan  kayipli   normal
-   susan            2        0        0
-   kayipli          0       18        0
-   normal           0        0      580
-   susan: kesinlik 1,000 (2/2) · duyarlılık 1,000 (2/2)
-   kayipli: kesinlik 1,000 (18/18) · duyarlılık 1,000 (18/18)
+   susan            4        0        0
+   kayipli          0       30        0
+   normal           0        0      966
+   susan: kesinlik 1,000 (4/4) · duyarlılık 1,000 (4/4)
+   kayipli: kesinlik 1,000 (30/30) · duyarlılık 1,000 (30/30)

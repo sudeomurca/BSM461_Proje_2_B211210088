@@ -5,7 +5,7 @@
         --baslangic earliest --hiz-sinir 6000 --tetik-s 1 --bitince --sorgu 2; done
     docker compose exec araclar python is/a3_watermark.py
 
-Kafka'daki aynı 30 dk'lık veri (senaryo hızı, 200 olay/s) her W için baştan oynatılır. maxOffsetsPerTrigger = 6000
+Kafka'daki aynı veri (senaryo hızı, 200 olay/s) her W için baştan oynatılır. maxOffsetsPerTrigger = 6000
 (≈ 30 s'lik veri) ile her yığın gerçek zamandaki bir tetiğe karşılık gelir, böylece watermark gerçek akıştaki gibi
 ilerler. Atılan satır: Spark'ın numRowsDroppedByWatermark sayacı (ilk durumlu operatör = tekilleştirme).
 Susan sensör sonucunun gecikmesi = pencere (5 dk) + W (hesap; pencere ancak watermark geçince kesinleşir).
@@ -16,7 +16,7 @@ from ortak_fatih import KOK, olcum, tr, kanit_yaz
 
 KOMUT = "python is/a3_watermark.py"
 KAYIP_SINIRI, UYARI_S = 1.0, 600                                  # senaryo kartı: %1, 600 s
-s = ["Kafka 'sensorler' · 30 dk · ≈ 200 olay/s · her W için aynı veri baştan (yığın başına 6000 ofset ≈ 30 s)",
+s = ["Kafka 'sensorler' · ≈ 37 dk · ≈ 200 olay/s · her W için aynı veri baştan (yığın başına 6000 ofset ≈ 30 s)",
      f"\n{'W (dk)':>7}{'girdi':>10}{'atılan':>9}{'atılan %':>10}{'durum satırı':>14}{'susan sonucu (s)':>18}"
      f"{'kayıp ≤ %1':>12}{'≤ 600 s':>9}"]
 for w in (2, 5, 8, 9, 10):

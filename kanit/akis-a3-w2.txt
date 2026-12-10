@@ -1,2 +1,2 @@
 akış özeti · ad a3-w2 · watermark 2.0 dk · tetik 1 s · checkpoint yerel · başlangıç earliest · hız sınırı 6000 · süre 160 s
-  akis2_susan: yığın 62 · girdi 355311 satır · watermark'ın attığı {'stateStoreSave': 0, 'dedupeWithinWatermark': 13183} · durum satırı en çok 52094 · yığın süresi ortanca 1807 ms, en çok 9347 ms
+  akis2_susan: yığın 76 · girdi 443589 satır · watermark'ın attığı {'stateStoreSave': 0, 'dedupeWithinWatermark': 16525} · durum satırı en çok 51687 · yığın süresi ortanca 1489 ms, en çok 6626 ms

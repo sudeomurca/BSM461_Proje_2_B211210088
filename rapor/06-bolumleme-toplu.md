@@ -69,15 +69,15 @@ Alternatif: yalnızca `(sensor_id, olay_zamani)` çiftine göre tekilleştirmek 
 `kanit/a1-kafka.txt`, `kanit/a2-acks.txt` ve `kanit/olcumler-fatih.csv` dosyalarından.
 
 **Anahtar `sensor_id`.** Aynı sensörün bütün mesajları aynı bölüme düşer, bu yüzden sensör başına sıra korunur. Pencere
-ve tekilleştirme bu sıraya güvenir. Ölçümde hiçbir sensör birden çok bölüme düşmedi (355.311 mesaj). `sensor_id`'si
-olmayan kirli kayıtlar boş anahtarla gelir ve rastgele bir bölüme gider (75 mesaj, 3 bölüme dağılmış); akış bunları zaten
+ve tekilleştirme bu sıraya güvenir. Ölçümde hiçbir sensör birden çok bölüme düşmedi (443.589 mesaj). `sensor_id`'si
+olmayan kirli kayıtlar boş anahtarla gelir ve rastgele bir bölüme gider (98 mesaj, 3 bölüme dağılmış); akış bunları zaten
 almıyor. 6.1'deki ölçüme göre `sensor_id`'de sıcak anahtar yok (en çok ÷ ortanca 1,027).
 
 *Tablo 6.3 — Bölüm sayısına göre denge (aynı üretici, 200 olay/s)*
 
 | Bölüm | Mesaj | Bölüm başına sensör | En dolu ÷ ortalama |
 |---|---|---|---|
-| 3 (kit varsayılanı) | 355.311 | 70 · 58 · 73 | **1,090** |
+| 3 (kit varsayılanı) | 443.589 | 70 · 58 · 73 | **1,090** |
 | 6 | 59.133 | 25–41 | 1,215 |
 
 Dengesizlik sıcak bir anahtardan değil, 200 anahtarın hash ile bölümlere dağılmasından geliyor; bölüm başına anahtar
@@ -121,7 +121,7 @@ sağlam kaldığı için böyle; disk kaybında veri gider.
   üyeden okumak (EL) bir seçenek, ama p99 zaten 9 ms olduğu için gerek yok.
 - **S3/Delta:** 6.1–6.2 ve 5.3. Delta'nın atomik teslimi, okuyucunun yarım yığın görmesini engeller.
 *Alternatif: `acks=1` — lider kopyayı yazınca onaylar, lider ölürse eşlere geçmemiş mesaj kaybolur. Kartın kayıp
-sınırının (%1) %0,64'ü watermark'a gidiyor (8.3); Kafka'da ek kayba bırakılacak pay küçük, bu yüzden seçmedik.*
+sınırının (%1) %0,65'i watermark'a gidiyor (8.3); Kafka'da ek kayba bırakılacak pay küçük, bu yüzden seçmedik.*
 
 ## 6.5 Akışta idempotentlik
 
@@ -132,7 +132,7 @@ sınırının (%1) %0,64'ü watermark'a gidiyor (8.3); Kafka'da ek kayba bırak�
    denemeden doğan tekrarı ayrıca ölçmedik: konudaki bire bir tekrarlar (1.051) uygulama düzeyi tekrarlardan
    ayırt edilemiyor.
 2. **Uygulama düzeyi tekrar.** Üretici olayların %0,2'sini bilerek iki kez gönderiyor (Kafka için iki ayrı mesaj).
-   Bunları akış `dropDuplicatesWithinWatermark` ile temizliyor; etkisi 8.5'te ölçüldü (sayımların %46,8'i değişirdi).
+   Bunları akış `dropDuplicatesWithinWatermark` ile temizliyor; etkisi 8.5'te ölçüldü (sayımların %45,9'u değişirdi).
 
 Akışın çıktısında idempotentlik, Delta'ya yığın numarasıyla ekleme ve Mongo'ya anahtarlı upsert ile sağlanıyor (8.5).
 Toplu tarafta temiz tablo `overwrite` ile aynı sonucu üretiyor (6.2).

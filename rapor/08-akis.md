@@ -4,7 +4,7 @@
 Çıktı: Delta tabloları `s3a://tablolar/iot/akis/<ad>/uyarilar` ve `…/sensor_durum`, ayrıca MongoDB'de
 `bsm461.uyarilar`, `sensor_durum` ve `sensor_durum_gecmis` (9. bölüm). Ölçüm betikleri `is/a1_kafka.py` … `is/a4_dogruluk.py`.
 Bütün sayılar `kanit/olcumler-fatih.csv` ve adı geçen `kanit/` dosyalarından gelir. Ölçüm verisi: üretici
-`--hiz 200` (senaryo kartının ortalaması) ile 30 dakika çalıştı ve Kafka'ya tekrarlar dahil 355.311 mesaj yazdı
+`--hiz 200` (senaryo kartının ortalaması) ile ≈ 37 dakika çalıştı ve Kafka'ya tekrarlar dahil 443.589 mesaj yazdı
 (`kanit/a1-kafka.txt`).
 
 ## 8.1 Sorular ve kartın dayattıkları
@@ -35,34 +35,34 @@ Senaryo kartının üç koşulu birbiriyle çatışıyor (`kanit/senaryo.txt`):
 ## 8.3 Watermark (en önemli karar)
 
 **Geç veri ölçüldü** (`kanit/a1-kafka.txt`): Kafka'ya varış zamanı ile `olay_zamani` arasındaki fark, mesajların
-%5,05'inde 30 s'den fazla, en fazla 600 s. Gecikmesi W'den büyük olanların payı: 2 dk → %4,23 · 5 dk → %2,63 ·
+%4,99'unda 30 s'den fazla, en fazla 600 s. Gecikmesi W'den büyük olanların payı: 2 dk → %4,21 · 5 dk → %2,62 ·
 8 dk → %1,04 · 9 dk → %0,52 · 10 dk → %0.
 
-**Watermark deneyi** (`kanit/a3-watermark.txt`). Aynı 30 dakikalık veri, beş W değeriyle Kafka'dan baştan yeniden
+**Watermark deneyi** (`kanit/a3-watermark.txt`). Aynı veri, beş W değeriyle Kafka'dan baştan yeniden
 oynatıldı. Her yığına 6.000 ofset verildi, bu da 200 olay/s'de ≈ 30 s'lik veri ve gerçek akıştaki bir tetiğe
 karşılık geliyor; böylece watermark gerçek zamandaki gibi ilerliyor. "Atılan" sütunu, Spark'ın
 `numRowsDroppedByWatermark` sayacından alındı.
 
-*Tablo 8.1 — Watermark ↔ kayıp ↔ susan sensör sonucunun gecikmesi (355.311 girdi satırı)*
+*Tablo 8.1 — Watermark ↔ kayıp ↔ susan sensör sonucunun gecikmesi (443.589 girdi satırı)*
 
 | W | Atılan geç olay | Durum satırı (en çok) | Susan sonucu çıkış süresi (hesap: 5 dk + W) | Kayıp ≤ %1 | ≤ 600 s |
 |---|---|---|---|---|---|
-| 2 dk | 13.183 (%3,71) | 52.094 | 420 s | ✗ | ✓ |
-| 5 dk | 7.692 (%2,16) | 121.370 | 600 s | ✗ | ✓ |
-| **8 dk** | **2.268 (%0,64)** | 191.417 | 780 s | ✓ | ✗ |
-| 9 dk | 484 (%0,14) | 214.988 | 840 s | ✓ | ✗ |
-| 10 dk | 0 (%0) | 237.850 | 900 s | ✓ | ✗ |
+| 2 dk | 16.525 (%3,73) | 51.687 | 420 s | ✗ | ✓ |
+| 5 dk | 9.649 (%2,18) | 120.205 | 600 s | ✗ | ✓ |
+| **8 dk** | **2.894 (%0,65)** | 190.276 | 780 s | ✓ | ✗ |
+| 9 dk | 624 (%0,14) | 213.732 | 840 s | ✓ | ✗ |
+| 10 dk | 0 (%0) | 237.234 | 900 s | ✓ | ✗ |
 
-Ölçülen kayıp, varış gecikmesinden yapılan tahminden biraz düşük çıktı (8 dk: %0,64 ↔ %1,04). Bunun nedeni,
+Ölçülen kayıp, varış gecikmesinden yapılan tahminden biraz düşük çıktı (8 dk: %0,65 ↔ %1,04). Bunun nedeni,
 watermark'ın bir önceki yığının en büyük olay zamanından hesaplanması ve dolayısıyla bir yığın kadar geriden gelmesi.
 
 **Karar: W = 8 dk.** Akış 2'de iki koşul birlikte sağlanamıyor: 600 s'ye sığan en büyük W (5 dk) olayların
-%2,16'sını atıyor. Kayıp sınırını koruyan en küçük W ise 8 dk (%0,64). **Kayıp sınırını koruyup susan sensör
+%2,18'ini atıyor. Kayıp sınırını koruyan en küçük W ise 8 dk (%0,65). **Kayıp sınırını koruyup susan sensör
 sonucunda uyarı süresinden ödün verdik (780 s).** Gerekçe: geç gelen olayları atmak, bir sensörü haksız yere "susan"
 ya da "kayıplı" gösterir. Yanlış alarm, 3 dakika geç gelen doğru alarmdan daha pahalı. Akış 1 bu ödünden etkilenmez
-(8.4). W büyüdükçe durum da büyür (8 dk'da 191 bin satır); bu bellekte rahatça tutulabiliyor.
-*Alternatif: W = 5 dk — 600 s'yi tutturur ama ölçülen kayıp %2,16, yani kartın sınırının iki katı; bu yüzden seçmedik.
-Alternatif: W = 10 dk — hiç kayıp yok ama sonuç 900 s'de çıkar ve durum %24 daha büyük; %1 sınırı için gereksiz.*
+(8.4). W büyüdükçe durum da büyür (8 dk'da 190 bin satır); bu bellekte rahatça tutulabiliyor.
+*Alternatif: W = 5 dk — 600 s'yi tutturur ama ölçülen kayıp %2,18, yani kartın sınırının iki katı; bu yüzden seçmedik.
+Alternatif: W = 10 dk — hiç kayıp yok ama sonuç 900 s'de çıkar ve durum %25 daha büyük; %1 sınırı için gereksiz.*
 
 ## 8.4 Çıktı modu: Akış 1 update, Akış 2 append
 
@@ -76,12 +76,12 @@ Alternatif: W = 10 dk — hiç kayıp yok ama sonuç 900 s'de çıkar ve durum %
 
 ## 8.5 Tekrarlar ve teslim garantisi
 
-**Tekrarlar sayımı bozuyor.** Kafka'da 719 mesaj bire bir tekrar (`kanit/a1-kafka.txt`). Watermark'ın hiç olay
-atmadığı oynatmada (W = 10 dk) tekilleştirme kapatılsaydı, 600 (sensör, pencere) sayımından **281'i (%46,8)** değişirdi
-ve 373 fazladan olay sayılırdı (`kanit/a4-dogruluk.txt`). Kayıp oranı sayıma dayandığı için bu kabul edilemez.
+**Tekrarlar sayımı bozuyor.** Kafka'da 916 mesaj bire bir tekrar (`kanit/a1-kafka.txt`). Watermark'ın hiç olay
+atmadığı oynatmada (W = 10 dk) tekilleştirme kapatılsaydı, 800 (sensör, pencere) sayımından **367'si (%45,9)** değişirdi
+ve 491 fazladan olay sayılırdı (`kanit/a4-dogruluk.txt`). Kayıp oranı sayıma dayandığı için bu kabul edilemez.
 
 **Tam bir kez ölçüldü.** Aynı oynatmanın 5 dk sayımları, Kafka'daki aynı verinin toplu (batch) okunup aynı temizleme
-ve tekilleştirmeyle yeniden sayılmasıyla karşılaştırıldı: akış **173.013** olay, toplu **173.013** olay, 600 sayımda
+ve tekilleştirmeyle yeniden sayılmasıyla karşılaştırıldı: akış **231.005** olay, toplu **231.005** olay, 800 sayımda
 **0 fark**.
 
 Garantinin üç parçası:
@@ -94,7 +94,7 @@ Garantinin üç parçası:
 Kırılma deneyinde bu garanti üç kesintiden sonra da tuttu: `kill -9`, MongoDB'nin durdurulması ve Kafka'nın 60 s
 durdurulması. Sonrasında akışın sayımı Kafka'dan toplu yeniden sayımla yine birebir aynıydı (314.509 ↔ 314.509 olay,
 0 fark; `kanit/kirilma-akis.txt`, `kanit/a4-dogruluk-sensorler-kirilma.txt`).
-*Alternatif: tekrarları tutup yaklaşık saymak — sayımların %46,8'ini değiştirdiği için seçmedik. Alternatif: Delta'ya
+*Alternatif: tekrarları tutup yaklaşık saymak — sayımların %45,9'unu değiştirdiği için seçmedik. Alternatif: Delta'ya
 MERGE — aynı garantiyi verir, ama her yığında hedef tabloyu okuyup birleştirir. Yalnız ekleme yapan bir çıktı için
 yığın numarasıyla idempotent ekleme daha dar ve ucuz bir yol.*
 
@@ -125,11 +125,11 @@ kalıcı bir yerel disk ya da HDFS kullanılırdı.*
 
 Üreticinin kuralı biliniyor (`araclar/grup.py`, grup B211210088): 19'un katı olan 10 sensör, saatin kendine ait
 5 dakikasında susar; 31'in katı olan 6 sensör olaylarının %36'sını kaybeder. W = 8 dk oynatmasının kesinleşmiş
-pencerelerinde akışın kararı bu kuralla karşılaştırıldı (`kanit/a4-dogruluk.txt`): susan **2/2**, kayıplı **18/18**,
-normal **580/580**; yanlış sınıflama yok. Kayıplı bulunan 6 sensör, toplu hattın Tablo 7.4'teki 1. grubunun aynısı
-(031, 062, 093, 124, 155, 186). Susan bulunan 2 sensör de 2. gruptan.
+pencerelerinde akışın kararı bu kuralla karşılaştırıldı (`kanit/a4-dogruluk.txt`): susan **4/4**, kayıplı **30/30**,
+normal **966/966**; yanlış sınıflama yok. Kayıplı bulunan 6 sensör, toplu hattın Tablo 7.4'teki 1. grubunun aynısı
+(031, 062, 093, 124, 155, 186). Susan bulunan 4 sensör de 2. gruptan.
 
-**Sınır:** 30 dakikalık veride yalnız 3 pencere kesinleşti, yani susan vakası yalnız 2. Kırılma konusundaki ayrı
+**Sınır:** ≈ 37 dakikalık veride 5 pencere kesinleşti, susan vakası 4; az ama hepsi doğru. Kırılma konusundaki ayrı
 çalıştırma da aynı sonucu verdi (2/2, 18/18; `kanit/a4-dogruluk-sensorler-kirilma.txt`).
 
 ## 8.8 Akış hattının sınırları (Z11'e girdi)
