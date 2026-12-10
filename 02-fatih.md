@@ -91,7 +91,7 @@ Hepsi `docker compose exec …` ile; her ölçüm `kanit/olcumler-fatih.csv`'ye 
 | 8 | Pzt 8 | **a5** servis: Mongo p99 (index ↔ yok) ve DuckDB p99 | `is/a5_servis.py`, `kanit/a5-servis.txt` | ✅ |
 | 9 | Pzt 8 | **pano** betiği + ekran görüntüsü | `analiz/pano.py`, `kanit/pano-*.png` | ✅ |
 | 10 | Pzt 8 | **kırılma** (Z11 girdisi): `--hiz 400` tepe yük (yığın süresi tetik aralığını aşıyor mu), akış işini öldür → checkpoint'ten devam (çift sayım var mı), Kafka'yı durdur/başlat, Mongo'yu durdur | `kanit/kirilma-akis.txt` | ✅ |
-| 11 | Sal 8 | Rapor parçaları: `08-akis.md`, `06`'ya 6.3–6.5, `09-servis-pano.md`; README → 5. bölüm komutları | `rapor/`, `README.md` | ⬜ |
+| 11 | Sal 8 | Rapor parçaları: `08-akis.md`, `06`'ya 6.3–6.5, `09-servis-pano.md`; README → 5. bölüm komutları | `rapor/`, `README.md` | ✅ |
 | 12 | Çar 9 | Gün 5: tek makinede uçtan uca, sayıları güncelle | — | ⬜ |
 
 Commit planı: az ve sade — (1) tanımlar + Sude review düzeltmeleri, (2) akış işi + deneyler, (3) servis + pano + rapor.

@@ -78,13 +78,46 @@ sabit yazmaz, veriden okur.
 
 ## 5. Akış hattı
 
+Konu `sensorler`: 3 bölüm, anahtar `sensor_id` (gerekçe: rapor 6.3). Servis deposu MongoDB, `--profile servis` ile açılır.
+Git Bash'te `export MSYS_NO_PATHCONV=1` gerekir (yoksa `/opt/kafka/...` yolları bozulur).
+
 ```bash
-# terminal 1
-docker compose exec araclar python araclar/uretici.py --grup B211210088 --sablon iot --hiz 50
-# terminal 2
-docker compose exec spark spark-submit is/akis_iskelet.py --sablon iot
+docker compose --profile servis up -d mongo
+docker compose exec -u root spark python3 -m pip install -q pymongo==4.10.1   # akış işi Mongo'ya yazsın diye, bir kez
+
+# terminal 1 — üretici, kartın ortalaması
+docker compose exec araclar python araclar/uretici.py --grup B211210088 --sablon iot --hiz 200
+# terminal 2 — akış işi (Akış 1 eşik + Akış 2 susan/kayıplı), W = 8 dk, tetik 30 s
+docker compose exec spark spark-submit is/akis_iot.py --mongo
+# terminal 3 — pano, 30 s'de bir kanit/pano.png
+docker compose run --rm araclar sh -c "pip install -q matplotlib==3.9.2 && python analiz/pano.py --dongu 30"
 ```
-<!-- Fatih: konu tasarımı, akis_iot.py, servis deposu ve pano komutları buraya -->
+
+Akış işi ortanca tablosunu toplu hattın temiz tablosundan okur, yani önce 4. bölüm çalışmış olmalı. Çıktılar
+`s3a://tablolar/iot/akis/canli/` ve Mongo `bsm461.uyarilar`, `sensor_durum`, `sensor_durum_gecmis`.
+
+**Ölçümler** (sonuçlar `kanit/` ve `kanit/olcumler-fatih.csv`, rapor 6.3–6.5, 8, 9):
+
+```bash
+# a1 — bölüm dengesi, anahtar, geç veri dağılımı (üretici 30 dk çalıştıktan sonra)
+docker compose exec araclar python is/a1_kafka.py --konu sensorler
+# a2 — üretici acks / idempotent
+docker compose exec araclar python is/a2_acks.py
+# a3 — watermark: aynı veriyi beş W ile baştan oynat, sonra özetle
+for W in 2 5 8 9 10; do
+  docker compose exec spark spark-submit is/akis_iot.py --ad a3-w$W --watermark-dk $W     --baslangic earliest --hiz-sinir 6000 --tetik-s 1 --bitince --sorgu 2
+done
+docker compose exec araclar python is/a3_watermark.py
+# a4 — tam bir kez (akış ↔ Kafka'dan toplu yeniden sayım) ve susan/kayıplı doğruluğu
+docker compose exec spark spark-submit is/a4_dogruluk.py --ad a3-w8 --tam a3-w10
+# a5 — servis p99: Mongo index'siz / index'li, DuckDB
+docker compose exec araclar python is/a5_servis.py
+# checkpoint yeri karşılaştırması
+docker compose exec spark spark-submit is/akis_iot.py --ad ckpt-s3 --ckpt s3 --watermark-dk 2 --sure 480
+docker compose exec spark spark-submit is/akis_iot.py --ad ckpt-yerel --watermark-dk 2 --sure 360
+```
+
+Kırılma deneylerinin adımları ve saatleri: `kanit/kirilma-akis.txt`.
 
 ## 6. Analiz ve grafikler
 

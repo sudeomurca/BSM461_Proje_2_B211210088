@@ -111,6 +111,8 @@ def mongo_upsert(koleksiyon, satirlar, anahtar):
         return
     from pymongo import MongoClient, UpdateOne
     db = MongoClient("mongodb://mongo:27017")["bsm461"]
+    # upsert filtresi anahtarı arar: index yoksa her yığında koleksiyon baştan taranır (a5: index'siz p99 2,9 s)
+    db[koleksiyon].create_index([(k, 1) for k in anahtar], unique=True)   # zaten varsa bir şey yapmaz
     db[koleksiyon].bulk_write([UpdateOne({k: r[k] for k in anahtar}, {"$set": r}, upsert=True) for r in satirlar])
 
 

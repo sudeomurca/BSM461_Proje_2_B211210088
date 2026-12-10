@@ -10,7 +10,7 @@
 14:45:09 Kafka yeniden açıldı (≈ 60 s kesinti)
 14:50:48 watermark'ı ilerletmek için konuya 200 olay/s ile 12 dk daha veri basıldı; akış işi aynı checkpoint'ten sürdürüldü (4. çalıştırma)
    4. çalıştırma (200 olay/s, 761 s): akis1 yığın süresi ortanca 30,7 s · en çok 45,7 s; akis2 ortanca 4,2 s · en çok 11,1 s
-   (akis1 yavaşlıyor: süre durumlu operatörde değil (3–5 s), foreachBatch içindeki her yığında Delta'ya ekleme + Mongo upsert'te;
+   (akis1 yavaşlıyor: durumlu operatörler yığın başına 2,8–9,9 s, gerisi foreachBatch içindeki her yığında Delta'ya ekleme + Mongo upsert'te;
     uyarilar tablosu 429 nesneye çıktı, küçük dosya + büyüyen _delta_log)
 
 SONUÇLAR
