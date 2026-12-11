@@ -8,7 +8,7 @@
 | Grup kodu | **B211210088** |
 | Şube | 2 |
 | Şablon | iot — Şablon 3, IoT sensör telemetrisi ve anomali |
-| Üyeler | Sude Nur Omurca (G231210027) · Muhammed Fatih Karataş (B211210088) · Ayberk [SOYAD, NUMARA] |
+| Üyeler | Sude Nur Omurca (G231210027) · Muhammed Fatih Karataş (B211210088) · Ayberk Sevgi (G211210050) |
 | Depo | https://github.com/sudeomurca/BSM461_Proje_2_B211210088 |
 | Teslim commit'i | `git rev-parse teslim` → [DOLDURULACAK: etiket atılınca] |
 | Teslim tarihi | 11 Aralık 2026 |
