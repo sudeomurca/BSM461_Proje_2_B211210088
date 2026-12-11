@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>BSM461 · B211210088 · Sunum</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1f2933; background: #888; }
+  .s { width: 1280px; height: 720px; background: #fff; position: relative; overflow: hidden;
+       padding: 44px 56px 40px; page-break-after: always; margin: 0 auto 16px; }
+  @media print { body { background: #fff; } .s { margin: 0; } }
+  h1 { font-size: 34px; margin: 0 0 6px; color: #12324a; }
+  h2 { font-size: 20px; margin: 0 0 22px; font-weight: 400; color: #52606d; }
+  .kim { position: absolute; top: 20px; right: 56px; font-size: 14px; color: #fff; background: #12324a;
+         padding: 3px 12px; border-radius: 12px; }
+  .alt { position: absolute; bottom: 14px; left: 56px; right: 56px; font-size: 12px; color: #9aa5b1;
+         display: flex; justify-content: space-between; }
+  p, li { font-size: 21px; line-height: 1.4; }
+  ul { margin: 6px 0; padding-left: 26px; } li { margin: 5px 0; }
+  table { border-collapse: collapse; font-size: 18px; width: 100%; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid #d9e2ec; text-align: right; }
+  th { background: #f0f4f8; color: #334e68; font-weight: 600; }
+  th:first-child, td:first-child { text-align: left; }
+  table.sol th, table.sol td { text-align: left; }
+  tr.sec td { background: #fff4d6; font-weight: 700; }
+  .k { background: #e8f4ea; } .x { color: #b42318; } .ok { color: #1b7f3b; }
+  .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .not { font-size: 17px; color: #52606d; margin-top: 14px; }
+  .buyuk { font-size: 54px; font-weight: 700; color: #12324a; line-height: 1.1; }
+  .kutu { border: 2px solid #d9e2ec; border-radius: 10px; padding: 14px 18px; }
+  .karar { background: #12324a; color: #fff; border-radius: 8px; padding: 10px 16px; font-size: 20px; margin-top: 16px; }
+  .alter { font-size: 16px; color: #52606d; font-style: italic; margin-top: 8px; }
+  img { max-width: 100%; display: block; }
+  /* omurga */
+  .om { display: flex; gap: 10px; margin-top: 8px; }
+  .om .b { flex: 1; border: 2px solid #12324a; border-radius: 8px; padding: 8px 9px; font-size: 15px; line-height: 1.35; position: relative; }
+  .om .b b { display: block; font-size: 15px; color: #12324a; margin-bottom: 3px; }
+  .om .b small { color: #52606d; }
+  .om .b:not(:last-child)::after { content: "▶"; position: absolute; right: -15px; top: 42%; color: #12324a; font-size: 14px; }
+  .om2 { display: flex; gap: 10px; margin-top: 26px; }
+  .om2 .b { border: 2px dashed #627d98; border-radius: 8px; padding: 8px 10px; font-size: 15px; line-height: 1.35; flex: 1; }
+  .om2 .b b { display: block; font-size: 15px; color: #334e68; margin-bottom: 3px; }
+  .gar { font-size: 16px; margin-top: 22px; } .gar td, .gar th { padding: 5px 8px; text-align: left; }
+</style>
+</head>
+<body>
+
+<!-- 1 · omurga (yönerge: ilk slayt doldurulmuş omurga şeması) -->
+<section class="s">
+  <div class="kim">Ayberk</div>
+  <h1>Omurga şeması · grup B211210088 · IoT sensör telemetrisi</h1>
+  <h2>200 sensör, kart: ort. 200 olay/s, tepe 400 · uyarı ≤ 600 s · kayıp ≤ %1 · servis p99 ≤ 200 ms</h2>
+  <div class="om">
+    <div class="b"><b>Olay kaynağı</b>200 sensör<br>araclar/uretici.py<br><small>200 olay/s</small></div>
+    <div class="b"><b>Toplama</b>Kafka üretici<br>confluent-kafka 2.6.1<br><small>acks=all + idempotent</small></div>
+    <div class="b"><b>Kuyruk</b>Apache Kafka 4.0.0<br>KRaft, tek düğüm<br><small>3 bölüm · anahtar sensor_id · RF 1</small></div>
+    <div class="b"><b>Akış işleme</b>Spark 3.5.3 Structured Streaming<br><small>W = 8 dk · checkpoint yerel disk</small></div>
+    <div class="b"><b>Servis deposu</b>MongoDB 7.0.48<br><small>uyarilar, sensor_durum · bileşik index</small></div>
+    <div class="b"><b>Sunum</b>Python pano<br>matplotlib 3.9.2<br><small>30 s'de bir</small></div>
+  </div>
+  <div class="om2">
+    <div class="b"><b>Ham depolama</b>SeaweedFS 4.48 (S3)<br>s3://ham/iot/tarih=…/ · JSON, 143,5 bayt/olay</div>
+    <div class="b"><b>Toplu işleme</b>Spark 3.5.3 + Delta Lake 3.2.1<br>temizle → broadcast join → toplulaştır</div>
+    <div class="b"><b>Tablolar</b>Parquet zstd, tarih=…/ (temiz)<br>Delta: olaylar, toplu1, toplu2, akış çıktıları</div>
+    <div class="b"><b>Sunum (toplu)</b>matplotlib grafikleri<br>Toplu 1 ve Toplu 2</div>
+  </div>
+  <table class="gar">
+    <tr><th>Ok</th><th>Kaç kopya (kit → üretim)</th><th>Sıra</th><th>Ağ bölünürse</th></tr>
+    <tr><td>Üretici → Kafka</td><td>1 → RF 3, min.insync 2</td><td>bölüm içinde (sensor_id)</td><td>üretici bekler; denendi, kayıp 0</td></tr>
+    <tr><td>Kafka → Spark</td><td>ofset checkpoint'te, 1</td><td>gerekmez (olay zamanı)</td><td>bekler, kaldığı yerden; tam bir kez</td></tr>
+    <tr><td>Spark → Mongo</td><td>1 → replika kümesi, w: majority</td><td>anahtarlı upsert</td><td>iş durur (C seçtik), veri kaybı yok</td></tr>
+  </table>
+  <div class="alt"><span>Rapor 3 · Şekil 3.1, Tablo 3.2</span><span>1</span></div>
+</section>
+
+<!-- 2 · sorular ve kart -->
+<section class="s">
+  <div class="kim">Ayberk</div>
+  <h1>Dört soru ve kartın çatışması</h1>
+  <h2>Anomali: titresim &gt; 1,0 ya da sıcaklık &gt; bölge×saat ortancası + 10 °C (toplu ve akış aynı tanım)</h2>
+  <div class="iki">
+    <div>
+      <ul>
+        <li><b>Akış 1</b> · son 10 dk'da anomali gösteren sensör</li>
+        <li><b>Akış 2</b> · 5 dk'da susan (0 mesaj) ya da kayıplı (ortancanın %80'inden az) sensör</li>
+        <li><b>Toplu 1</b> · bölge × saat sıcaklık deseni</li>
+        <li><b>Toplu 2</b> · model bazında anomali sıklığı ve kayıp oranı</li>
+      </ul>
+    </div>
+    <div class="kutu">
+      <p style="margin-top:0"><b>Kartın üç koşulu birlikte tutmuyor</b></p>
+      <ul>
+        <li>uyarı ≤ 600 s</li>
+        <li>olayların %5'i 10 dk'ya kadar geç</li>
+        <li>kayıp ≤ %1</li>
+      </ul>
+      <p>Geç olayı saymak için beklemek gerekiyor, beklemek uyarıyı geciktiriyor → <b>watermark kararı</b> (slayt 9).</p>
+    </div>
+  </div>
+  <div class="alt"><span>Rapor 2, 7.1, 8.1 · kanit/senaryo.txt</span><span>2</span></div>
+</section>
+
+<!-- 3 · ölçek -->
+<section class="s">
+  <div class="kim">Ayberk</div>
+  <h1>Ölçek: kart 1 TB/yıl'ın altında, tek makine yetiyor</h1>
+  <h2>Zarf arkası hesap · girdiler ölçümden (143,5 bayt/olay, Parquet sıkıştırma 12,5×)</h2>
+  <table>
+    <tr><th>Ölçek</th><th>Tepe olay/s</th><th>Olay/gün</th><th>JSON / 365 gün</th><th>Parquet / 365 gün</th><th>Kafka 7 gün</th><th>Tepe ÷ tek üretici</th></tr>
+    <tr class="sec"><td>1× (kart)</td><td>400</td><td>17,3 milyon</td><td>0,91 TB</td><td>72,6 GB</td><td>17,4 GB</td><td>%1,0</td></tr>
+    <tr><td>10×</td><td>4.000</td><td>172,8 milyon</td><td>9,05 TB</td><td>725,7 GB</td><td>173,6 GB</td><td>%9,8</td></tr>
+    <tr><td>100×</td><td>40.000</td><td>1,73 milyar</td><td>90,54 TB</td><td>7,26 TB</td><td>1,74 TB</td><td>%97,9</td></tr>
+  </table>
+  <ul style="margin-top:22px">
+    <li>1×'te bir yıllık Parquet tek diske sığıyor; tepe yük tek üreticinin %1'i.</li>
+    <li>100×'te tek üretici sınıra dayanıyor ve saklama çok-TB'a çıkıyor → küme, daha çok bölüm, Mongo sharding.</li>
+  </ul>
+  <div class="alt"><span>Rapor 4 · Tablo 4.2 · kanit/z1-olcek.txt</span><span>3</span></div>
+</section>
+
+<!-- 4 · biçim ve düzen -->
+<section class="s">
+  <div class="kim">Sude</div>
+  <h1>Depolama: Parquet zstd, gün başına tek dosya</h1>
+  <h2>Aynı 3.000.000 satır · aynı sorgu</h2>
+  <div class="iki">
+    <div>
+      <table>
+        <tr><th>Biçim</th><th>Boyut</th><th>Küçülme</th><th>Sorgu</th></tr>
+        <tr><td>JSON (ham)</td><td>410,7 MB</td><td>1,0×</td><td>0,96 s</td></tr>
+        <tr><td>Parquet snappy</td><td>44,2 MB</td><td>9,3×</td><td>0,31 s</td></tr>
+        <tr class="sec"><td>Parquet zstd</td><td>32,9 MB</td><td>12,5×</td><td>0,26 s</td></tr>
+        <tr><td>Parquet gzip</td><td>32,3 MB</td><td>12,7×</td><td>0,26 s</td></tr>
+      </table>
+      <p class="not">Hız, sütun budama ve sıkıştırmadan: sorgu yalnız 2 sütunu okuyor.</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Düzen</th><th>Dosya</th><th>Tek gün okunan</th><th>Sorgu</th></tr>
+        <tr><td>(a) bölümsüz</td><td>21</td><td>21 dosya</td><td>0,35 s</td></tr>
+        <tr><td>(b) tarih=…/</td><td>28</td><td>2 dosya</td><td>0,25 s</td></tr>
+        <tr class="sec"><td>(c) tarih=…/ + repartition</td><td>14</td><td>1 dosya</td><td>0,20 s</td></tr>
+        <tr><td>(d) tarih/bolge</td><td>224</td><td>16 dosya</td><td>0,37 s</td></tr>
+      </table>
+      <p class="not">Bölge ile de bölmek dosyayı 0,1 MB'a indiriyor: küçük dosya sorunu.</p>
+    </div>
+  </div>
+  <div class="karar">Karar: Parquet zstd + tarih=…/ + her gün tek dosya</div>
+  <div class="alter">Alternatif: gzip, yalnız %1,9 küçük, sorgu aynı · snappy %25,5 büyük · (d) 16 kat dosya, listeleme ve yazma yavaş.</div>
+  <div class="alt"><span>Rapor 5.1–5.2 · Tablo 5.1, 5.2</span><span>4</span></div>
+</section>
+
+<!-- 5 · delta -->
+<section class="s">
+  <div class="kim">Sude</div>
+  <h1>Neden Delta Lake: yazma yarıda kalınca</h1>
+  <h2>Üzerine yazma sürerken Ctrl+C · S3'te atomik yeniden adlandırma yok</h2>
+  <table>
+    <tr><th>Hedef</th><th>Kesmeden önce</th><th>Kesmeden sonra</th><th>Sonuç</th></tr>
+    <tr><td>Çıplak Parquet</td><td>2.992.794 satır</td><td class="x"><b>0 veri dosyası</b>, _SUCCESS yok</td><td class="x">okunamıyor</td></tr>
+    <tr class="k"><td>Delta</td><td>2.992.794 satır</td><td>2.992.794 satır</td><td class="ok"><b>sağlam</b> (sürüm değişmedi)</td></tr>
+  </table>
+  <ul style="margin-top:26px">
+    <li>Delta'da teslim tek bir günlük kaydı: kayıt yazılmadıysa okuyucu yarım yazmayı hiç görmez.</li>
+    <li>Aynı özellik akışta da kullanılıyor: her yığın tek commit, <code>txnVersion = yığın no</code> (slayt 10).</li>
+  </ul>
+  <div class="alter">Alternatif: Apache Iceberg, aynı garanti; kitte Delta hazır olduğu için seçmedik.</div>
+  <div class="alt"><span>Rapor 5.3 · Tablo 5.3 · kanit/t5-kesme-kontrol.txt</span><span>5</span></div>
+</section>
+
+<!-- 6 · toplu hat -->
+<section class="s">
+  <div class="kim">Sude</div>
+  <h1>Toplu hat: broadcast join, shuffle %86,6 azaldı</h1>
+  <h2>3.000.000 olay · temizle → sensorler.csv ve ortanca ile join → Delta'ya toplulaştır</h2>
+  <div class="iki">
+    <div>
+      <table>
+        <tr><th>Deneme</th><th>Exchange</th><th>Shuffle/tur</th><th>Süre</th></tr>
+        <tr><td>broadcast kapalı</td><td>4</td><td>57,5 MB</td><td>1,91 s</td></tr>
+        <tr><td>Spark'ın seçimi</td><td>3</td><td>57,5 MB</td><td>1,83 s</td></tr>
+        <tr class="sec"><td>broadcast(ortanca)</td><td>2</td><td>7,7 MB</td><td>1,65 s</td></tr>
+      </table>
+      <p class="not">Spark ortanca tablosunu 13,7 MB tahmin etti (eşik 10 MB), gerçekte 168 satır → ipucu verdik.</p>
+    </div>
+    <div>
+      <p style="margin-top:0"><b>Toplu 2 bulgusu:</b> TX-200'ün anomali sıklığı binde <b>10,94</b>, ötekiler 2,98–3,12.</p>
+      <p>Ama farkın hepsi <b>10 sensörden</b> (181–190) geliyor; kalan 15 TX-200 ötekilerle aynı. → modelin tamamı değil, bir parti arızalı.</p>
+      <p class="not">Toplu 1: yedi bölgede de en düşük 03.00, en yüksek 15.00; genlik her bölgede 8,0 °C.</p>
+    </div>
+  </div>
+  <div class="alt"><span>Rapor 7.4–7.5 · Tablo 7.1, 7.3</span><span>6</span></div>
+</section>
+
+<!-- 7 · kirli veri ve kayıp -->
+<section class="s">
+  <div class="kim">Sude</div>
+  <h1>Kirli veri ve iki ayrı kayıp türü</h1>
+  <h2>Satırların %0,203'ü kusurlu, %0,201'i bire bir tekrar · tekrarlar sayımı bozuyor</h2>
+  <div class="iki">
+    <div>
+      <ul>
+        <li><b>sensor_id</b> yok → karantina (1.170 satır)</li>
+        <li><b>bolge</b> yok → sensorler.csv'den doldurulur</li>
+        <li>ölçüm alanı boş → satır tutulur (mesaj sayımına girer), ortalamaya girmez</li>
+        <li>tekrar → at (yoksa 200 sensörün hepsinin sayımı değişiyor)</li>
+      </ul>
+    </div>
+    <div>
+      <img src="../kanit/grafik-toplu2-kayip.png" alt="kayıp grafiği">
+      <p class="not">10 sensör her saat aynı 5 dk'da susuyor (%7–9 kayıp); 6 sensör susmadan %36 kaybediyor.</p>
+    </div>
+  </div>
+  <div class="alt"><span>Rapor 10.2–10.3, 7.5 · Tablo 10.1, 7.4</span><span>7</span></div>
+</section>
+
+<!-- 8 · kafka -->
+<section class="s">
+  <div class="kim">Fatih</div>
+  <h1>Kafka: anahtar sensor_id, 3 bölüm, acks=all</h1>
+  <h2>443.589 mesaj üzerinde ölçüldü</h2>
+  <div class="iki">
+    <div>
+      <ul>
+        <li>Bir sensörün bütün olayları tek bölümde → <b>sensör başına sıra korunuyor</b> (birden çok bölüme düşen sensör: 0)</li>
+        <li>Denge: en dolu ÷ ortalama <b>1,090</b> (3 bölüm) · 1,215 (6 bölüm)</li>
+        <li>Tepe yük 400 olay/s ≈ 57 KB/s · idempotent üretici <b>40.872 mesaj/s</b> → yük değil paralellik belirliyor</li>
+      </ul>
+    </div>
+    <div class="kutu">
+      <p style="margin-top:0"><b>Üretimde: RF 3, min.insync.replicas 2</b></p>
+      <ul>
+        <li>1 düğüm gider → yazma sürer</li>
+        <li>2 düğüm gider → yazma durur: <b>C'yi A'ya tercih</b></li>
+        <li>PACELC: PC/EC (acks=all gecikmeyi tutarlılığa öder)</li>
+      </ul>
+      <p class="not">Kitte Kafka 60 s durduruldu: üretici bekleyip yeniden gönderdi, kayıp 0 (496.710 = 496.710).</p>
+    </div>
+  </div>
+  <div class="alter">Alternatif: 6 bölüm, tek makinede kazanç yok, denge daha kötü · acks=1, lider ölünce onaylı mesaj gider.</div>
+  <div class="alt"><span>Rapor 6.3–6.5 · Tablo 6.3, 6.4 · kanit/a1-kafka.txt, a2-acks.txt</span><span>8</span></div>
+</section>
+
+<!-- 9 · watermark -->
+<section class="s">
+  <div class="kim">Fatih</div>
+  <h1>Watermark: W = 8 dk</h1>
+  <h2>Aynı veri beş W ile baştan oynatıldı · atılan = Spark'ın numRowsDroppedByWatermark sayacı</h2>
+  <table>
+    <tr><th>W</th><th>Atılan geç olay</th><th>Durum satırı</th><th>Susan sonucu</th><th>Kayıp ≤ %1</th><th>≤ 600 s</th></tr>
+    <tr><td>2 dk</td><td>%3,73</td><td>51.687</td><td>420 s</td><td class="x">✗</td><td class="ok">✓</td></tr>
+    <tr><td>5 dk</td><td>%2,18</td><td>120.205</td><td>600 s</td><td class="x">✗</td><td class="ok">✓</td></tr>
+    <tr class="sec"><td>8 dk</td><td>%0,65</td><td>190.276</td><td>780 s</td><td class="ok">✓</td><td class="x">✗</td></tr>
+    <tr><td>9 dk</td><td>%0,14</td><td>213.732</td><td>840 s</td><td class="ok">✓</td><td class="x">✗</td></tr>
+    <tr><td>10 dk</td><td>%0</td><td>237.234</td><td>900 s</td><td class="ok">✓</td><td class="x">✗</td></tr>
+  </table>
+  <div class="karar">Kayıp sınırını koruduk, susan uyarısında süreden ödün verdik (780 s). Yanlış "susan" alarmı, 3 dk geç doğru alarmdan pahalı.</div>
+  <p class="not">Akış 1 update modunda: uyarı her tetikte (30 s) çıkar, W'den bağımsız · geç oranı %30'a çıkınca W = 8 dk %3,80 atıyor (K5).</p>
+  <div class="alt"><span>Rapor 8.3–8.4 · Tablo 8.1, 11.2 · kanit/a3-watermark.txt</span><span>9</span></div>
+</section>
+
+<!-- 10 · tam bir kez -->
+<section class="s">
+  <div class="kim">Fatih</div>
+  <h1>Tam bir kez: ölçüldü, üç kesintiden sonra da</h1>
+  <h2>Akışın 5 dk sayımları ↔ Kafka'daki aynı verinin toplu yeniden sayımı</h2>
+  <div class="iki">
+    <div>
+      <div class="buyuk">231.005 = 231.005</div>
+      <p>800 (sensör, pencere) sayımında <b>0 fark</b></p>
+      <p>kill -9 + Mongo durdu + Kafka durdu sonrası: <b>314.509 = 314.509</b></p>
+      <p class="not">Tekilleştirme kapalı olsaydı sayımların <b>%45,9</b>'u değişirdi.</p>
+    </div>
+    <div class="kutu">
+      <p style="margin-top:0"><b>Üç parça</b></p>
+      <ol style="padding-left:24px">
+        <li>Kafka tekrar oynatılabilir, ofsetler checkpoint'te</li>
+        <li>Delta'ya ekleme: <code>txnAppId + txnVersion = yığın no</code> → aynı yığın ikinci kez yazılmaz</li>
+        <li>Mongo'ya <code>(sensor_id, pencere_bas)</code> upsert</li>
+      </ol>
+      <p class="not">Checkpoint yerel diskte: S3'te yığın süresi tetiği aştı (en çok 40,7 s ↔ 15,9 s).</p>
+    </div>
+  </div>
+  <div class="alt"><span>Rapor 8.5–8.6 · kanit/a4-dogruluk*.txt, akis-ckpt-*.txt</span><span>10</span></div>
+</section>
+
+<!-- 11 · servis ve pano -->
+<section class="s">
+  <div class="kim">Fatih</div>
+  <h1>Servis deposu: MongoDB + bileşik index, p99 9 ms</h1>
+  <h2>Soru: sensörün son durumu + son 24 saatin serisi · 806.400 belge (14 gün)</h2>
+  <div class="iki">
+    <div>
+      <table>
+        <tr><th>Depo (ms)</th><th>p50</th><th>p99</th><th>≤ 200</th></tr>
+        <tr><td>Mongo, index yok</td><td>1.177</td><td>2.916</td><td class="x">✗</td></tr>
+        <tr class="sec"><td>Mongo + bileşik index</td><td>3,9</td><td>9,0</td><td class="ok">✓</td></tr>
+        <tr><td>DuckDB, S3 Parquet</td><td>136,7</td><td>194,9</td><td>sınırda</td></tr>
+      </table>
+      <p class="not">DuckDB 14 günle sınıra dayandı; saklama 365 gün → seçmedik. Doğruluk kaynağı Delta, Mongo bir görünüm.</p>
+      <p class="not">Sınıflama doğruluğu: susan 4/4, kayıplı 30/30, normal 966/966.</p>
+    </div>
+    <div>
+      <img src="../kanit/pano.png" alt="pano">
+      <p class="not">Pano: 200 sensörün durumu + son 60 dk uyarıları, 30 s'de bir.</p>
+    </div>
+  </div>
+  <div class="alt"><span>Rapor 9, 8.7 · Tablo 9.1 · kanit/a5-servis.txt, pano.png</span><span>11</span></div>
+</section>
+
+<!-- 12 · kırılma -->
+<section class="s">
+  <div class="kim">Ayberk</div>
+  <h1>Bu sistem nerede kırılır?</h1>
+  <h2>Yedi deney gerçekten yapıldı (K1–K7) · kanıtlar kanit/ altında</h2>
+  <table class="sol" style="font-size:17px">
+    <tr><th>#</th><th>Ne yaptık</th><th>Ne gördük</th><th>Gerçekte ne yaparız</th></tr>
+    <tr><td>K1</td><td>tepe yük 400 olay/s</td><td>Akış 1 yığını en çok 75,5 s, tetik (30 s) aşıldı</td><td>tetik 60 s, Delta OPTIMIZE, küme</td></tr>
+    <tr><td>K2</td><td>akış işine kill -9</td><td>checkpoint'ten sürdü, 0 fark</td><td>—  (garanti tuttu)</td></tr>
+    <tr><td>K3</td><td>Mongo durdu</td><td>iş durdu, veri kaybı yok, uyarı yok</td><td>replika kümesi</td></tr>
+    <tr><td>K4</td><td>Kafka 60 s durdu</td><td>kayıp 0 (disk sağlamdı)</td><td>RF 3, min.insync 2</td></tr>
+    <tr><td>K5</td><td>geç oranı %5 → %30</td><td>W = 8 dk'da atılan %0,62 → %3,80</td><td>geç olayları yan çıktıya, toplu düzeltme</td></tr>
+    <tr><td>K6</td><td>toplu yazmayı yarıda kes</td><td>Parquet 0 satır, Delta sağlam</td><td>Delta</td></tr>
+    <tr><td>K7</td><td>checkpoint S3'te</td><td>yığın 40,7 s (yerel 15,9 s)</td><td>kalıcı yerel disk / HDFS</td></tr>
+  </table>
+  <div class="karar">En zayıf iki nokta: K1 (tek makinede tepe yük) ve her şeyin tek kopya olması (K4, K12).</div>
+  <div class="alt"><span>Rapor 11 · Tablo 11.1, 11.2 · kanit/kirilma-*.txt</span><span>12</span></div>
+</section>
+
+<!-- 13 · kapanış -->
+<section class="s">
+  <div class="kim">Ekip</div>
+  <h1>Özet</h1>
+  <h2>Her karar ölçümle verildi · bütün sayılar kanit/olcumler.csv'de</h2>
+  <ul>
+    <li><b>Arızalı grup modelin tamamı değil:</b> TX-200 farkı 10 sensörden geliyor.</li>
+    <li><b>İki kayıp türü:</b> susan ve kayıplı; akış ikisini de hatasız ayırdı.</li>
+    <li><b>Kart çatışıyor:</b> W = 8 dk, kayıp %0,65, susan uyarısı 780 s.</li>
+    <li><b>Tam bir kez</b> üç kesintiden sonra da ölçüldü: 0 fark.</li>
+    <li><b>Servis p99 9 ms</b> (sınır 200 ms).</li>
+  </ul>
+  <p style="margin-top:34px">Depo: github.com/sudeomurca/BSM461_Proje_2_B211210088 · README ile sıfırdan kurulum denendi.</p>
+  <p style="font-size:30px; margin-top:30px; color:#12324a"><b>Sorular?</b></p>
+  <div class="alt"><span>Sude · Fatih · Ayberk</span><span>13</span></div>
+</section>
+
+</body>
+</html>
