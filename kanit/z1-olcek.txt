@@ -1,0 +1,10 @@
+Z1 · ölçek hesabı · senaryo kartı: 200 olay/s ortalama, tepe 2×, saklama 365 gün
+ölçülmüş girdiler: olay başına 143,5 bayt (JSON) · Parquet zstd sıkıştırma 12,48 kat (430.629.126 ÷ 34.515.640 bayt) · tek üretici acks=all+idempotent 40.872 mesaj/s
+birimler: GB = 10^9 bayt, TB = 10^12 bayt · bütün satırlar HESAP (ölçüm değil)
+
+ ölçek  ort. olay/s  tepe olay/s   tepe giriş        olay/gün   JSON/gün   JSON/365 gün  Parquet/365 gün  Kafka 7 gün  tepe ÷ üretici
+    1×          200          400    57,4 KB/s      17.280.000    2,48 GB        0,91 TB          72,6 GB      17,4 GB           1,0 %
+   10×        2.000        4.000   574,2 KB/s     172.800.000   24,80 GB        9,05 TB         725,7 GB     173,6 GB           9,8 %
+  100×       20.000       40.000 5.741,7 KB/s   1.728.000.000  248,04 GB       90,54 TB       7.256,6 GB   1.736,3 GB          97,9 %
+
+Okuma: 'tepe ÷ üretici' = kartın tepe yükü, kitte ölçülen tek bir üreticinin hızının yüzde kaçı.

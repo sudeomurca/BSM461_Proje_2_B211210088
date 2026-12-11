@@ -11,6 +11,10 @@ Ortak bağlam ve iş bölümü: [PROJE.md](PROJE.md). Hocanın kit belgesi: [KIT
 Docker Desktop (Windows'ta WSL 2), Docker'a en az 5 GB bellek, 10 GB boş disk. Windows'ta
 `%UserProfile%\.wslconfig` → `[wsl2]` / `memory=5GB`, sonra `wsl --shutdown`.
 
+> **İkinci bir klasörde denemeden önce:** `docker-compose.yml` proje adını (`bsm461`) ve kapsayıcı adlarını sabit
+> verir. Depoyu başka bir klasöre klonlayıp denerseniz eski klasörde önce 7. bölümdeki `down -v` komutunu çalıştırın;
+> yoksa yeni klasör eski kapsayıcılarla ve eski verilerle çakışır.
+
 ## 2. Ortamı kur ve doğrula
 
 ```bash
@@ -32,9 +36,10 @@ docker compose exec spark spark-submit is/dogrula_spark.py
 ## 3. Senaryo kartı
 
 ```bash
-docker compose exec araclar python araclar/senaryo.py --grup B211210088 --sablon iot
+docker compose exec araclar sh -c "python araclar/senaryo.py --grup B211210088 --sablon iot > kanit/senaryo.txt"
 ```
-Çıktı: [kanit/senaryo.txt](kanit/senaryo.txt)
+Betik kartı yalnız ekrana yazar; yukarıdaki yönlendirme onu [kanit/senaryo.txt](kanit/senaryo.txt) dosyasına kaydeder
+(6. bölümdeki ölçek hesabı bu dosyayı okur).
 
 ## 4. Toplu hat
 
@@ -66,8 +71,8 @@ docker compose exec spark spark-submit is/toplu_is.py --sablon iot --tahmin
 docker compose exec spark spark-submit is/t5_delta.py
 #    yarıda kesme deneyi: hazırla → iki yazmayı Ctrl+C ile kes → kontrol          → kanit/t5-kesme-kontrol.txt
 docker compose exec spark spark-submit is/t5_delta.py --hazirla
-docker compose exec spark spark-submit is/t5_delta.py --yaz delta      # birkaç saniye sonra Ctrl+C
-docker compose exec spark spark-submit is/t5_delta.py --yaz parquet    # birkaç saniye sonra Ctrl+C
+docker compose exec spark spark-submit is/t5_delta.py --yaz delta      # ~5 s sonra Ctrl+C (yazma ~14 s sürer)
+docker compose exec spark spark-submit is/t5_delta.py --yaz parquet    # 1–2 s içinde Ctrl+C (yazma ~6 s sürer)
 docker compose exec spark spark-submit is/t5_delta.py --kontrol
 # 7) Z10 · iki toplu sorunun grafikleri (matplotlib geçici olarak kurulur)        → kanit/grafik-*.png
 docker compose run --rm araclar sh -c "pip install -q matplotlib==3.9.2 && python analiz/toplu_grafik.py"
@@ -93,7 +98,10 @@ docker compose exec spark spark-submit is/akis_iot.py --mongo
 docker compose run --rm araclar sh -c "pip install -q matplotlib==3.9.2 && python analiz/pano.py --dongu 30"
 ```
 
-Akış işi ortanca tablosunu toplu hattın temiz tablosundan okur, yani önce 4. bölüm çalışmış olmalı. Çıktılar
+Akış işi ortanca tablosunu toplu hattın temiz tablosundan okur, yani önce 4. bölüm çalışmış olmalı.
+`uyarilar` ilk dakikalarda dolar; `sensor_durum` ise Akış 2 append kipinde ve W = 8 dk olduğu için ancak pencere +
+watermark geçince yazılır: üretici ve akış işi **en az ~20 dk** birlikte çalışmalı (sıfırdan denemede 7 dk'da 0,
+21 dk'da 200 sensör). Çıktılar
 `s3a://tablolar/iot/akis/canli/` ve Mongo `bsm461.uyarilar`, `sensor_durum`, `sensor_durum_gecmis`.
 
 **Ölçümler** (sonuçlar `kanit/` ve `kanit/olcumler-fatih.csv`, rapor 6.3–6.5, 8, 9):
@@ -119,9 +127,41 @@ docker compose exec spark spark-submit is/akis_iot.py --ad ckpt-yerel --watermar
 
 Kırılma deneylerinin adımları ve saatleri: `kanit/kirilma-akis.txt`.
 
-## 6. Analiz ve grafikler
+## 6. Analiz, ölçek, kırılma ve ölçümlerin birleştirilmesi
 
-<!-- Ayberk: analiz/ betikleri buraya -->
+Ayberk'in betikleri `analiz/` altında, yalnız standart Python kullanır (`araclar` kapsayıcısında çalışır).
+Sonuçlar `kanit/` ve `kanit/olcumler-ayberk.csv`'ye (rapor 3, 4, 10.1, 11).
+
+```bash
+# Z1 · ölçek hesabı (olcumler-sude.csv, olcumler-fatih.csv ve senaryo.txt'ten)   → kanit/z1-olcek.txt
+docker compose exec araclar python analiz/z1_olcek.py
+# Z11 · kırılma deneylerinin sayılarını kaynağından olcumler'e kaydet
+docker compose exec araclar python analiz/z11_kayit.py
+```
+
+**Geç veri oranı deneyi (Z8 Adım 11.4 + Z11 K5).** Önce 4. bölüm (temiz tablo) çalışmış olmalı. İki üretici
+**aynı anda**, aynı süre (20 dk), iki ayrı konuya yazar; çıktıları kanıt olarak kaydedilir:
+
+```bash
+# terminal 1 — kartın geç oranı (%5)
+docker compose exec araclar sh -c "python araclar/uretici.py --grup B211210088 --sablon iot --hiz 200 --sure 1200 --konu sensorler-gec05 > kanit/kirilma-deneyi-gec05-uretici.txt 2>&1"
+# terminal 2 — geç oranı %30
+docker compose exec araclar sh -c "python araclar/uretici.py --grup B211210088 --sablon iot --hiz 200 --sure 1200 --konu sensorler-gec30 --gec-orani 0.3 > kanit/kirilma-deneyi-gec30-uretici.txt 2>&1"
+# ikisi bitince, sırayla (tek Spark işi): aynı W = 8 dk ile baştan oynatma; %30'u W = 10 dk ile de
+docker compose exec spark spark-submit is/akis_iot.py --konu sensorler-gec05 --ad gec05-w8  --watermark-dk 8  --baslangic earliest --hiz-sinir 6000 --tetik-s 1 --bitince --sorgu 2
+docker compose exec spark spark-submit is/akis_iot.py --konu sensorler-gec30 --ad gec30-w8  --watermark-dk 8  --baslangic earliest --hiz-sinir 6000 --tetik-s 1 --bitince --sorgu 2
+docker compose exec spark spark-submit is/akis_iot.py --konu sensorler-gec30 --ad gec30-w10 --watermark-dk 10 --baslangic earliest --hiz-sinir 6000 --tetik-s 1 --bitince --sorgu 2
+# özet                                                                    → kanit/kirilma-deneyi-gec-orani.txt
+docker compose exec araclar python analiz/z11_gec_veri.py
+# veri sözlüğü için örnek olaylar (rapor Ek B)                             → kanit/veri-ornek.txt
+docker compose exec araclar python analiz/veri_ornek.py --konu sensorler-gec05 --n 5
+```
+
+**Bütün ölçümler tek dosyada** (yönerge: `kanit/olcumler.csv`). Herkesin ölçümü bittikten sonra en son:
+
+```bash
+docker compose exec araclar python analiz/olcumler_birlestir.py     # kanit/olcumler-*.csv → kanit/olcumler.csv
+```
 
 ## 7. Kapatma
 

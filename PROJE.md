@@ -1,3 +1,4 @@
+
 # BSM461 Dönem Projesi — ortak bağlam (herkes okur, herkesin Claude'u okur)
 
 > Bu dosya repo kökünde `PROJE.md` olarak durur. Claude'una iş verirken önce bunu, sonra kendi md'ni ver:

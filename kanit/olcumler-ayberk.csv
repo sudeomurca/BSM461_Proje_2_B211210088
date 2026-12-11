@@ -1,0 +1,84 @@
+tarih,kisi,bilesen,ne,deger,birim,tekrar,komut,not
+2026-12-11,Ayberk,Z1,x1_ort_hiz,200,olay/s,1,python analiz/z1_olcek.py,hesap: kart 200 olay/s × 1
+2026-12-11,Ayberk,Z1,x1_tepe_hiz,400,olay/s,1,python analiz/z1_olcek.py,hesap: ortalama × 2 (kart)
+2026-12-11,Ayberk,Z1,x1_tepe_giris,57417.2,bayt/s,1,python analiz/z1_olcek.py,hesap: tepe olay/s × olay başına bayt
+2026-12-11,Ayberk,Z1,x1_gunluk_olay,17280000,olay/gün,1,python analiz/z1_olcek.py,hesap: ort. olay/s × 86.400
+2026-12-11,Ayberk,Z1,x1_gunluk_json,2480423040,bayt/gün,1,python analiz/z1_olcek.py,hesap: olay/gün × olay başına bayt
+2026-12-11,Ayberk,Z1,x1_saklanan_json,905354409600,bayt,1,python analiz/z1_olcek.py,hesap: bayt/gün × 365 gün (kart)
+2026-12-11,Ayberk,Z1,x1_saklanan_parquet_zstd,72565660303.6325,bayt,1,python analiz/z1_olcek.py,hesap: JSON ÷ 12.4763 (t1_bicim oranı)
+2026-12-11,Ayberk,Z1,x1_kafka_7gun,17362961280,bayt,1,python analiz/z1_olcek.py,"hesap: bayt/gün × 7 (log.retention.hours=168, kit)"
+2026-12-11,Ayberk,Z1,x1_tepe_bolu_uretici,0.9787,%,1,python analiz/z1_olcek.py,"hesap: tepe olay/s ÷ ölçülen tek üretici hızı (a2, acks=all+idempotent)"
+2026-12-11,Ayberk,Z1,x10_ort_hiz,2000,olay/s,1,python analiz/z1_olcek.py,hesap: kart 200 olay/s × 10
+2026-12-11,Ayberk,Z1,x10_tepe_hiz,4000,olay/s,1,python analiz/z1_olcek.py,hesap: ortalama × 2 (kart)
+2026-12-11,Ayberk,Z1,x10_tepe_giris,574172,bayt/s,1,python analiz/z1_olcek.py,hesap: tepe olay/s × olay başına bayt
+2026-12-11,Ayberk,Z1,x10_gunluk_olay,172800000,olay/gün,1,python analiz/z1_olcek.py,hesap: ort. olay/s × 86.400
+2026-12-11,Ayberk,Z1,x10_gunluk_json,24804230400,bayt/gün,1,python analiz/z1_olcek.py,hesap: olay/gün × olay başına bayt
+2026-12-11,Ayberk,Z1,x10_saklanan_json,9053544096000,bayt,1,python analiz/z1_olcek.py,hesap: bayt/gün × 365 gün (kart)
+2026-12-11,Ayberk,Z1,x10_saklanan_parquet_zstd,725656603036.3247,bayt,1,python analiz/z1_olcek.py,hesap: JSON ÷ 12.4763 (t1_bicim oranı)
+2026-12-11,Ayberk,Z1,x10_kafka_7gun,173629612800,bayt,1,python analiz/z1_olcek.py,"hesap: bayt/gün × 7 (log.retention.hours=168, kit)"
+2026-12-11,Ayberk,Z1,x10_tepe_bolu_uretici,9.7866,%,1,python analiz/z1_olcek.py,"hesap: tepe olay/s ÷ ölçülen tek üretici hızı (a2, acks=all+idempotent)"
+2026-12-11,Ayberk,Z1,x100_ort_hiz,20000,olay/s,1,python analiz/z1_olcek.py,hesap: kart 200 olay/s × 100
+2026-12-11,Ayberk,Z1,x100_tepe_hiz,40000,olay/s,1,python analiz/z1_olcek.py,hesap: ortalama × 2 (kart)
+2026-12-11,Ayberk,Z1,x100_tepe_giris,5741720,bayt/s,1,python analiz/z1_olcek.py,hesap: tepe olay/s × olay başına bayt
+2026-12-11,Ayberk,Z1,x100_gunluk_olay,1728000000,olay/gün,1,python analiz/z1_olcek.py,hesap: ort. olay/s × 86.400
+2026-12-11,Ayberk,Z1,x100_gunluk_json,248042304000,bayt/gün,1,python analiz/z1_olcek.py,hesap: olay/gün × olay başına bayt
+2026-12-11,Ayberk,Z1,x100_saklanan_json,90535440960000,bayt,1,python analiz/z1_olcek.py,hesap: bayt/gün × 365 gün (kart)
+2026-12-11,Ayberk,Z1,x100_saklanan_parquet_zstd,7256566030363.2471,bayt,1,python analiz/z1_olcek.py,hesap: JSON ÷ 12.4763 (t1_bicim oranı)
+2026-12-11,Ayberk,Z1,x100_kafka_7gun,1736296128000,bayt,1,python analiz/z1_olcek.py,"hesap: bayt/gün × 7 (log.retention.hours=168, kit)"
+2026-12-11,Ayberk,Z1,x100_tepe_bolu_uretici,97.8661,%,1,python analiz/z1_olcek.py,"hesap: tepe olay/s ÷ ölçülen tek üretici hızı (a2, acks=all+idempotent)"
+2026-12-11,Ayberk,Z1,parquet_zstd_orani,12.4763,kat,1,python analiz/z1_olcek.py,hesap: ham_json_boyut ÷ parquet_zstd_boyut (olcumler-sude)
+2026-12-11,Ayberk,Z8,gec05_w8_uretici_gonderilen,236614,olay,1,python analiz/z11_gec_veri.py,kanit/kirilma-deneyi-gec05-uretici.txt · tekrarlar hariç
+2026-12-11,Ayberk,Z8,gec05_w8_kafka_mesaj,237133,mesaj,1,python analiz/z11_gec_veri.py,"konu sensorler-gec05, tekrarlar dahil"
+2026-12-11,Ayberk,Z8,gec05_w8_kafka_tekrar,519,mesaj,1,python analiz/z11_gec_veri.py,bire bir aynı fazladan mesaj
+2026-12-11,Ayberk,Z8,gec05_w8_gec_orani,4.9964,%,1,python analiz/z11_gec_veri.py,varış − olay_zamani > 30 s
+2026-12-11,Ayberk,Z8,gec05_w8_W_ustu_gecikme,1.0416,%,1,python analiz/z11_gec_veri.py,varış gecikmesi > 8 dk
+2026-12-11,Ayberk,Z8,gec05_w8_girdi,237133,satır,1,python analiz/z11_gec_veri.py,akış işinin okuduğu satır (numInputRows)
+2026-12-11,Ayberk,Z8,gec05_w8_atilan,1475,satır,1,python analiz/z11_gec_veri.py,"numRowsDroppedByWatermark, Akış 2'nin bütün durumlu operatörleri"
+2026-12-11,Ayberk,Z8,gec05_w8_atilan_yuzde,0.622,%,1,python analiz/z11_gec_veri.py,atılan ÷ girdi
+2026-12-11,Ayberk,Z8,gec30_w8_uretici_gonderilen,236477,olay,1,python analiz/z11_gec_veri.py,kanit/kirilma-deneyi-gec30-uretici.txt · tekrarlar hariç
+2026-12-11,Ayberk,Z8,gec30_w8_kafka_mesaj,236960,mesaj,1,python analiz/z11_gec_veri.py,"konu sensorler-gec30, tekrarlar dahil"
+2026-12-11,Ayberk,Z8,gec30_w8_kafka_tekrar,483,mesaj,1,python analiz/z11_gec_veri.py,bire bir aynı fazladan mesaj
+2026-12-11,Ayberk,Z8,gec30_w8_gec_orani,29.919,%,1,python analiz/z11_gec_veri.py,varış − olay_zamani > 30 s
+2026-12-11,Ayberk,Z8,gec30_w8_W_ustu_gecikme,6.261,%,1,python analiz/z11_gec_veri.py,varış gecikmesi > 8 dk
+2026-12-11,Ayberk,Z8,gec30_w8_girdi,236960,satır,1,python analiz/z11_gec_veri.py,akış işinin okuduğu satır (numInputRows)
+2026-12-11,Ayberk,Z8,gec30_w8_atilan,9009,satır,1,python analiz/z11_gec_veri.py,"numRowsDroppedByWatermark, Akış 2'nin bütün durumlu operatörleri"
+2026-12-11,Ayberk,Z8,gec30_w8_atilan_yuzde,3.8019,%,1,python analiz/z11_gec_veri.py,atılan ÷ girdi
+2026-12-11,Ayberk,Z8,gec30_w10_uretici_gonderilen,236477,olay,1,python analiz/z11_gec_veri.py,kanit/kirilma-deneyi-gec30-uretici.txt · tekrarlar hariç
+2026-12-11,Ayberk,Z8,gec30_w10_kafka_mesaj,236960,mesaj,1,python analiz/z11_gec_veri.py,"konu sensorler-gec30, tekrarlar dahil"
+2026-12-11,Ayberk,Z8,gec30_w10_kafka_tekrar,483,mesaj,1,python analiz/z11_gec_veri.py,bire bir aynı fazladan mesaj
+2026-12-11,Ayberk,Z8,gec30_w10_gec_orani,29.919,%,1,python analiz/z11_gec_veri.py,varış − olay_zamani > 30 s
+2026-12-11,Ayberk,Z8,gec30_w10_W_ustu_gecikme,0,%,1,python analiz/z11_gec_veri.py,varış gecikmesi > 10 dk
+2026-12-11,Ayberk,Z8,gec30_w10_girdi,236960,satır,1,python analiz/z11_gec_veri.py,akış işinin okuduğu satır (numInputRows)
+2026-12-11,Ayberk,Z8,gec30_w10_atilan,0,satır,1,python analiz/z11_gec_veri.py,"numRowsDroppedByWatermark, Akış 2'nin bütün durumlu operatörleri"
+2026-12-11,Ayberk,Z8,gec30_w10_atilan_yuzde,0,%,1,python analiz/z11_gec_veri.py,atılan ÷ girdi
+2026-12-11,Fatih,Z11,kirilma_akis1_esik_yigin_ortanca,30.685,s,1,python analiz/z11_kayit.py,analiz/veri/akis/kirilma-akis1_esik.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,kirilma_akis1_esik_yigin_en_cok,45.673,s,1,python analiz/z11_kayit.py,analiz/veri/akis/kirilma-akis1_esik.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,kirilma_akis2_susan_yigin_ortanca,4.173,s,1,python analiz/z11_kayit.py,analiz/veri/akis/kirilma-akis2_susan.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,kirilma_akis2_susan_yigin_en_cok,11.078,s,1,python analiz/z11_kayit.py,analiz/veri/akis/kirilma-akis2_susan.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,ckpt_s3_akis1_esik_yigin_ortanca,21.308,s,1,python analiz/z11_kayit.py,analiz/veri/akis/ckpt-s3-akis1_esik.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,ckpt_s3_akis1_esik_yigin_en_cok,40.668,s,1,python analiz/z11_kayit.py,analiz/veri/akis/ckpt-s3-akis1_esik.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,ckpt_s3_akis2_susan_yigin_ortanca,11.627,s,1,python analiz/z11_kayit.py,analiz/veri/akis/ckpt-s3-akis2_susan.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,ckpt_s3_akis2_susan_yigin_en_cok,39.07,s,1,python analiz/z11_kayit.py,analiz/veri/akis/ckpt-s3-akis2_susan.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,ckpt_yerel_akis1_esik_yigin_ortanca,13.107,s,1,python analiz/z11_kayit.py,analiz/veri/akis/ckpt-yerel-akis1_esik.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,ckpt_yerel_akis1_esik_yigin_en_cok,15.859,s,1,python analiz/z11_kayit.py,analiz/veri/akis/ckpt-yerel-akis1_esik.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,ckpt_yerel_akis2_susan_yigin_ortanca,3.786,s,1,python analiz/z11_kayit.py,analiz/veri/akis/ckpt-yerel-akis2_susan.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,ckpt_yerel_akis2_susan_yigin_en_cok,7.582,s,1,python analiz/z11_kayit.py,analiz/veri/akis/ckpt-yerel-akis2_susan.json (StreamingQueryProgress.durationMs.triggerExecution)
+2026-12-11,Fatih,Z11,tepe_akis1_yigin_ortanca,23.9,s,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt · 400 olay/s, 3. çalıştırma (kesintilerden sonra birikmiş veri)"
+2026-12-11,Fatih,Z11,tepe_akis1_yigin_en_cok,75.5,s,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt · 400 olay/s, 3. çalıştırma (kesintilerden sonra birikmiş veri)"
+2026-12-11,Fatih,Z11,tepe2_akis1_yigin_ortanca,18.5,s,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt · 400 olay/s, 2. çalıştırma (Mongo durmadan önce)"
+2026-12-11,Fatih,Z11,tepe2_akis1_yigin_en_cok,29.8,s,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt · 400 olay/s, 2. çalıştırma (Mongo durmadan önce)"
+2026-12-11,Fatih,Z11,tepe2_akis2_yigin_ortanca,4.3,s,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt · 400 olay/s, 2. çalıştırma (Mongo durmadan önce)"
+2026-12-11,Fatih,Z11,tepe2_akis2_yigin_en_cok,11.2,s,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt · 400 olay/s, 2. çalıştırma (Mongo durmadan önce)"
+2026-12-11,Fatih,Z11,durumlu_operator_sure_en_az,2.8,s,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt · 200 olay/s, 4. çalıştırma"
+2026-12-11,Fatih,Z11,durumlu_operator_sure_en_cok,9.9,s,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt · 200 olay/s, 4. çalıştırma"
+2026-12-11,Fatih,Z11,uyarilar_delta_nesne,429,nesne,1,python analiz/z11_kayit.py,kanit/kirilma-akis.txt · 4. çalıştırma sonu
+2026-12-11,Fatih,Z11,kafka_kesinti_konu_mesaj,497761,mesaj,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt, kanit/a1-kafka-kirilma.txt · Kafka ≈ 60 s durduruldu"
+2026-12-11,Fatih,Z11,kafka_kesinti_tekil_mesaj,496710,mesaj,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt, kanit/a1-kafka-kirilma.txt · Kafka ≈ 60 s durduruldu"
+2026-12-11,Fatih,Z11,kafka_kesinti_uretici_gonderilen,496710,olay,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt, kanit/a1-kafka-kirilma.txt · Kafka ≈ 60 s durduruldu · iki üretici çalıştırmasının toplamı"
+2026-12-11,Fatih,Z11,kafka_kesinti_kayip,0,olay,1,python analiz/z11_kayit.py,"kanit/kirilma-akis.txt, kanit/a1-kafka-kirilma.txt · Kafka ≈ 60 s durduruldu · gönderilen − tekil"
+2026-12-11,Fatih,Z11,kirilma_akis_olay,314509,olay,1,python analiz/z11_kayit.py,kanit/a4-dogruluk-sensorler-kirilma.txt · üç kesintiden sonra
+2026-12-11,Fatih,Z11,kirilma_toplu_yeniden_sayim_olay,314509,olay,1,python analiz/z11_kayit.py,kanit/a4-dogruluk-sensorler-kirilma.txt · üç kesintiden sonra
+2026-12-11,Sude,Z11,kesme_delta_once,2992794,satır,1,python analiz/z11_kayit.py,kanit/t5-kesme-kontrol.txt
+2026-12-11,Sude,Z11,kesme_delta_sonra,2992794,satır,1,python analiz/z11_kayit.py,kanit/t5-kesme-kontrol.txt
+2026-12-11,Sude,Z11,kesme_parquet_once,2992794,satır,1,python analiz/z11_kayit.py,kanit/t5-kesme-kontrol.txt
+2026-12-11,Sude,Z11,kesme_parquet_sonra,0,satır,1,python analiz/z11_kayit.py,kanit/t5-kesme-kontrol.txt

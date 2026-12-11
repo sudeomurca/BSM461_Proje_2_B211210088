@@ -1,0 +1,19 @@
+Z8 / Z11 · geç veri oranı deneyi · üretici --hiz 200, aynı süre, iki ayrı konu · akış işi a3 ile aynı yöntemle (yığın başına 6.000 ofset ≈ 30 s) baştan oynatıldı · Akış 2 (5 dk sabit pencere)
+
+── kart %5 · W 8 dk · konu sensorler-gec05 · oynatma gec05-w8 (42 yığın)
+   üreticinin gönderdiği (tekrarlar hariç): 236.614
+   Kafka'da: 237.133 mesaj (tekrarlar dahil) · bire bir tekrar 519 · sensor_id'siz 56 · geç (varış − olay_zamani > 30 s) %5,00 · W'den (8 dk) geç %1,04 · en çok 600 s
+   Kafka − gönderilen = 519 (üreticinin iki kez gönderdiği olaylar; 'gönderilen' bunları saymaz)
+   akış işi: 237.133 satır okudu · watermark'ın attığı 1.475 (%0,62) · kayıp ≤ %1: ✓
+
+── %30 · W 8 dk · konu sensorler-gec30 · oynatma gec30-w8 (42 yığın)
+   üreticinin gönderdiği (tekrarlar hariç): 236.477
+   Kafka'da: 236.960 mesaj (tekrarlar dahil) · bire bir tekrar 483 · sensor_id'siz 61 · geç (varış − olay_zamani > 30 s) %29,92 · W'den (8 dk) geç %6,26 · en çok 600 s
+   Kafka − gönderilen = 483 (üreticinin iki kez gönderdiği olaylar; 'gönderilen' bunları saymaz)
+   akış işi: 236.960 satır okudu · watermark'ın attığı 9.009 (%3,80) · kayıp ≤ %1: ✗ SINIR AŞILDI
+
+── %30 · W 10 dk · konu sensorler-gec30 · oynatma gec30-w10 (42 yığın)
+   üreticinin gönderdiği (tekrarlar hariç): 236.477
+   Kafka'da: 236.960 mesaj (tekrarlar dahil) · bire bir tekrar 483 · sensor_id'siz 61 · geç (varış − olay_zamani > 30 s) %29,92 · W'den (10 dk) geç %0,00 · en çok 600 s
+   Kafka − gönderilen = 483 (üreticinin iki kez gönderdiği olaylar; 'gönderilen' bunları saymaz)
+   akış işi: 236.960 satır okudu · watermark'ın attığı 0 (%0,00) · kayıp ≤ %1: ✓

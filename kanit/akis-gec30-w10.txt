@@ -1,0 +1,2 @@
+akış özeti · ad gec30-w10 · watermark 10.0 dk · tetik 1 s · checkpoint yerel · başlangıç earliest · hız sınırı 6000 · süre 65 s
+  akis2_susan: yığın 42 · girdi 236960 satır · watermark'ın attığı {'stateStoreSave': 0, 'dedupeWithinWatermark': 0} · durum satırı en çok 220967 · yığın süresi ortanca 1027 ms, en çok 2878 ms
