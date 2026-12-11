@@ -4,7 +4,7 @@ Rapor parçalarında atıf yapılan her kaynak (yönerge Bölüm 6: "kaynak gös
 
 1. BSM461 Dönem Projesi Ödev Yönergesi, Dr. Öğr. Üyesi Sümeyye Kaynak, 2026-2027 Güz.
 2. BSM461 Dönem Projesi Başlangıç Kiti, README.md — https://github.com/sumeyyekaynak/bsm461-proje-kit (§8 bilinçli sadeleştirmeler).
-3. BSM461 Hafta 1 Ders Notu — eşik tablosu. [H01 GEREKLİ: başlığı ve bölüm numarası eklenecek]
+3. BSM461 Hafta 1 Ders Notu — Veri Tek Makineye Sığmadığında (§7 Tek Makine 2026'da Nereye Kadar Gider?, eşik tablosu).
 4. BSM461 Hafta 2 Ders Notu — Tek Makinenin Sınırı: Bellek, Biçim ve Sütunlu Depolama (§7 Parquet Anatomisi, §8 Pushdown, §9 Sıkıştırma Kodekleri ve Bölünebilirlik).
 5. BSM461 Hafta 3 Ders Notu (§2 idempotentlik, §3 Bölümleme).
 6. BSM461 Hafta 4 Ders Notu ve sunumu (§5 Küçük Dosya Problemi, §6 Nesne Deposu, §7 Demo; Tuzak Köşesi).

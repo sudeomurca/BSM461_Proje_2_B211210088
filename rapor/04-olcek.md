@@ -47,9 +47,25 @@ tepe saatte aşılır (ölçülen en uzun yığın 75,5 s ve birikerek büyüyor
 
 ## 4.4 Tek makine mi, dağıtık mı? (H1 eşik tablosu)
 
-> [H01 GEREKLİ] H1 ders notunun eşik tablosu proje dosyalarında yok. Aşağıdaki karar, H06 sunumunun Tuzak Köşesi
-> (Demo 5) slaytında aktarılan kuralına dayanıyor: *"veri tek makineye sığıyorsa tek makine aracı (pandas, DuckDB)
-> neredeyse her zaman daha hızlı ve basit."* H01 eklenince tablodaki eşik değerleri buraya yazılacak.
+H1 ders notunun eşik tablosu (BSM461 Hafta 1 Ders Notu, §7 "Tek Makine 2026'da Nereye Kadar Gider?") veri
+boyutuna göre doğru aracı verir. Tablo 4.2'deki hacimlerimizi bu tablonun bantlarına yerleştirdik:
+
+*Tablo 4.3 — H1 eşik tablosu (H01 §7) ve hacimlerimizin düştüğü bant*
+
+| Veri boyutu | Durum (H01 §7) | Doğru araç (H01 §7) | Bizde bu banda düşen (Tablo 4.2) |
+|---|---|---|---|
+| < 1 GB | Belleğe rahat sığar | pandas, Excel, R — dağıtık sisteme gerek yok | 1×: bir günün Parquet'i (≈ 186 MB, 5.2) |
+| 1 – 10 GB | Dizüstünün belleğine sığar (dikkatli tiplerle) | pandas/Polars + Parquet · DuckDB | 1×: bir günün JSON'u (2,48 GB) |
+| 10 – 100 GB | Dizüstüne sığmaz; sunucu sınıfı RAM ile sığar ya da hiç belleğe alınmaz | DuckDB, Polars — diskten akıtarak işler | 1×: bir yılın Parquet'i (72,6 GB) · 10×: bir günün JSON'u (24,80 GB) |
+| 100 – 500 GB | Belleğe sığmaz, diske sığar | DuckDB, Polars — hâlâ tek makine | 100×: bir günün JSON'u (248,04 GB) |
+| 500 GB – birkaç TB | Tek sunucuda mümkün, ama zorlanır | Güçlü tek sunucu veya küçük küme — ölçün, karar verin | 1×: bir yılın ham JSON'u (0,91 TB) · 10×: bir yılın Parquet'i (725,7 GB) |
+| > birkaç TB, sürekli büyüyor | Tek makine gerçekten yetmiyor | Dağıtık sistem (Spark, dağıtık depolama) | 10×: bir yılın ham JSON'u (9,05 TB) · 100×: bir yılın Parquet'i (7.256,6 GB) ve ham JSON'u (90,54 TB) |
+
+Tabloyu şöyle okuyoruz: 1×'te işlenen veri (günlük ve yıllık Parquet) tek makine bantlarında; yalnız saklanan ham
+JSON "tek sunucuda mümkün, ölçün, karar verin" bandında. 10×'te ham veri dağıtık banda geçiyor, yıllık Parquet ise
+"ölçün, karar verin" bandında kalıyor. 100×'te bütün yıllık hacimler dağıtık bandında. Aşağıdaki üç karar bu
+bantlardan çıkıyor. H06 sunumunun Tuzak Köşesi (Demo 5) slaytındaki kural da aynı yönde: *"veri tek makineye
+sığıyorsa tek makine aracı (pandas, DuckDB) neredeyse her zaman daha hızlı ve basit."*
 
 **1× (kart): veri tek makineye sığar.** Bir yılın ham JSON'u ≈ 0,91 TB tek bir sunucunun diskine sığar; Parquet'te
 72,6 GB'tır. Bir günün Parquet'i yaklaşık 186 MB (5.2'deki hesap) ve belleğe sığar. Giriş hızı 57,4 KB/s'dir. Tek
@@ -78,7 +94,7 @@ son parçaya gider (H08 Tuzak Köşesi). `sensor_id` hash'i ya da `(sensor_id, p
 Ham JSON'un 365 gün saklanması bu ölçekte ana maliyettir. Ham katmanı da sıkıştırarak saklamak gerekir (5.1:
 JSON → Parquet 12,5 kat küçülüyor).
 
-*Tablo 4.3 — Ölçeğe göre mimari değişikliği (özet)*
+*Tablo 4.4 — Ölçeğe göre mimari değişikliği (özet)*
 
 | Bileşen | 1× | 10× | 100× |
 |---|---|---|---|
