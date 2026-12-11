@@ -10,7 +10,7 @@
 | Şablon | iot — Şablon 3, IoT sensör telemetrisi ve anomali |
 | Üyeler | Sude Nur Omurca (G231210027) · Muhammed Fatih Karataş (B211210088) · Ayberk Sevgi (G211210050) |
 | Depo | https://github.com/sudeomurca/BSM461_Proje_2_B211210088 |
-| Teslim commit'i | `git rev-parse teslim` → [DOLDURULACAK: etiket atılınca] |
+| Teslim commit'i | `a4dd0771c7f1d207509a178f25af344d0198aa40` (etiket `teslim`) |
 | Teslim tarihi | 11 Aralık 2026 |
 
 ## Senaryo kartı (`kanit/senaryo.txt`)
